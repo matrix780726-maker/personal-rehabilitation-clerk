@@ -2238,9 +2238,6 @@ function settings(){
  <div class="vrow"><label><input type="checkbox" id="kidc" ${KIDON?'checked':''}> 아이 그림 보기</label></div>
  <div class="vrow"><label><input type="checkbox" id="snd" ${sound?'checked':''}> 낭송 켜기</label><span id="ttsst" style="font-size:13px;color:var(--mist)"></span></div>
  <div id="vlist"></div>
- <h3 style="margin-top:14px">그림</h3><p style="font-size:14px;margin:0">창고 「개인회생 직원 게임」 폴더에서 그림을 가져와 휴대폰용으로 줄여 보관합니다.</p>
- <p style="font-size:13px;margin:6px 0 0;color:var(--mist)">받는 동안 이 창을 닫고 게임을 하셔도 됩니다. 필요한 그림부터 받고, 이미 받은 그림은 건너뜁니다.</p>
- <div class="row" style="margin-top:8px"><button class="btn dark" id="imp">창고에서 그림 가져오기</button><button class="btn" id="impAll">전부 다시 받기</button></div><div class="log" id="log"></div>
  <h3 style="margin-top:14px">시험</h3><div class="row"><button class="btn dark" id="tuneB">숫자 조절</button><button class="btn" id="logB">시험 기록</button>${S?'':'<button class="btn" id="brB">분기 시작</button><button class="btn" id="simB">시뮬레이션</button>'}</div>
  <p class="help" style="margin-top:14px">빚 상담 1375 (평일 9~18시) · 마음이 힘들 때 109 (24시간)</p>
  <div class="row" style="margin-top:14px"><button class="btn" id="cls">닫기</button></div>`);
@@ -2254,10 +2251,10 @@ function settings(){
   if(e.target.name==='vo'){voice=e.target.value;saveOpt()}
   const x=e.target.dataset.ex;if(x){excluded=e.target.checked?[...new Set([...excluded,x])]:excluded.filter(y=>y!==x);if(excluded.includes(voice))voice=VOICES.find(v=>!excluded.includes(v))||voice;saveOpt();closeModal();settings()}
  };
- const lg=$('#log');lg.textContent=importLog.join('\n');lg.scrollTop=1e9;
+ const lg=$('#log');if(lg)lg.textContent=importLog.join('\n');if(lg)lg.scrollTop=1e9;
  const logf=m=>{importLog.push(m);if(importLog.length>200)importLog.shift();const l=$('#log');if(l){l.textContent=importLog.join('\n');l.scrollTop=1e9}};
- $('#imp').onclick=()=>importImages(logf,false);
- $('#impAll').onclick=()=>importImages(logf,true);
+ if($('#imp'))$('#imp').onclick=()=>importImages(logf,false);
+ if($('#impAll'))$('#impAll').onclick=()=>importImages(logf,true);
  $('#cls').onclick=()=>{closeModal();paused=false;if(S&&S.screen==='work')renderWork()};
  $('#tuneB').onclick=tunePanel;if($('#brB'))$('#brB').onclick=branchPick;if($('#simB'))$('#simB').onclick=simPick;$('#logB').onclick=logPanel;
 }
