@@ -990,7 +990,7 @@ function stairSVG(){const n=Math.max(1,Math.round(N.stairNeed)),v=Math.min(n,Mat
  const x=v>0?(v-1)*w*1.6+2+(w*1.6-3)/2:-6,y=v>0?60-v*(46/n)-7:52;
  return `<svg viewBox="-10 0 202 64"><g>${st}</g><circle cx="${x}" cy="${y}" r="4" fill="#b8302a"/><g transform="translate(${n*w*1.6+8} 6)" fill="${open?'#c9932e':'#9a9080'}"><circle cx="5" cy="4" r="3.4"/><path d="M0 20q0-9 5-9t5 9z"/><circle cx="16" cy="6" r="2.8"/><path d="M12 20q0-7 4-7t4 7z"/></g></svg>`}
 async function letters(){const q=(S.lpend||[]).filter(x=>x.d<S.day);if(!q.length)return;S.lpend=(S.lpend||[]).filter(x=>x.d>=S.day);const was=paused;paused=true;await sleep(450);
- for(const L of q){await letterShow(L);if(L.boss)hintQ('boss');else if(L.jr)hintQ('jr')}paused=was}
+ for(const L of q){await letterShow(L);if(L.boss)hintQ('boss');else if(L.jr)hintQ('jr')}paused=was&&holdOn()}
 function letterShow(L){return new Promise(res=>{const o=document.createElement('div');o.className='lov';o.innerHTML=L.boss?`<div class="letter boss">${afHTML(L.f)}<div class="ty">수고했네</div><div class="stairs">${stairSVG()}<div class="cap"><span>${Math.min(N.stairNeed,Math.floor(S.stair||0))}/${N.stairNeed}</span><span>승진까지 ${Math.max(0,END-S.day)}일</span></div></div><div class="sg">과장</div></div>`:`<div class="letter">${afHTML(L.f)}<div class="ty">감사합니다</div><div class="sg">${esc(L.n)} 드림</div></div>`;$('#app').appendChild(o);sfx('open');
   let done=false;o.onclick=()=>{if(done)return;done=true;S.lbox=S.lbox||[];S.lbox.push({n:L.n,f:L.f,d:L.d,jr:L.jr||0,boss:L.boss||0});save();drawHud();{const t=$('#lbx'),el=o.firstChild;if(t&&t.getBoundingClientRect().width){const a=el.getBoundingClientRect(),b=t.getBoundingClientRect();el.style.transition='transform .55s ease-in,opacity .55s';el.style.transform=`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.06)`;el.style.opacity='.4'}else el.classList.add('fly')}sfx('key');setTimeout(()=>{o.remove();drawHud();const b=$('#lbx');if(b)b.classList.add('bump');res()},560)}})}
 function gsHTML(){if(!S)return '';return gsView(S.gs||0,S.gsLost||0,S.gsRev||0,false)}
@@ -1442,7 +1442,9 @@ function leave(full){ // 퇴근: 남은 시간은 연차 도토리에서 차감(
  const u=S.ahead?0:Math.min(N.earlyMax,Math.floor((1080-S.min)/Math.max(1,N.earlyPer)));if(u>0){S.earlyW=u*N.earlyW;wl(S.earlyW,'일찍 퇴근')} // 미리 한 날은 일찍 퇴근 몫 없음(연차 도토리와 둘 중 하나)
  if(S.screen!=='work')return;S.min=1080;paused=false;renderWork();
 }
-async function submit(o){
+let SUBB=0;const holdOn=()=>SUBB>0||OV.classList.contains('on')||!!document.querySelector('.lov,.rulepop,#msgr'); // 공개본: 멈춤을 되돌릴 때 원래 멈춘 쪽이 아직 살아 있을 때만
+async function submit(o){SUBB++;try{return await submit0(o)}finally{SUBB--}}
+async function submit0(o){
  if(paused||S.dayDone||S.screen!=='work')return;
  if(REC&&o!=='auto'&&Date.now()-(REC.t0||0)<N.tapGuard)return; // 새 사건이 뜬 직후 연달아 누른 터치는 무시
  paused=true;
@@ -1602,7 +1604,7 @@ function openMsg(w,inc){
  const d=document.createElement('div');d.id='msgr';d.className=w+(inc?' in':'');d.dataset.w=w;
  d.innerHTML=`<div class="mbox"><div class="mh"><i style="${bgStyle(fk)};filter:blur(${((1-sharpQ(w))*2.5).toFixed(1)}px)"></i>${esc(nm)}<small>${inc?'시간 멈춤':'메신저'}</small>${qBar(w)}</div><div class="mlog">${log}</div>${S.offer&&!S.vac&&(S.offerW||'a')===w?`<div class="mtime">${esc(nm)}: ${esc(trip(S.offerW||'a').ask)}</div>`:''}<div class="mrow">${B.map(([t,k],i)=>`<button class="btn${i===0?' dark':''}" data-k="${k}">${t}</button>`).join('')}</div></div>`;
  $('#app').appendChild(d);{const lg=d.querySelector('.mlog');lg.scrollTop=1e9}
- const close=()=>{d.remove();paused=wasP&&!inc?wasP:false;if(S.screen==='work'&&!S.dayDone)renderWork()};
+ const close=()=>{d.remove();paused=wasP&&!inc&&holdOn();if(S.screen==='work'&&!S.dayDone)renderWork()};
  d.onclick=e=>{if(e.target===d&&!inc)close()};
  d.querySelectorAll('[data-k]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.k;
   if(k==='rep'&&a){a.m.st='rep';L.push({d:S.day,me:1,t:pick(['네, 고마워요.','ㅎㅎ 알겠어요.','이따 연락할게요.','저도요.'])});S._ask=null;close();a.res(0);return}
@@ -1852,7 +1854,7 @@ async function nearMiss(box,w){if(S.twoW2||!twoAt((N.twoWarn+N.twoMin)/2))return
 async function ascAsk(){ // 145판 대장님: 선도술 단련 100이 되는 순간 승천 물음(한 번). 마음이 묶였으면(고른 마음 heartMax 넘음) 못 함
  if(!S||S.ascAsked||S.tut||S.screen==='end'||danV()<100)return false;
  if(heartMax()>N.heartMax||Math.abs(S.cb||0)>=N.cRed||twoQ()){if(!S.ascNo){S.ascNo=1;toast('선도술 단련 100 · 사랑에 빠져 승천할 수 없습니다.','news',2800)}return false}
- S.ascAsked=1;const pv=paused;paused=true;const c=await ask('선도술 단련 100','승천하시겠습니까?',['예','아니요']);paused=pv;if(c!==0)return false;
+ S.ascAsked=1;const pv=paused;paused=true;const c=await ask('선도술 단련 100','승천하시겠습니까?',['예','아니요']);paused=pv&&holdOn();if(c!==0)return false;
  clearInterval(timer);S.endPick='asc';S.screen='end';await ending('win');return true}
 const heartMax=()=>{const h=(S&&S.hv)||{};return Math.max(h.a||0,h.b||0)};
 const heartWho=()=>{const h=(S&&S.hv)||{};return (h.b||0)>(h.a||0)?'b':'a'}; // 사랑 쪽 끌림을 누구 몫인지 적어 둠. 결혼 상대 = 더 많이 끌린 쪽
@@ -1927,7 +1929,7 @@ function checkFail(){
  if(!S||S.screen==='end')return true;
  $('#app').classList.toggle('wrn',!!S.warned&&(S.bal||0)>=N.balRed); // 133판: 경고 뒤 위험하면 문자 빨간 테두리
  if(Math.abs(S.bal||0)>=N.balEnd){ // 128판: 빨간 끝. 일 쪽=사표 결말, 사랑 쪽=첫 번째(또는 quitMin일 전)는 선배 경고, 그다음은 사표 결말
-  if((S.bal||0)>0&&(!S.warned||S.day<N.quitMin)){if(OV.classList.contains('on')){S.bal=N.balEnd-.01;return false}S.warned=(S.warned||0)+1;S.bal=N.warnTo;drawHud();const pv=paused;paused=true;ask('법원 선배','요즘 일에 마음이 없어 보이네. 사적인 일은 퇴근 뒤에 하게. 다음엔 나도 감싸 줄 수 없네.',['…알겠습니다.']).then(()=>{paused=pv});return false} // 대사 임시
+  if((S.bal||0)>0&&(!S.warned||S.day<N.quitMin)){if(OV.classList.contains('on')){S.bal=N.balEnd-.01;return false}S.warned=(S.warned||0)+1;S.bal=N.warnTo;drawHud();const pv=paused;paused=true;ask('법원 선배','요즘 일에 마음이 없어 보이네. 사적인 일은 퇴근 뒤에 하게. 다음엔 나도 감싸 줄 수 없네.',['…알겠습니다.']).then(()=>{paused=pv&&holdOn()});return false} // 대사 임시
   clearInterval(timer);S.screen='end';ending((S.bal||0)<0?'quitW':'quitL');return true}
  if(Math.abs(S.cb||0)>=N.cEnd){clearInterval(timer);S.screen='end';ending('tilt2');return true}
  return false;
