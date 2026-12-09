@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 202판</title>
+<title>개인회생과 직원 203판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -2383,7 +2383,7 @@ function simTarget(){const g=SIM.goal;return{bal:g==='quitL'?40:g==='quitW'?-40:
 function simWantLove(){if(!S)return false;const b=S.bal||0;if(SIM.goal==='quitL')return true;if(SIM.goal==='quitW')return false;if(b>18)return false;if(b<-18)return true;return b<simTarget().bal-1}
 function simPick(){
  closeModal();let d=1;
- const box=modal(`<h3>시뮬레이션</h3><p style="font-size:13px;margin:0 0 8px;color:var(--mist)">결말을 고르면 그 결말로 가도록 판정·퇴근 후 선택·문자 답장을 알아서 고르며 진행합니다. 지켜보며 게임성을 보십시오. 튜토리얼과 처음 안내는 건너뜁니다.</p>
+ const box=modal(`<h3>시뮬레이션</h3><p style="font-size:13px;margin:0 0 8px">📘 <a href="https://matrix780726-maker.github.io/personal-rehabilitation-clerk/book/problems.html" target="_blank" rel="noopener">문제집</a> · 📗 <a href="https://matrix780726-maker.github.io/personal-rehabilitation-clerk/book/answers.html" target="_blank" rel="noopener">해설집</a></p><p style="font-size:13px;margin:0 0 8px;color:var(--mist)">결말을 고르면 그 결말로 가도록 판정·퇴근 후 선택·문자 답장을 알아서 고르며 진행합니다. 지켜보며 게임성을 보십시오. 튜토리얼과 처음 안내는 건너뜁니다.</p>
  <h4 class="simh">결말</h4><div class="brg" id="sg">${Object.entries(SIMG).map(([k,v])=>`<button class="btn ${k===SIM.goal?'dark':''}" data-g="${k}">${v}</button>`).join('')}</div>
  <h4 class="simh">시작 날</h4><div class="brg" id="sd">${SIMD.map(x=>`<button class="btn ${x===d?'dark':''}" data-d="${x}">${x}일</button>`).join('')}</div><p style="font-size:12px;margin:4px 0 0;color:var(--mist)">늦은 날은 시뮬2로 보세요</p>
  <h4 class="simh">속도</h4><div class="brg" id="ss">${[.5,1,2,4,8].map(v=>`<button class="btn ${v===SIM.spd?'dark':''}" data-s="${v}">${v}배</button>`).join('')}</div>
