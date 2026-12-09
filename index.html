@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 185판</title>
+<title>개인회생과 직원 186판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -729,11 +729,12 @@ const won=n=>Math.floor(n/1e6).toLocaleString('ko-KR');
 const MINF=u=>Math.floor(Math.min(30e6,u<50e6?u*.05:u*.03+1e6)/1e5)*1e5; // 185판 ⑥ 최저변제액(제614조 제2항 제3호, 게임 단위): 5천만 미만 5%, 이상 3%+100만, 3천만 상한
 const PVF=m=>{let s=0;for(let k=1;k<=m;k++)s+=Math.pow(1+.05/12,-k);return s/m}; // 184판: 현재가치 계수(라이프니츠 연 5%, 월 단위) 36개월 .927·48개월 .905·60개월 .883
 const won1=n=>(Math.floor(n/1e5)/10).toFixed(1);
+const won2=n=>(Math.floor(n/1e4)/100).toFixed(2); // 186판 교육비(0.01 단위)
 const sleep=ms=>new Promise(r=>setTimeout(r,typeof SIM!=='undefined'&&SIM.ff?Math.min(ms,30):ms));
 const FOLDER='1Dh10-IUpp85PjXZoPKZ-yWBNoXBqOPfB',KIDF=['1TsNHnoSyUiF2fHKn3PwXNJHrmAwPJQlC'],KIDRE=/^유치원아이_폭소_00[1-5]$/;
 
 /* 임시 수치 — 시험 플레이로 조정 */
-const N={liqVP:.15,lowP:.12,longD:37,longP:.2,ltaxD:81,ltaxP:.2,retD:76,retP:.25,retMin:10,retMax:40,prioD:79,prioP:.25,prioMin:1,prioMax:5,garD:83,garP:.25,garMin:1,garMax:6,trustP:.1,trustEnd:45,qMin:8,qRate:.5,qTrips:3,td1:8,td2:8,td3:4,wedKv:50,peachCb:4,dateDay:45,bHeal:2,aMeet:1,bIk:5,ikTxtP:.4,okBal:.1,okDan:.2,peachLtr:50,peachDan:30,peachBack:8,twoRep:.1,twoMin:15,twoRatio:.5,twoWarn:8,woBase:800,woChar:50,gamP:.06,gamRepMin:20,lisMin:40,lisC:2,shortMin:5,crBack:.4,endBal:.5,endWh:1,endWf:3,endWp:2,letterGap:2100,objP:.08,objM:.35,objMin:20,objSmall:1,objC:2,crAfter:.5,crP:.06,adcP:.2,spP:.125,spC:4,spMwC:2,spMwP:.4,cBoj:.5,mwMin:20,termP:.5,termOkP:.6,repW:2,repC:2,addP:.25,dayMs:90000,wordP:.3,din1:15,din2:15,abu:5,ev0:50,done:1,rej:5,judge:5,promo:150,d:[3,6,10],sp0:50,replyS:20,miss:10,contactSp:5,vac:15,vacMissSp:5,ret:2,byeolP:.5,q1:6,q2:6,q3:6,e1P:.33,errMax:3,askN:1,askEvery:2,cJik:2,jikNeed:3,wReply:6,wContact:3,wWork:3,wVac:3,wDin:3,wAbu:2,wDin2:3,wDinNo:3,balRed:12,balEnd:26,peachK:.5,peachDays:20,wedMin:30,quitMin:0,warnTo:12,heartMax:10,heartMin:1,cbDayMax:4,mag0:1,mag1:5,aIk:1,aSsum:3,aB:5,bDay:8,bFirst:6,aRoom:2,wJr:2,midDay:31,tilt:2,cGood:0,cBad:2,cRead:1,cSkip:2,cSrch:1,cExp:1,cDodge:1,cRest:2,cRed:6,cEnd:16,mst0:1,mstA:15,mstMax:60,mstLoss:1,acornEvery:3,rulePop:3500,huntAcorn:1,mstOmit:3,wrongMin:15,retryShare:.5,earlyPer:30,earlyW:1,earlyMax:1,vacEvery:6,vacAsk:3,overMin:40,wOver:.5,wMissDin:2,overDin:1200,overMax:3,tapGuard:400,wrongPause:400,gsRev:3,bossEvery:3,stairDin:2,stairNeed:4,trainNeed:4,trainAcorn:2,studyLate:60,trainPile:2};
+const N={eduCap:19e4,eduOverP:.35,eduCapP:.3,liqVP:.15,lowP:.12,longD:37,longP:.2,ltaxD:81,ltaxP:.2,retD:76,retP:.25,retMin:10,retMax:40,prioD:79,prioP:.25,prioMin:1,prioMax:5,garD:83,garP:.25,garMin:1,garMax:6,trustP:.1,trustEnd:45,qMin:8,qRate:.5,qTrips:3,td1:8,td2:8,td3:4,wedKv:50,peachCb:4,dateDay:45,bHeal:2,aMeet:1,bIk:5,ikTxtP:.4,okBal:.1,okDan:.2,peachLtr:50,peachDan:30,peachBack:8,twoRep:.1,twoMin:15,twoRatio:.5,twoWarn:8,woBase:800,woChar:50,gamP:.06,gamRepMin:20,lisMin:40,lisC:2,shortMin:5,crBack:.4,endBal:.5,endWh:1,endWf:3,endWp:2,letterGap:2100,objP:.08,objM:.35,objMin:20,objSmall:1,objC:2,crAfter:.5,crP:.06,adcP:.2,spP:.125,spC:4,spMwC:2,spMwP:.4,cBoj:.5,mwMin:20,termP:.5,termOkP:.6,repW:2,repC:2,addP:.25,dayMs:90000,wordP:.3,din1:15,din2:15,abu:5,ev0:50,done:1,rej:5,judge:5,promo:150,d:[3,6,10],sp0:50,replyS:20,miss:10,contactSp:5,vac:15,vacMissSp:5,ret:2,byeolP:.5,q1:6,q2:6,q3:6,e1P:.33,errMax:3,askN:1,askEvery:2,cJik:2,jikNeed:3,wReply:6,wContact:3,wWork:3,wVac:3,wDin:3,wAbu:2,wDin2:3,wDinNo:3,balRed:12,balEnd:26,peachK:.5,peachDays:20,wedMin:30,quitMin:0,warnTo:12,heartMax:10,heartMin:1,cbDayMax:4,mag0:1,mag1:5,aIk:1,aSsum:3,aB:5,bDay:8,bFirst:6,aRoom:2,wJr:2,midDay:31,tilt:2,cGood:0,cBad:2,cRead:1,cSkip:2,cSrch:1,cExp:1,cDodge:1,cRest:2,cRed:6,cEnd:16,mst0:1,mstA:15,mstMax:60,mstLoss:1,acornEvery:3,rulePop:3500,huntAcorn:1,mstOmit:3,wrongMin:15,retryShare:.5,earlyPer:30,earlyW:1,earlyMax:1,vacEvery:6,vacAsk:3,overMin:40,wOver:.5,wMissDin:2,overDin:1200,overMax:3,tapGuard:400,wrongPause:400,gsRev:3,bossEvery:3,stairDin:2,stairNeed:4,trainNeed:4,trainAcorn:2,studyLate:60,trainPile:2};
 const N0=JSON.parse(JSON.stringify(N));
 try{const t=JSON.parse(localStorage.getItem('irpF_tune')||'{}');for(const k in t)if(k in N&&typeof t[k]==='number')N[k]=t[k]}catch(e){}
 const PANEL={1:1538543,2:2519575,3:3215422,4:3896843};
@@ -814,7 +815,7 @@ const RULES=[ // 오늘의 규칙: [시작일, 한 줄, 자세한 문장]
  [HOUSE,'집 있는 신청인도 나옵니다 · 집 주소 = 등기부','이제 집을 가진 신청인도 옵니다(임시).'],
  [KEYDAY.tax,'과세증명 재산세·자동차세 = 재산목록 집·차','과세증명에 재산세(주택)나 자동차세가 있는데 재산목록에 그 재산이 없으면 보정하기 바랍니다.'],
  [KEYDAY.add,'추가 생계비(주거비) = 소명자료 · 없거나 다르면 보정','수입지출목록의 추가 생계비를 소명자료와 대조하기 바랍니다.'],
- [ADD2,'의료비·교육비도 소명자료 대조 · 교육비는 미성년 자녀만','교육비는 미성년 자녀에 한하여 인정합니다.'],
+ [ADD2,'의료비·교육비도 소명자료 대조 · 교육비는 미성년 자녀만, 자녀 1명 월 0.19까지','교육비는 미성년 자녀에 한하여 인정합니다. 영수증이 0.19를 넘어도 0.19까지만 추가 생계비로 봅니다(생계비 검토 위원회 기준, 게임 숫자는 임시).'],
  [SP1,'청산가치에 배우자 명의 집값이 들어가면 보정(명의 우선)','실무준칙 제406호. 배우자 명의 재산은 청산가치에 넣지 않습니다.'],
  [SP2,'배우자 명의 집이라도 신청인 계좌에서 대금이 나갔으면 넣도록 보정 · 진술서가 거래내역과 어긋나면 모두 짚고 [담당 법관 보고]','실무준칙 제406호'],
  [ADC,'만 19·20세 자녀가 지난 1년 소득 없거나 적으면(총급여 5(500만 원) 이하) 가구원 수에 넣도록 보정 · 요건 안 맞는데 넣었으면 빼도록 보정(공정 수호)','서울회생법원 생계비 검토 위원회 2024. 12. 의결(2025년부터). 인정 여부는 법원 재량입니다.'],
@@ -1112,7 +1113,7 @@ const actKeys=d=>Object.keys(KEYDAY).filter(k=>d>=KEYDAY[k]);
 const NAMES=['김','이','박','최','정','강','조','윤','장','임'],JOBS=['요양보호사','택배기사','일용직','식당 종업원','회사 경리','대리기사','학원 강사','경비원'];
 function makeRec(d,special){
  const hh=R(1,4),liv=PANEL[hh];
- const ad=d>=KEYDAY.add&&special!=='byeol'&&chance(N.addP)?(()=>{const k=d>=ADD2?pick(['주거비','의료비','교육비']):'주거비';return{k,amt:R(2,6)*1e5,age:R(8,17)}})():null; // 82판: 405 추가 생계비
+ const ad=d>=KEYDAY.add&&special!=='byeol'&&chance(N.addP)?(()=>{const k=d>=ADD2?pick(hh>=2?['주거비','의료비','교육비']:['주거비','의료비']):'주거비';if(k==='교육비'){const ov=chance(N.eduOverP),amt=ov?N.eduCap:R(10,19)*1e4;return{k,amt,rc:ov?R(22,45)*1e4:amt,age:R(8,17)}}return{k,amt:R(2,6)*1e5,age:R(8,17)} /* 186판: 교육비는 가구원 2명 이상, 자녀 1명 월 0.19까지(영수증이 넘으면 0.19만) */})():null; // 82판: 405 추가 생계비
  const lowI=!special&&d>=KEYDAY.min&&chance(N.lowP); // 185판 ⑥b 저소득 신청인(월 가용소득 0.03~0.12)
  const inc=liv+(ad?ad.amt:0)+(lowI?R(3,12):R(40,150))*1e4;
  let lk=special==='longT'?'short':special==='ltaxT'?'tshort':null; // 184판: L1 ok 바르게 늘림·short 안 늘림·none 까닭 없이 늘림·over 5년 넘김 / L2 tok·tshort
@@ -1196,7 +1197,7 @@ function makeRec(d,special){
 function mutate(k,p,v,d){
  if(k==='ret'){p.retA=v.ret;p.liqA+=v.retH;p.liqPlan+=v.retH} // 180판 나1: 전액을 적음(책임재산 총액도 그만큼)
  if(k==='prio'||k==='gar'){const t=k==='prio'?v.taxP:v.garA;let x=chance(.5)?0:t+R(1,3)*1e6*(chance(.5)?1:-1);if(x<0||x===t)x=t+R(1,3)*1e6;p[k==='prio'?'prioPlan':'garPlan']=x} // 180판 나2·나4: 0이나 다른 값
- if(k==='add'){const a=v.ad;p.at=a.k==='교육비'&&chance(.4)?'adult':pick(['none','diff']);if(p.at==='diff'){const dv=R(1,3)*1e5;p.addA=a.amt-dv>=1e5&&chance(.5)?a.amt-dv:a.amt+dv} /* 185판 ① 음수·0 막기 */if(p.at==='adult')a.age=R(19,23)}
+ if(k==='add'){const a=v.ad,E=a.k==='교육비';p.at=E&&chance(.4)?'adult':E&&chance(N.eduCapP)?'cap':pick(['none','diff']);if(p.at==='cap'){if(a.rc<=N.eduCap)a.rc=R(22,45)*1e4;p.addA=a.rc} /* 186판 상한 넘게 적음 */if(p.at==='diff'){const u=E?1e4:1e5,dv=R(1,3)*u;p.addA=a.amt-dv>=u&&chance(.5)?a.amt-dv:a.amt+dv} /* 185판 ① 음수·0 막기 */if(p.at==='adult')a.age=R(19,23)}
  if(k==='tax'){const hs=v.house&&(!v.car||chance(.5));p.tw=hs?'집':'차';if(hs)p.addrA='없음';else p.plateA='없음'}
  if(k==='asset'){p.aw=p.addrA==='없음'?'차 번호':p.plateA==='없음'?'주소':chance(.5)?'주소':'차 번호';if(p.aw==='주소')p.addrA=p.addrA.replace(/(\d)$/,m=>String((+m-1+R(1,8))%9+1));else p.plateA=p.plateA.replace(/(\d{4})$/,m=>String((+m+R(1,8)-1000)%9000+1000))}
  if(k==='sec'){const dv=R(1,9)*1e6;if(d>=PLANDAY&&chance(.4))p.secPlan+=dv;else p.secA+=dv}
@@ -1229,8 +1230,8 @@ function docs(rec){
  if(d>=KEYDAY.sec)L.push({t:'채권자목록',r:[['채권총액',won(v.total)],['담보총액',won(p.secC),K('sec')],['무담보총액',won(v.c2+(v.taxP||0))],['최저변제액',won1(p.minC),K('min')],...(v.taxP?[['○○세무서 · 우선권(조세)',won(v.taxP),K('prio')]]:[])]}); // 180판 나2
  if(d>=STMTDAY&&d<KEYDAY.inc)L.push({t:'수입지출목록',r:[['월 수입',won1(p.incList),'stmti'],['가구원 수',v.hh+'인','stmth']]}); // 146판: 진술서 짝 칸은 수입지출목록(6~8일엔 이 두 줄만)
  if(d>=KEYDAY.inc){L.push({t:'수입지출목록',r:[['월 수입',won1(p.incList),K('inc')],['가구원 수',v.hh+'인',K('liv')&&'hh'],['생계비',won1(p.livList),K('liv')]]});
-  if(v.ad){const a=v.ad,K2=(ok)=>K('add')&&(ok?'add':'addn');L[L.length-1].r.push(['추가 '+a.k,won1(p.addA),K('add')]);
-   const pf=p.at==='none'?[['소명자료','없음',K2(1)]]:a.k==='주거비'?[['임대차계약서 월세',won1(a.amt),K2(p.at==='diff')]]:a.k==='의료비'?[['진료비 영수증 월평균',won1(a.amt),K2(p.at==='diff')]]:[['자녀 나이',a.age+'세',K2(p.at==='adult')],['학원비 영수증 월',won1(a.amt),K2(p.at==='diff')]];
+  if(v.ad){const a=v.ad,K2=(ok)=>K('add')&&(ok?'add':'addn');const wA=a.k==='교육비'?won2:won1;L[L.length-1].r.push(['추가 '+a.k,wA(p.addA),K('add')]);
+   const pf=p.at==='none'?[['소명자료','없음',K2(1)]]:a.k==='주거비'?[['임대차계약서 월세',won1(a.amt),K2(p.at==='diff')]]:a.k==='의료비'?[['진료비 영수증 월평균',won1(a.amt),K2(p.at==='diff')]]:[['자녀 나이',a.age+'세',K2(p.at==='adult')],['학원비 영수증 월',won2(a.rc||a.amt),K2(p.at==='diff')]];
    L.push({t:'소명자료',r:pf})}
   if(rec.obj&&d>=OBJ){const o=rec.obj,k=o.k==='m'?'obj':'objn';L.push({t:'이의신청서',r:[['채권자',o.who+' (신청인 지인)','objn'],['채권액',won(o.amt),'objn'],['이의 사유',o.why,k],['첨부',o.k==='m'?'통장 사본':'없음',k]]})}
   if(rec.adc&&d>=ADC){const a=rec.adc,k=a.k==='a'||a.k[0]==='x'?'adc':'adcn';L.find(x=>x.t==='수입지출목록').r.push(['성년 자녀',a.k==='in'||a.k[0]==='x'?'가구원 수에 넣음':'가구원 수에서 뺌',k]);
@@ -1355,7 +1356,7 @@ function tutRec(st){
   if(k==='ret'||k==='prio'||k==='gar')return makeRec(d,k+'T'); // 180판
   if(k==='adc'||k==='objm'||k==='objn')return makeRec(d,k);
   if(k==='sp'||k==='spb'||k==='sps')return makeRec(d,{sp:'spA',spb:'spB',sps:'spB2'}[k]);
-  if(k==='add'){const r=makeRec(d,null);if(only(r,'add')&&(td<ADD2||r.p.at==='adult'))return r;continue}
+  if(k==='add'){for(let j=0;j<40;j++){const r=makeRec(d,null);if(only(r,'add')&&(td<ADD2||r.p.at==='adult'))return r}continue} // 186판: 50일 튜토리얼이 600번 안에 못 찾고 아무 사건이 나오던 것(185판부터 절반쯤)
   if(k==='plan'){const r=makeRec(d,null);if((only(r,'sec')&&r.p.secPlan!==r.p.secC)||(only(r,'inc')&&r.p.incPlan!==r.p.incCert&&r.p.incList===r.p.incCert))return r;continue}
   const r=makeRec(d,null);if(only(r,k)&&(td!==1||r.p.aw==='차 번호'))return r; // 100판: 1~29일은 임차인이라 등기부가 없음 → 1일째는 차 번호 대조
  }
@@ -1424,6 +1425,7 @@ function bojeongText(rec){
   if(k==='asset'||k==='tax'||k==='taxa')add(['재산목록']);
   if(k==='stmti')add(['수입지출목록','변제계획안']);if(k==='stmth')pr.push('가용소득 전액제공의 원칙');
   if(k==='adc')add(['수입지출목록']);
+  if(k==='add'&&rec.p&&rec.p.at==='cap')lg.push('추가 교육비는 미성년 자녀 1명당 월 0.19까지 인정합니다. 이 보정권고를 송달 받으신 날로부터 2주 이내에 이를 수정한 수입지출목록을 제출하기 바랍니다.'); // 186판
   if(k==='obj')add(['재산목록']);
   if(k==='sec')add(['채권자목록','재산목록','변제계획안']);
   if(k==='liv')pr.push('가용소득 전액제공의 원칙');
@@ -2510,7 +2512,7 @@ function simSolve(){
  if(r.gam&&!SIM.jo&&c<t.cb){r.gamSeen=true;report()}
  submit(o);
 }
-const SRULE={long:'현재가치 ≥ 청산가치, 모자라면 변제기간 늘림(최장 60개월) · 까닭 없이 36개월 넘으면 보정',ltax:'가용소득 합계 ≥ 우선변제(조세), 모자라면 변제기간 늘림(최장 60개월)',byeol:'등기부·등록원부 임의경매개시결정 → 보정(별제권 실행 안내)',ret:'재산목록 예상퇴직금(1/2) = 퇴직금 확인서의 절반',prio:'변제계획안 우선변제(조세) = 채권자목록 조세 전액',gar:'변제계획안 1회차 일시 투입 = 압류적립금 확인서',asset:'재산목록 집 주소·차 번호 = 등기부·등록원부',sec:'채권자목록 담보총액 = 재산목록 담보총액',inc:'수입지출목록 월 수입 = 소득금액증명 월 수입',liv:'생계비 = 중위소득 60%(가구원 수 기준)',min:'최저변제액 = 무담보총액 5%(50 미만)·3%+1(50 이상, 최대 30)',liqv:'현재가치 ≥ 청산가치(청산가치 보장)',minv:'현재가치 ≥ 최저변제액',liq:'변제계획안 청산가치 = 재산목록 책임재산 총액',tax:'과세증명 재산세·자동차세 = 재산목록 집·차',add:'추가 생계비 = 소명자료',sp:'배우자 명의 집값은 청산가치에 넣지 않음(명의 우선)',spb:'신청인 계좌에서 집값이 나갔으면 배우자 명의라도 청산가치에 넣음',sps:'진술서가 거래내역과 어긋나면 [담당 법관 보고]',adc:'만 19·20세 자녀 소득 요건 → 가구원 수',obj:'이의신청서에 드러난 재산 = 재산목록',stmt:"진술서 단서 '수입·부양가족 불일치' → 보정",term:'진술서에서 변제기간 단축 사유 → [담당 법관 보고]',prior:'신청일이 종전 면책 확정일부터 5년 이내 → 기각'};
+const SRULE={long:'현재가치 ≥ 청산가치, 모자라면 변제기간 늘림(최장 60개월) · 까닭 없이 36개월 넘으면 보정',ltax:'가용소득 합계 ≥ 우선변제(조세), 모자라면 변제기간 늘림(최장 60개월)',byeol:'등기부·등록원부 임의경매개시결정 → 보정(별제권 실행 안내)',ret:'재산목록 예상퇴직금(1/2) = 퇴직금 확인서의 절반',prio:'변제계획안 우선변제(조세) = 채권자목록 조세 전액',gar:'변제계획안 1회차 일시 투입 = 압류적립금 확인서',asset:'재산목록 집 주소·차 번호 = 등기부·등록원부',sec:'채권자목록 담보총액 = 재산목록 담보총액',inc:'수입지출목록 월 수입 = 소득금액증명 월 수입',liv:'생계비 = 중위소득 60%(가구원 수 기준)',min:'최저변제액 = 무담보총액 5%(50 미만)·3%+1(50 이상, 최대 30)',liqv:'현재가치 ≥ 청산가치(청산가치 보장)',minv:'현재가치 ≥ 최저변제액',liq:'변제계획안 청산가치 = 재산목록 책임재산 총액',tax:'과세증명 재산세·자동차세 = 재산목록 집·차',add:'추가 생계비 = 소명자료 · 교육비는 자녀 1명 월 0.19까지',sp:'배우자 명의 집값은 청산가치에 넣지 않음(명의 우선)',spb:'신청인 계좌에서 집값이 나갔으면 배우자 명의라도 청산가치에 넣음',sps:'진술서가 거래내역과 어긋나면 [담당 법관 보고]',adc:'만 19·20세 자녀 소득 요건 → 가구원 수',obj:'이의신청서에 드러난 재산 = 재산목록',stmt:"진술서 단서 '수입·부양가족 불일치' → 보정",term:'진술서에서 변제기간 단축 사유 → [담당 법관 보고]',prior:'신청일이 종전 면책 확정일부터 5년 이내 → 기각'};
 function simLine(ks,own){const r0=REC;setTimeout(()=>{if(REC===r0&&r0&&!r0.done&&(SIM.on||r0.rlShow)&&S.screen==='work')simLine0(ks,own)},700)} // 서류가 날아와 자리 잡은 뒤
 function simLine0(ks,own){if(['stmt','sps','term'].includes(ks[0])){try{$('#simln')?.remove();const app=$('#app'),A=app.getBoundingClientRect(),a=ST.querySelector('.word.on'),b=ST.querySelector('.doc [data-c].on');if(!a||!b)return;const p=e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2-A.left,r.top+r.height/2-A.top]},[x1,y1]=p(a),[x2,y2]=p(b),h=Math.max(30,Math.abs(x2-x1)*.35);app.insertAdjacentHTML('beforeend',`<svg id="simln" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;overflow:visible"><path d="M${x1} ${y1} C${x1} ${y1-h} ${x2} ${y2-h} ${x2} ${y2}"/></svg>`)}catch(e){}return} // 159판: 진술서 단서 ↔ 짝 칸
  // 154판: 어긋난 두 칸(서로 다른 서류)을 노란 곡선으로 잇기
