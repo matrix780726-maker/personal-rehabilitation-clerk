@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 191판</title>
+<title>개인회생과 직원 194판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -750,14 +750,15 @@ const sleep=ms=>new Promise(r=>setTimeout(r,typeof SIM!=='undefined'&&SIM.ff?Mat
 const FOLDER='1Dh10-IUpp85PjXZoPKZ-yWBNoXBqOPfB',KIDF=['1TsNHnoSyUiF2fHKn3PwXNJHrmAwPJQlC'],KIDRE=/^유치원아이_폭소_00[1-5]$/;
 
 /* 임시 수치 — 시험 플레이로 조정 */
-const N={eduCap:19e4,eduOverP:.35,eduCapP:.3,liqVP:.15,lowP:.12,longD:37,longP:.2,ltaxD:81,ltaxP:.2,retD:76,retP:.25,retMin:10,retMax:40,prioD:79,prioP:.25,prioMin:1,prioMax:5,garD:83,garP:.25,garMin:1,garMax:6,trustP:.1,trustEnd:45,qMin:8,qRate:.5,qTrips:3,td1:8,td2:8,td3:4,wedKv:50,peachCb:4,dateDay:45,bHeal:2,aMeet:1,bIk:5,ikTxtP:.4,okBal:.1,okDan:.2,peachLtr:50,peachDan:30,peachBack:8,twoRep:.1,twoMin:15,twoRatio:.5,twoWarn:8,woBase:800,woChar:50,gamP:.06,gamRepMin:20,lisMin:40,lisC:2,shortMin:5,crBack:.4,endBal:.5,endWh:1,endWf:3,endWp:2,letterGap:2100,objP:.08,objM:.35,objMin:20,objSmall:1,objC:2,crAfter:.5,crP:.06,adcP:.2,spP:.125,spC:4,spMwC:2,spMwP:.4,cBoj:.5,mwMin:20,termP:.5,termOkP:.6,repW:2,repC:2,addP:.25,dayMs:90000,wordP:.3,din1:15,din2:15,abu:5,ev0:50,done:1,rej:5,judge:5,promo:150,d:[3,6,10],sp0:50,replyS:20,miss:10,contactSp:5,vac:15,vacMissSp:5,ret:2,byeolP:.5,q1:6,q2:6,q3:6,e1P:.33,errMax:3,askN:1,askEvery:2,cJik:2,jikNeed:3,wReply:6,wContact:3,wWork:3,wVac:3,wDin:3,wAbu:2,wDin2:3,wDinNo:3,balRed:12,balEnd:26,peachK:.5,peachDays:20,wedMin:30,quitMin:0,warnTo:12,heartMax:10,heartMin:1,cbDayMax:4,mag0:1,mag1:5,aIk:1,aSsum:3,aB:5,bDay:8,bFirst:6,aRoom:2,wJr:2,midDay:31,tilt:2,cGood:0,cBad:2,cRead:1,cSkip:2,cSrch:1,cExp:1,cDodge:1,cRest:2,cRed:6,cEnd:16,mst0:1,mstA:15,mstMax:60,mstLoss:1,acornEvery:3,rulePop:3500,huntAcorn:1,mstOmit:3,wrongMin:15,retryShare:.5,earlyPer:30,earlyW:1,earlyMax:1,vacEvery:6,vacAsk:3,overMin:40,wOver:.5,wMissDin:2,overDin:1200,overMax:3,tapGuard:400,wrongPause:400,gsRev:3,bossEvery:3,stairDin:2,stairNeed:4,trainNeed:4,trainAcorn:2,studyLate:60,trainPile:2};
+const N={hard2:2,hard3:3,eduCap:19e4,eduOverP:.35,eduCapP:.3,liqVP:.15,lowP:.12,longD:24,longP:.2,ltaxD:32,ltaxP:.2,retD:20,retP:.25,retMin:10,retMax:40,prioD:23,prioP:.25,prioMin:1,prioMax:5,garD:31,garP:.25,garMin:1,garMax:6,trustP:.1,trustEnd:45,qMin:8,qRate:.5,qTrips:3,td1:8,td2:8,td3:4,wedKv:50,peachCb:4,dateDay:45,bHeal:2,aMeet:1,bIk:5,ikTxtP:.4,okBal:.1,okDan:.2,peachLtr:50,peachDan:30,peachBack:8,twoRep:.1,twoMin:15,twoRatio:.5,twoWarn:8,woBase:800,woChar:50,gamP:.06,gamRepMin:20,lisMin:40,lisC:2,shortMin:5,crBack:.4,endBal:.5,endWh:1,endWf:3,endWp:2,letterGap:2100,objP:.08,objM:.35,objMin:20,objSmall:1,objC:2,crAfter:.5,crP:.06,adcP:.2,spP:.125,spC:4,spMwC:2,spMwP:.4,cBoj:.5,mwMin:20,termP:.5,termOkP:.6,repW:2,repC:2,addP:.25,dayMs:90000,wordP:.3,din1:15,din2:15,abu:5,ev0:50,done:1,rej:5,judge:5,promo:150,d:[3,6,10],sp0:50,replyS:20,miss:10,contactSp:5,vac:15,vacMissSp:5,ret:2,byeolP:.5,q1:6,q2:6,q3:6,e1P:.33,errMax:3,askN:1,askEvery:2,cJik:2,jikNeed:3,wReply:6,wContact:3,wWork:3,wVac:3,wDin:3,wAbu:2,wDin2:3,wDinNo:3,balRed:12,balEnd:26,peachK:.5,peachDays:20,wedMin:30,quitMin:0,warnTo:12,heartMax:10,heartMin:1,cbDayMax:4,mag0:1,mag1:5,aIk:1,aSsum:3,aB:5,bDay:8,bFirst:6,aRoom:2,wJr:2,midDay:31,tilt:2,cGood:0,cBad:2,cRead:1,cSkip:2,cSrch:1,cExp:1,cDodge:1,cRest:2,cRed:6,cEnd:16,mst0:1,mstA:15,mstMax:60,mstLoss:1,acornEvery:3,rulePop:3500,huntAcorn:1,mstOmit:3,wrongMin:15,retryShare:.5,earlyPer:30,earlyW:1,earlyMax:1,vacEvery:6,vacAsk:3,overMin:40,wOver:.5,wMissDin:2,overDin:1200,overMax:3,tapGuard:400,wrongPause:400,gsRev:3,bossEvery:3,stairDin:2,stairNeed:4,trainNeed:4,trainAcorn:2,studyLate:60,trainPile:2};
 const N0=JSON.parse(JSON.stringify(N));
 try{const t=JSON.parse(localStorage.getItem('irpF_tune')||'{}');for(const k in t)if(k in N&&typeof t[k]==='number')N[k]=t[k]}catch(e){}
 const PANEL={1:1538543,2:2519575,3:3215422,4:3896843};
-const END=90,MIDD=20,GAM=60 // 109판: 도박·과소비 신청인 + 지인 채권자; // 87판: 전체 90일(66판 45일)
-const KEYDAY={asset:1,sec:4,inc:9,liv:9,min:17,liq:20,tax:35,add:45,ret:N.retD,prio:N.prioD,gar:N.garD},ADD2=50,HOUSE=30,SP1=65,SP2=70,ADC=55,OBJ=8,PLANDAY=13; // 49판: 1~10일차를 촘촘히(전 11·16·21·26·31)
+const END=90,MIDD=20,GAM=19 // 109판: 도박·과소비 신청인 + 지인 채권자; // 87판: 전체 90일(66판 45일)
+const KEYDAY={asset:1,sec:2,inc:6,liv:8,min:13,liq:14,tax:17,add:12,ret:N.retD,prio:N.prioD,gar:N.garD},ADD2=27,HOUSE=15,SP1=28,SP2=30,ADC=21,OBJ=5,PLANDAY=10;
+const TERM=7,EXPDAY=9,MED=16,OVR=29,HIGH=18,STK=22,CHG=25,CRY=26,HARD2=33,HARD3=39; // 192판: 1~32일 매일 새 지식(HIGH·STK·CHG·CRY·HARD는 다음 판들 자리) // 49판: 1~10일차를 촘촘히(전 11·16·21·26·31)
 const DOW=['월','화','수','목','금'];
-const PRIORDAY=KEYDAY.sec;
+const PRIORDAY=3;
 const gdate=d=>{const t=new Date(2026,11,1);let n=0;while(n<d-1){t.setDate(t.getDate()+1);if(t.getDay()%6)n++}return t};
 const fdate=t=>`${t.getFullYear()}. ${t.getMonth()+1}. ${t.getDate()}.`;
 const quota=d=>d<=10?N.q1:d<=MIDD?N.q2:N.q3;
@@ -810,7 +811,7 @@ function layView(){ // 146판 대장님: 왼쪽 칸=상위 문서만. 상위 둘
  REC.view=[dUp,a];REC.vb=b;
 }
 const BYEOL_DAYS=[11,17,23,29,34,41,44,52,58,62,68,74,80,86];
-const STMTDAY=(()=>{for(let d=6;;d++)if(d%2===0&&!BYEOL_DAYS.includes(d))return d})(); // 진술서 첫 등장일
+const STMTDAY=4; // 진술서 첫 등장일
 const DT=t=>t.replace(/^업무 지침이 (등록|추가)되었습니다\. /,'');
 const HOW_S='다른 곳 누르기 → O 다음 / X 힌트 보고 다시 · 다른 곳 없으면 [개시]';
 const HOW_L='틀린 그림 찾기. 틀린 부분 누르기. 제대로 누르면 동그라미 표시되고 자동으로 다음으로. 잘못 누르면 힌트 받고 다시 제대로 누르면 다음으로. 틀린 부분 없으면 개시 누르고 다음으로.';
@@ -819,20 +820,22 @@ const RULES=[ // 오늘의 규칙: [시작일, 한 줄, 자세한 문장]
  [KEYDAY.sec,'채권자목록 담보총액 = 재산목록 담보총액',DT(T.notice[11])],
  [PRIORDAY,'신청일이 종전 면책 확정일부터 5년 이내 → 기각','신청일을 확인하세요.'],
  [STMTDAY,"진술서 단서 '수입 불일치'·'부양가족 불일치' → 보정",''],
- [GAM,'도박·과소비 빚도 [개시]. 신청 직전까지 계속했으면 [담당 법관 보고]','빚의 원인만으로 기각·보정하지 않습니다. 보고하면 인가 전 중독 치료(재무 상담) 권고가 검토되지만 일이 늘고 체력이 듭니다.'],
- [STMTDAY,'진술서에서 변제기간 단축 사유(65세 이상·30세 미만·중증 장애·미성년 자녀 2명 이상)를 찾으면 [담당 법관 보고]','실무준칙 제424호. 보고하면 인가가 가까워지지만 일이 늘고 체력이 듭니다.'],
+ [GAM,'도박 빚도 [개시]. 신청 직전까지 계속했으면 [담당 법관 보고]','빚의 원인만으로 기각·보정하지 않습니다. 보고하면 인가 전 중독 치료(재무 상담) 권고가 검토되지만 일이 늘고 체력이 듭니다.'],
+ [OVR,'과소비 빚도 [개시]. 신청 직전까지 계속했으면 [담당 법관 보고]','빚의 원인만으로 기각·보정하지 않습니다. 보고하면 인가 전 재무 상담 권고가 검토됩니다.'],
+ [TERM,'진술서에서 변제기간 단축 사유(65세 이상·30세 미만·중증 장애·미성년 자녀 2명 이상)를 찾으면 [담당 법관 보고]','실무준칙 제424호. 보고하면 인가가 가까워지지만 일이 늘고 체력이 듭니다.'],
  [OBJ,'지인 채권자 이의신청서: 재산목록에 없는 재산이 드러나면 보정(공정 수호) · 감정뿐이면 [개시]','채무자회생법 제613조 제5항(채권자 이의), 제614조 제2항(이의 때 인가 요건). 이의신청서는 개시결정 전에도 낼 수 있습니다. 직원의 [개시]는 담당 법관께 "개시함이 상당합니다"라고 보고하는 뜻입니다. 이의신청서를 읽는 데 시간이 듭니다.'],
  [KEYDAY.inc,'수입지출목록 월 수입 = 소득금액증명 월 수입',DT(T.notice[16])],
  [KEYDAY.liv,'생계비 = 중위소득 60%(가구원 수 기준)',DT(T.notice[16])],
- [16,'진술서에 수입 변동 해명 있음 → 수입 불일치는 보정 아님',DT(T.expNote)],
+ [EXPDAY,'진술서에 수입 변동 해명 있음 → 수입 불일치는 보정 아님',DT(T.expNote)],
  [PLANDAY,'변제계획안 월 수입·생계비·담보총액도 대조',DT(T.notice[21])],
  [KEYDAY.min,'최저변제액 = 무담보총액의 5%(50 미만) · 3%+1(50 이상, 최대 30) · 현재가치 ≥ 최저변제액','채권자가 이의하면 꼭 갖춰야 할 인가 요건이라 미리 봅니다(채무자회생법 제614조 제2항 제3호). 예: 무담보 40 → 2.0, 무담보 60 → 2.8.'],
  [KEYDAY.liq,'변제계획안 청산가치 = 재산목록 책임재산 총액',DT(T.notice[31])],
- [KEYDAY.liq,'현재가치 ≥ 청산가치(청산가치 보장) · 모자라면 보정','파산했을 때 채권자가 받을 몫(청산가치)보다 적게 갚는 계획은 인가할 수 없습니다(제614조 제1항 제4호). 37일부터는 변제기간을 늘려 채우는 길도 나옵니다.'],
+ [KEYDAY.liq,'현재가치 ≥ 청산가치(청산가치 보장) · 모자라면 보정','파산했을 때 채권자가 받을 몫(청산가치)보다 적게 갚는 계획은 인가할 수 없습니다(제614조 제1항 제4호). '+N.longD+'일부터는 변제기간을 늘려 채우는 길도 나옵니다.'],
  [HOUSE,'집 있는 신청인도 나옵니다 · 집 주소 = 등기부','이제 집을 가진 신청인도 옵니다(임시).'],
  [KEYDAY.tax,'과세증명 재산세·자동차세 = 재산목록 집·차','과세증명에 재산세(주택)나 자동차세가 있는데 재산목록에 그 재산이 없으면 보정하기 바랍니다.'],
  [KEYDAY.add,'추가 생계비(주거비) = 소명자료 · 없거나 다르면 보정','수입지출목록의 추가 생계비를 소명자료와 대조하기 바랍니다.'],
- [ADD2,'의료비·교육비도 소명자료 대조 · 교육비는 미성년 자녀만, 자녀 1명 월 0.19까지','교육비는 미성년 자녀에 한하여 인정합니다. 영수증이 0.19를 넘어도 0.19까지만 추가 생계비로 봅니다(생계비 검토 위원회 기준, 게임 숫자는 임시).'],
+ [MED,'의료비도 소명자료 대조','진료비 영수증 월평균과 대조하기 바랍니다.'],
+ [ADD2,'교육비도 소명자료 대조 · 교육비는 미성년 자녀만, 자녀 1명 월 0.19까지','교육비는 미성년 자녀에 한하여 인정합니다. 영수증이 0.19를 넘어도 0.19까지만 추가 생계비로 봅니다(생계비 검토 위원회 기준, 게임 숫자는 임시).'],
  [SP1,'청산가치에 배우자 명의 집값이 들어가면 보정(명의 우선)','실무준칙 제406호. 배우자 명의 재산은 청산가치에 넣지 않습니다.'],
  [SP2,'배우자 명의 집이라도 신청인 계좌에서 대금이 나갔으면 넣도록 보정 · 진술서가 거래내역과 어긋나면 모두 짚고 [담당 법관 보고]','실무준칙 제406호'],
  [ADC,'만 19·20세 자녀가 지난 1년 소득 없거나 적으면(총급여 5(500만 원) 이하) 가구원 수에 넣도록 보정 · 요건 안 맞는데 넣었으면 빼도록 보정(공정 수호)','서울회생법원 생계비 검토 위원회 2024. 12. 의결(2025년부터). 인정 여부는 법원 재량입니다.'],
@@ -843,6 +846,7 @@ const RULES=[ // 오늘의 규칙: [시작일, 한 줄, 자세한 문장]
  [N.prioD,'납기 지난 세금은 우선권 채권, 변제계획안에서 전액 먼저 갚음 · 채권자목록 조세 = 변제계획안 우선변제(조세)',''],
  [N.garD,'압류적립금 확인서 = 변제계획안 1회차 일시 투입 · 그만큼 가용소득 합계·현재가치에 더함','이 사건들은 적립금이 커서 1회차에 한꺼번에 넣기로 한 사건입니다(진술서). 언제나 그래야 하는 것은 아닙니다.'],
 ];
+RULES.sort((a,b)=>a[0]-b[0]); // 192판: 규칙 창은 배열 차례로 보이므로 날짜 차례로
 let RX=new Set(); // 펼친 줄
 
 function rulePop(){
@@ -925,11 +929,11 @@ function dsnShow(k){return new Promise(res=>{const D=DSN[k],app=$('#app');$('#si
   ok=true;q('.nx2').classList.add('on');if(SIM.on)setTimeout(end,1500/sp)})()})}
 function dsnKind(r,o,good){if(!good||r.auto||(SIM.on&&SIM.ff)||!S)return '';
  if(r.trust)return 'trio'; // 166판
- if(o===2&&r.prior&&r.prior.within&&S.day>=4)return 'bolt';
- if(o===0&&r.stmt&&r.stmt.kind==='explain'&&r.stmt.read>=SP&&S.day>=9)return 'sun';return ''}
+ if(o===2&&r.prior&&r.prior.within&&S.day>=PRIORDAY)return 'bolt';
+ if(o===0&&r.stmt&&r.stmt.kind==='explain'&&r.stmt.read>=SP&&S.day>=EXPDAY)return 'sun';return ''}
 
 // 161판 대장님: 초반 맛보기 — 1~10일 튜토리얼 없는 날 세 번, 법원 그녀가 그림창에 나타나 지금 사건을 같이 봄(대사 임시)
-let _duo=null;const DUOD=()=>_duo||(_duo=(()=>{const a=[];for(let d=2;d<=10&&a.length<3;d++)if(!TUTD[d]&&!SXD.includes(d))a.push(d);return a})());
+let _duo=null;const DUOD=()=>[2,3,5]; // 192판: 고정(튜토리얼 끝난 뒤)
 const DUOQ=['선배 사건 물어봐도 돼요?','선배 사건 또 물어봐도 돼요?','선배 미안해요. 이거 좀 같이 봐주실래요?'],DUOG=['아, 거기를 맞춰 보는 거군요! 고마워요, 선배.','역시 선배예요. 적어 둘게요.','이제 좀 알겠어요. 고마워요.'];
 function duoSay(t,q,ms){document.querySelectorAll('.duo').forEach(e=>e.remove());const app=$('#app'),A=app.getBoundingClientRect(),f=$('#gfa')||$('#frame');if(!f)return;const r=f.getBoundingClientRect();
  const d=document.createElement('div');d.className='duo'+(q?' q':'');d.innerHTML=`<small>법원 그녀</small>${esc(t)}`;d.style.left=Math.max(8,r.left-A.left+(f.id==='gfa'?r.width+6:12))+'px';d.style.top=(r.top-A.top+(f.id==='gfa'?6:12))+'px';app.appendChild(d);app.classList.add('duoOn');
@@ -1146,19 +1150,19 @@ const actKeys=d=>Object.keys(KEYDAY).filter(k=>d>=KEYDAY[k]);
 const NAMES=['김','이','박','최','정','강','조','윤','장','임'],JOBS=['요양보호사','택배기사','일용직','식당 종업원','회사 경리','대리기사','학원 강사','경비원'];
 function makeRec(d,special){
  const hh=R(1,4),liv=PANEL[hh];
- const ad=d>=KEYDAY.add&&special!=='byeol'&&chance(N.addP)?(()=>{const k=d>=ADD2?pick(hh>=2?['주거비','의료비','교육비']:['주거비','의료비']):'주거비';if(k==='교육비'){const ov=chance(N.eduOverP),amt=ov?N.eduCap:R(10,19)*1e4;return{k,amt,rc:ov?R(22,45)*1e4:amt,age:R(8,17)}}return{k,amt:R(2,6)*1e5,age:R(8,17)} /* 186판: 교육비는 가구원 2명 이상, 자녀 1명 월 0.19까지(영수증이 넘으면 0.19만) */})():null; // 82판: 405 추가 생계비
+ const ad=d>=KEYDAY.add&&special!=='byeol'&&chance(N.addP)?(()=>{const k=pick(['주거비'].concat(d>=MED?['의료비']:[],d>=ADD2&&hh>=2?['교육비']:[]));if(k==='교육비'){const ov=chance(N.eduOverP),amt=ov?N.eduCap:R(10,19)*1e4;return{k,amt,rc:ov?R(22,45)*1e4:amt,age:R(8,17)}}return{k,amt:R(2,6)*1e5,age:R(8,17)} /* 186판: 교육비는 가구원 2명 이상, 자녀 1명 월 0.19까지(영수증이 넘으면 0.19만) */})():null; // 82판: 405 추가 생계비
  const lowI=!special&&d>=KEYDAY.min&&chance(N.lowP); // 185판 ⑥b 저소득 신청인(월 가용소득 0.03~0.12)
  const inc=liv+(ad?ad.amt:0)+(lowI?R(3,12):R(40,150))*1e4;
  let lk=special==='longT'?'short':special==='ltaxT'?'tshort':null; // 184판: L1 ok 바르게 늘림·short 안 늘림·none 까닭 없이 늘림·over 5년 넘김 / L2 tok·tshort
  if(!lk&&!special&&!lowI&&d>=N.ltaxD&&chance(N.ltaxP)){lk=chance(.5)?'tok':'tshort';special='ltax'}
- const gk=special==='gamq'?'q':special==='gamc'?'c':special==='gamo'?'o':(d>=GAM&&!special&&chance(N.gamP))?pick(['q','c','c','o']):null; // 109판: 도박·과소비 q 끊음·c 계속함·o 과소비, 임차인만
+ const gk=special==='gamq'?'q':special==='gamc'?'c':special==='gamo'?'o':(d>=GAM&&!special&&chance(N.gamP))?pick(d>=OVR?['q','c','c','o']:['q','c','c']):null; // 109판: 도박·과소비 q 끊음·c 계속함·o 과소비, 임차인만
  const bI=special==='byeol'?Math.max(0,BYEOL_DAYS.indexOf(d)):-1; // 183판: 별제권 사연(차·집·둘 다)에 맞춰 재산을 둠
  const own=special==='longT'?pick(['hc','h']):bI>=0?['c','h','hc','hc','hc'][bI%5]:gk?pick(['c','c','']):d>=KEYDAY.tax?pick(['hc','hc','c','c','c','h','','']):d>=HOUSE?pick(['hc','c','c','c']):'c'; // 87판: 1~29일 임차인·차, 30일 집 있는 신청인, 과세증명 날부터 '재산 없음'도
  if(!lk&&!special&&!lowI&&!gk&&d>=N.longD&&own.includes('h')&&chance(N.longP)){lk=pick(['ok','ok','ok','ok','short','short','short','none','none','over']);special='long'}
  const house=own.includes('h')?R(150,350)*1e6:0,car=own.includes('c')?R(3,15)*1e6:0;
  let sec=house?Math.round(house*(.6+Math.random()*.25)/1e5)*1e5:Math.round(car*(.3+Math.random()*.3)/1e5)*1e5;
  const av=inc-liv-(ad?ad.amt:0);let mo=36,sum=av*36,pv=Math.round(sum*PVF(36)/1e3)*1e3; // 184판: 변제기간 mo
- const fx=k=>special===k+'T'||(!special&&d>=N[k+'D']&&chance(N[k+'P'])); // 180판: 나1·나2·나4
+ const fx=k=>special===k+'T'||((!special||FORCE)&&d>=N[k+'D']&&(FORCE&&FORCE.includes(k)||chance(N[k+'P']))); // 194판: 겹친 문제는 그 재산을 꼭 만듦 // 180판: 나1·나2·나4
  let retH=fx('ret')?Math.min(R(Math.ceil(N.retMin/2),Math.floor(N.retMax/2)),Math.max(1,Math.floor(pv*.5/1e6)))*1e6:0,taxP=fx('prio')?R(N.prioMin,N.prioMax)*1e6:0,garA=fx('gar')?R(N.garMin,N.garMax)*1e6:0;
  let liq=house+car-sec+retH; // 예상퇴직금은 절반만 책임재산에
  if(!lk&&!special&&!gk&&d>=KEYDAY.liq&&d<N.longD&&Math.floor(liq/1e6)>Math.floor(pv/1e5)/10&&chance(N.liqVP)){lk='liqv';special='liqv'} // 185판 ⑤ 청산가치 보장 위반 사건(20~36일, 37일부터는 L1)
@@ -1187,10 +1191,11 @@ function makeRec(d,special){
   if(nOwn<2&&wrong.includes('asset')&&wrong.includes('tax'))wrong.splice(wrong.indexOf('asset'),1);
   wrong.sort((a,b)=>(b==='tax')-(a==='tax')); // 과세 먼저: 빠진 재산은 재산 오류에서 뺌
  }
+ if(FORCE&&!rec.gam&&!lk&&!/^(adc|term|byeol)/.test(special||'')){const nOwn=(house?1:0)+(car?1:0),ok=k=>act.includes(k)&&!((k==='asset'||k==='tax')&&!nOwn)&&!(k==='add'&&!ad)&&!(k==='ret'&&!retH)&&!(k==='prio'&&!taxP)&&!(k==='gar'&&!garA);wrong=FORCE.filter(ok);wrong.sort((a,b)=>(b==='tax')-(a==='tax'))} // 194판 겹친 문제
  if(/^(ret|prio|gar)T$/.test(special||''))wrong=[special.slice(0,-1)]; // 180판 튜토리얼 사건
  let kind=null;
  if(special==='term'){kind=pick(['plain','plain'])}
- if(special==='stmt'){kind=d>=KEYDAY.inc?pick(['clue','explain','plain']):pick(['clue','plain']);if(kind==='explain'&&!wrong.includes('inc'))wrong.push('inc')}
+ if(special==='stmt'){kind=d>=EXPDAY?pick(['clue','explain','plain']):pick(['clue','plain']);if(kind==='explain'&&!wrong.includes('inc'))wrong.push('inc')}
  wrong.forEach(k=>mutate(k,p,v,d));
  const exp=new Set(wrong);if(lk==='short'||lk==='none'||lk==='over')exp.add('long');if(lk==='tshort')exp.add('ltax');if(lk==='liqv'||lk==='minv')exp.add(lk); // 184·185판
  {const spk=special==='spA'?'A':special==='spB'?'B':special==='spB2'?'B2':(d>=SP1&&!special&&!rec.gam&&chance(N.spP))?pick(d>=SP2?['0','A','B','B2']:['0','A']):null; // 406: 배우자 명의 집
@@ -1207,7 +1212,7 @@ function makeRec(d,special){
   if(garA)pages[0].w.splice(1,0,{t:'월급이 압류돼 회사에 적립된 돈이 커서, 1회차에 한꺼번에 넣겠습니다.',k:'saj'});
   if(lk&&lk[0]==='t')pages[0].w.splice(1,0,{t:'가게를 하다 닫으면서 세금이 많이 밀렸습니다.',k:'saj'}); // 184판 L2 // 180판 나4 // 110판 대장님: 모든 진술서에 생활비 부족이 기본
   if(rec.gam)pages[R(1,SP-1)].w.push({t:rec.gam.k==='o'?'카드로 해외여행·명품을 샀습니다':rec.gam.k==='q'?'도박을 했지만 지금은 끊었습니다':'인터넷 도박으로 빚이 불었습니다',k:'gamw'}); // 추가 사정: 읽어 짚으면 보고(보상), 안 읽어도 개시 통과
-  if((chance(N.termP)&&!rec.gam)||special==='term'){const ok=special==='term'||chance(N.termOkP),why=pick(ok?T.termOk:T.termNo);rec.term={why,ok}; // 424: 단축 사유를 찾으면 담당 법관 보고(사유 아닌 낱말은 그냥 사정)
+  if((chance(N.termP)&&d>=TERM&&!rec.gam)||special==='term'){const ok=special==='term'||chance(N.termOkP),why=pick(ok?T.termOk:T.termNo);rec.term={why,ok}; // 424: 단축 사유를 찾으면 담당 법관 보고(사유 아닌 낱말은 그냥 사정)
    const lo=()=>{let m=0;pages.forEach((pg,i)=>{if(pg.w.length<pages[m].w.length)m=i});return m};pages[lo()].w.push({t:why,k:ok?'why':'saj'})}
   if(rec.sp&&rec.sp.k==='B2')pages[R(0,SP-1)].w.push({t:T.spSay,k:'sps'});
   rec.stmt={kind,pages,page:0,read:1,found:[]};
@@ -1264,7 +1269,7 @@ function docs(rec){
  const OB=()=>{if(rec.obj&&d>=OBJ){const o=rec.obj,k=o.k==='m'?'obj':'objn';L.push({t:'이의신청서',r:[['채권자',o.who+' (신청인 지인)','objn'],['채권액',won(o.amt),'objn'],['이의 사유',o.why,k],['첨부',o.k==='m'?'통장 사본':'없음',k]]})}}; // 190판: 8일 이의
  if(d<KEYDAY.inc)OB();
  if(d>=STMTDAY&&d<KEYDAY.inc)L.push({t:'수입지출목록',r:[['월 수입',won1(p.incList),'stmti'],['가구원 수',v.hh+'인','stmth']]}); // 146판: 진술서 짝 칸은 수입지출목록(6~8일엔 이 두 줄만)
- if(d>=KEYDAY.inc){L.push({t:'수입지출목록',r:[['월 수입',won1(p.incList),K('inc')],['가구원 수',v.hh+'인',K('liv')&&'hh'],['생계비',won1(p.livList),K('liv')]]});
+ if(d>=KEYDAY.inc){L.push({t:'수입지출목록',r:[['월 수입',won1(p.incList),K('inc')],['가구원 수',v.hh+'인',K('liv')?'hh':'stmth'],['생계비',won1(p.livList),K('liv')]]});
   if(v.ad){const a=v.ad,K2=(ok)=>K('add')&&(ok?'add':'addn');const wA=a.k==='교육비'?won2:won1;L[L.length-1].r.push(['추가 '+a.k,wA(p.addA),K('add')]);
    const pf=p.at==='none'?[['소명자료','없음',K2(1)]]:a.k==='주거비'?[['임대차계약서 월세',won1(a.amt),K2(p.at==='diff')]]:a.k==='의료비'?[['진료비 영수증 월평균',won1(a.amt),K2(p.at==='diff')]]:[['자녀 나이',a.age+'세',K2(p.at==='adult')],['학원비 영수증 월',won2(a.rc||a.amt),K2(p.at==='diff')]];
    L.push({t:'소명자료',r:pf})}
@@ -1284,7 +1289,7 @@ function renderWork(anim){
  hud(true);drawHud();
  const left=S.ahead?Math.max(0,preCap()-(S.pre||0)):Math.max(0,qd()-(S.today||0)),pi=Math.ceil(left/Math.max(1,S.ahead?preCap():qd())*5),pk=pi>0?'02'+'edcba'[pi-1]:'';
  const tabs=DOCS.map((x,i)=>{const lb=TABN[x.t]||x.t;return `<button data-t="${i}" class="${!rulesOpen&&(stmtOpen?REC.sv===i:(REC.view.includes(i)||REC.vb===i))?'on':''}${lb.length>=5?' lg':''}">${esc(lb)}</button>`}).join('')+(REC.stmt?`<button data-t="s" class="${stmtOpen&&!rulesOpen?'on':''}">진술서</button>`:''),ruleB=`<button data-t="r" class="rule ${rulesOpen?'on':''}">규칙</button>`+(bDay()?`<button data-t="ik" class="rule ik${S.ikSeen===S.day?'':' new'}">익현</button>`:''),nT=DOCS.length+(REC.stmt?1:0); // 145판 대장님: 규칙은 모니터 밖 시계 밑
- const panel=(REC.boss?REC.d:S.day)>=KEYDAY.inc?`<div class="panel">중위소득 60% · ${[1,2,3,4].map(h=>`${h}인 <b>${won1(PANEL[h])}</b>`).join(' · ')}</div>`:'';
+ const panel=(REC.boss?REC.d:S.day)>=KEYDAY.liv?`<div class="panel">중위소득 60% · ${[1,2,3,4].map(h=>`${h}인 <b>${won1(PANEL[h])}</b>`).join(' · ')}</div>`:'';
  let body='';
  if(rulesOpen){
   body=rulesHTML(REC.boss?Math.max(S.day,REC.d):S.day);
@@ -1370,9 +1375,9 @@ const ALT={liqv:['liqv'],minv:['minv'],long:['long'],ltax:['ltax'],byeol:['byeol
 const alt=(r,k)=>k==='stmt'?(r.clueType==='hh'?['stmt','hh','liv','stmth']:['stmt','inc','stmti']):(ALT[k]||[k]);
 function judgeMarks(r){const ex=[...r.exp];const cov=ex.filter(k=>alt(r,k).some(a=>r.marks.has(a)));const ok=new Set(ex.flatMap(k=>alt(r,k)));return{cov,miss:ex.filter(k=>!cov.includes(k)),stray:[...r.marks].filter(m=>!ok.has(m))}}
 /* 튜토리얼: 새 단계가 열리는 날 따라 하기(선택), 시계 멈춤 */
-const TUTD={1:['asset'],[KEYDAY.sec]:['sec','prior'],[STMTDAY]:['stmt','term'],[KEYDAY.inc]:['inc','liv','exp'],[PLANDAY]:['plan'],[KEYDAY.min]:['min'],[KEYDAY.liq]:['liq'],[KEYDAY.tax]:['tax'],[KEYDAY.add]:['add'],[ADD2]:['add'],[SP1]:['sp'],[SP2]:['spb','sps'],[ADC]:['adc','adcx'],[OBJ]:['objm','objn'],[GAM]:['gamc'],[N.retD]:['ret'],[N.prioD]:['prio'],[N.garD]:['gar'],[N.longD]:['long'],[N.ltaxD]:['ltax']};
-const TUTK={long:'3년 넘는 변제기간',ltax:'조세와 변제기간',ret:'예상퇴직금',prio:'조세 우선변제',gar:'압류적립금',asset:'재산',sec:'담보총액',prior:'종전 사건',stmt:'진술서',inc:'월 수입',liv:'생계비',plan:'변제계획안',min:'최저변제액',liq:'청산가치',tax:'과세증명',add:'추가 생계비',adc:'성년 자녀 가구원',objm:'이의 누락',objn:'이의 꽝',adcx:'성년 자녀 빼기',sp:'배우자 명의 집',spb:'금융거래내역',sps:'진술서 어긋남',term:'변제기간 단축'};
-const TUTL={long:'현재가치가 청산가치에 못 미치는데 변제기간이 36개월인지 보세요',ltax:'가용소득 합계가 우선변제(조세)에 못 미치는데 변제기간이 36개월인지 보세요',ret:'퇴직금 확인서의 절반만 재산목록에 들어갔는지 보세요',prio:'채권자목록의 세금이 변제계획안 우선변제에 전액 들어갔는지 보세요',gar:'압류적립금이 변제계획안 1회차에 들어갔는지 보세요',objm:'이의신청서에서 재산목록에 없는 재산이 드러났는지 보세요',objn:'이의신청서를 읽고 드러난 누락이 없으면 [개시]',adcx:'만 21세 이상이거나 소득이 많은 자녀를 가구원 수에 넣었는지 보세요',adc:'만 19·20세 자녀가 소득이 없거나 적은데 가구원 수에서 빠졌는지 보세요',sp:'청산가치에 배우자 명의 집값이 섞였는지 보세요',spb:'거래내역에서 누구 돈으로 샀는지 보세요',sps:'진술서와 거래내역이 어긋난 곳을 모두 짚으세요',term:'이번엔 보정이 아닙니다. 65세 이상·30세 미만·중증 장애·미성년 자녀 둘 이상이면 [담당 법관 보고]',add:'추가 생계비를 소명자료와 대조하세요',tax:'과세증명에 과세인데 재산목록에 없는 재산을 누르세요',asset:'모니터 안 단추를 누르면 서류가 튀어나옵니다. 두 서류에서 다른 칸을 누르세요',sec:'채권자목록과 재산목록의 담보총액이 같은지 보세요',prior:'종전 면책 확정일부터 5년 내 신청이면 [기각]',stmt:'진술서는 오른쪽 칸에 뜹니다. 글자를 누르면 그 사정이 떠오릅니다. 왼쪽 서류와 다른 말을 찾아 누르세요',exp:'진술서에 수입이 준 까닭이 적혀 있으면 수입이 달라도 [개시]',gamc:"진술서에 '생활비 부족' 말고 더 적힌 사정을 찾아 누르세요. 도박이라도 기각·보정하지 않습니다",inc:'월 수입 두 칸을 대조하세요',liv:'가구원 수로 중위소득 60%를 찾아 생계비와 대조',plan:'변제계획안 숫자도 다른 서류와 대조',min:'무담보총액으로 최저변제액을 셈해 보세요(50 미만 5%, 50 이상 3%+1)',liq:'청산가치와 책임재산 총액을 대조'};
+const TUTD={1:['asset'],[KEYDAY.sec]:['sec'],[PRIORDAY]:['prior'],[STMTDAY]:['stmt'],[OBJ]:['objm','objn'],[KEYDAY.inc]:['inc'],[TERM]:['term'],[KEYDAY.liv]:['liv'],[EXPDAY]:['exp'],[PLANDAY]:['plan'],[KEYDAY.add]:['add'],[KEYDAY.min]:['min'],[KEYDAY.liq]:['liq'],[MED]:['add'],[KEYDAY.tax]:['tax'],[GAM]:['gamc'],[N.retD]:['ret'],[ADC]:['adc','adcx'],[N.prioD]:['prio'],[N.longD]:['long'],[ADD2]:['add'],[SP1]:['sp'],[OVR]:['gamo'],[SP2]:['spb','sps'],[N.garD]:['gar'],[N.ltaxD]:['ltax']}; // 192판: 하루 하나(11 별제권·15 집은 튜토리얼 없이 새 규칙)
+const TUTK={gamc:'도박',gamo:'과소비',long:'3년 넘는 변제기간',ltax:'조세와 변제기간',ret:'예상퇴직금',prio:'조세 우선변제',gar:'압류적립금',asset:'재산',sec:'담보총액',prior:'종전 사건',stmt:'진술서',inc:'월 수입',liv:'생계비',plan:'변제계획안',min:'최저변제액',liq:'청산가치',tax:'과세증명',add:'추가 생계비',adc:'성년 자녀 가구원',objm:'이의 누락',objn:'이의 꽝',adcx:'성년 자녀 빼기',sp:'배우자 명의 집',spb:'금융거래내역',sps:'진술서 어긋남',term:'변제기간 단축'};
+const TUTL={long:'현재가치가 청산가치에 못 미치는데 변제기간이 36개월인지 보세요',ltax:'가용소득 합계가 우선변제(조세)에 못 미치는데 변제기간이 36개월인지 보세요',ret:'퇴직금 확인서의 절반만 재산목록에 들어갔는지 보세요',prio:'채권자목록의 세금이 변제계획안 우선변제에 전액 들어갔는지 보세요',gar:'압류적립금이 변제계획안 1회차에 들어갔는지 보세요',objm:'이의신청서에서 재산목록에 없는 재산이 드러났는지 보세요',objn:'이의신청서를 읽고 드러난 누락이 없으면 [개시]',adcx:'만 21세 이상이거나 소득이 많은 자녀를 가구원 수에 넣었는지 보세요',adc:'만 19·20세 자녀가 소득이 없거나 적은데 가구원 수에서 빠졌는지 보세요',sp:'청산가치에 배우자 명의 집값이 섞였는지 보세요',spb:'거래내역에서 누구 돈으로 샀는지 보세요',sps:'진술서와 거래내역이 어긋난 곳을 모두 짚으세요',term:'이번엔 보정이 아닙니다. 65세 이상·30세 미만·중증 장애·미성년 자녀 둘 이상이면 [담당 법관 보고]',add:'추가 생계비를 소명자료와 대조하세요',tax:'과세증명에 과세인데 재산목록에 없는 재산을 누르세요',asset:'모니터 안 단추를 누르면 서류가 튀어나옵니다. 두 서류에서 다른 칸을 누르세요',sec:'채권자목록과 재산목록의 담보총액이 같은지 보세요',prior:'종전 면책 확정일부터 5년 내 신청이면 [기각]',stmt:'진술서는 오른쪽 칸에 뜹니다. 글자를 누르면 그 사정이 떠오릅니다. 왼쪽 서류와 다른 말을 찾아 누르세요',exp:'진술서에 수입이 준 까닭이 적혀 있으면 수입이 달라도 [개시]',gamc:"진술서에 '생활비 부족' 말고 더 적힌 사정을 찾아 누르세요. 도박이라도 기각·보정하지 않습니다",gamo:"진술서에 '생활비 부족' 말고 더 적힌 사정을 찾아 누르세요. 과소비라도 기각·보정하지 않습니다",inc:'월 수입 두 칸을 대조하세요',liv:'가구원 수로 중위소득 60%를 찾아 생계비와 대조',plan:'변제계획안 숫자도 다른 서류와 대조',min:'무담보총액으로 최저변제액을 셈해 보세요(50 미만 5%, 50 이상 3%+1)',liq:'청산가치와 책임재산 총액을 대조'};
 function tutSteps(d){if(d===1)return[{k:'asset',clean:1},{k:'asset',guide:1},{solo:1}];return TUTD[d].map(k=>({k,guide:1})).concat({solo:1})}
 const tutStep=()=>S.tut&&S.tut[S.tutI||0];
 function tutRec(st){
@@ -1383,7 +1388,7 @@ function tutRec(st){
   const k=st.k;
   if(k==='prior'){const r=makeRec(d,null);if(r.prior&&r.prior.within&&!r.wrong.length)return r;continue}
   if(k==='stmt'){const r=makeRec(d,'stmt');if(r.stmt.kind==='clue'&&!r.wrong.length&&!r.term)return r;continue}
-  if(k==='gamc')return makeRec(d,'gamc');
+  if(k==='gamc'||k==='gamo')return makeRec(d,k);
   if(k==='exp'){const r=makeRec(d,'stmt');if(r.stmt.kind==='explain'&&!r.exp.size&&!r.term)return r;continue} // 108판: 해명 있으면 개시
   if(k==='term'){const r=makeRec(d,'term');if(r.stmt.kind!=='clue'&&!r.wrong.length)return r;continue}
   if(k==='adcx'){const r=makeRec(d,k);if(r.adc&&r.adc.k==='xo')return r;continue} // 가구원 1인이면 넣을 자녀가 없어 다시
@@ -1391,7 +1396,7 @@ function tutRec(st){
   if(k==='ret'||k==='prio'||k==='gar')return makeRec(d,k+'T'); // 180판
   if(k==='adc'||k==='objm'||k==='objn')return makeRec(d,k);
   if(k==='sp'||k==='spb'||k==='sps')return makeRec(d,{sp:'spA',spb:'spB',sps:'spB2'}[k]);
-  if(k==='add'){for(let j=0;j<40;j++){const r=makeRec(d,null);if(only(r,'add')&&(td<ADD2||r.p.at==='adult'))return r}continue} // 186판: 50일 튜토리얼이 600번 안에 못 찾고 아무 사건이 나오던 것(185판부터 절반쯤)
+  if(k==='add'){for(let j=0;j<40;j++){const r=makeRec(d,null);if(only(r,'add')&&(td<MED?r.v.ad.k==='주거비':td<ADD2?r.v.ad.k==='의료비':(r.v.ad.k==='교육비'&&r.p.at==='adult')))return r}continue} // 186판: 50일 튜토리얼이 600번 안에 못 찾고 아무 사건이 나오던 것(185판부터 절반쯤)
   if(k==='plan'){const r=makeRec(d,null);if((only(r,'sec')&&r.p.secPlan!==r.p.secC)||(only(r,'inc')&&r.p.incPlan!==r.p.incCert&&r.p.incList===r.p.incCert))return r;continue}
   const r=makeRec(d,null);if(only(r,k)&&(td!==1||r.p.aw==='차 번호'))return r; // 100판: 1~29일은 임차인이라 등기부가 없음 → 1일째는 차 번호 대조
  }
@@ -1407,7 +1412,7 @@ function assetPair(W,doc){
   if(x.t===doc&&hs[vi])hs[vi].classList.add('blink')});
 }
 const tabOf=t=>DOCS.findIndex(x=>x.t===t);
-function tutLine(){const st=tutStep();if(!st)return '';if(st.solo)return '혼자 해 보세요';if(REC.sp&&REC.sp.k==='B2'&&canRep())return '[담당 법관 보고] · 진술서가 어긋나면 보고로 끝냅니다';if(st.k==='gamc'&&REC.gam){if(REC.reported)return '이제 [개시]';if(canRep())return '[담당 법관 보고] · 체력이 들지만 신청인을 돕습니다'}if(st.k==='term'&&REC.term){if(REC.reported)return '고칠 곳이 없으면 [개시]';if(canRep())return '[담당 법관 보고]를 누르세요 · 보정이 아닙니다'}if(st.clean){tutSee();return REC.tutSaw.has('등록원부')?'같으면 고칠 것 없음 → [개시]':'재산목록 차 번호와 등록원부 차 번호가 같은지 보세요'}if(tutCov())return REC.exp.has('prior')?'[기각]':'다른 곳을 찾았으면 [보정](고쳐 오라는 권고)';return TUTL[st.k]}
+function tutLine(){const st=tutStep();if(!st)return '';if(st.solo)return '혼자 해 보세요';if(REC.sp&&REC.sp.k==='B2'&&canRep())return '[담당 법관 보고] · 진술서가 어긋나면 보고로 끝냅니다';if(/^gam[co]$/.test(st.k)&&REC.gam){if(REC.reported)return '이제 [개시]';if(canRep())return '[담당 법관 보고] · 체력이 들지만 신청인을 돕습니다'}if(st.k==='term'&&REC.term){if(REC.reported)return '고칠 곳이 없으면 [개시]';if(canRep())return '[담당 법관 보고]를 누르세요 · 보정이 아닙니다'}if(st.clean){tutSee();return REC.tutSaw.has('등록원부')?'같으면 고칠 것 없음 → [개시]':'재산목록 차 번호와 등록원부 차 번호가 같은지 보세요'}if(tutCov())return REC.exp.has('prior')?'[기각]':'다른 곳을 찾았으면 [보정](고쳐 오라는 권고)';return TUTL[st.k]}
 function hk0(){const st=tutStep();return st&&st.k}
 function tutDeco(){
  const W=ST.querySelector('.work'),st=tutStep();if(!W||!st||st.solo)return;
@@ -1415,7 +1420,7 @@ function tutDeco(){
  if(st.clean){const cur=tutSee();if(cur!=='등록원부'){on(`[data-t="${tabOf('등록원부')}"]`,'glow');if(!REC.tutSaw.has('등록원부'))return}assetPair(W,'등록원부');on('[data-o="0"]','glow');return} // 100판: 1일째는 차 번호(임차인이라 등기부 없음)
  if(st.k==='asset'&&(S.tutD||S.day)===1&&!tutCov()){if(tutSee()!=='등록원부')on(`[data-t="${tabOf('등록원부')}"]`,'glow');assetPair(W,'등록원부');return}
  if(REC.sp&&REC.sp.k==='B2'&&canRep()){on('#report','glow');return}
- if(hk0()==='gamc'&&REC.gam){if(REC.reported){on('[data-o="0"]','glow');return}if(canRep()){on('#report','glow');return}if(!stmtOpen){on('[data-t="s"]','glow');return}const tw=[...W.querySelectorAll('.word.tap')].filter(x=>/도박|명품/.test(x.textContent));if(tw.length)tw.forEach(x=>x.classList.add('blink'));else on('#flip','glow');return}
+ if(/^gam[co]$/.test(hk0())&&REC.gam){if(REC.reported){on('[data-o="0"]','glow');return}if(canRep()){on('#report','glow');return}if(!stmtOpen){on('[data-t="s"]','glow');return}const tw=[...W.querySelectorAll('.word.tap')].filter(x=>/도박|명품/.test(x.textContent));if(tw.length)tw.forEach(x=>x.classList.add('blink'));else on('#flip','glow');return}
  if(hk0()==='exp'){if(!stmtOpen){on('[data-t="s"]','glow');return}on('[data-o="0"]','glow');return}
  if(hk0()==='objm'||hk0()==='objn'){const i=DOCS.findIndex(x=>x.t==='이의신청서');if(stmtOpen||!REC.view.includes(i)){on(`[data-t="${i}"]`,'glow');return}if(hk0()==='objn'){on('[data-o="0"]','glow');return}if(!REC.marks.has('obj')){on('td.k-obj');return}}
  if(hk0()==='sps'){if(!REC.marks.has('sps')){if(!stmtOpen){on('[data-t="s"]','glow');return}const tw=[...W.querySelectorAll('.word.tap')].filter(x=>x.textContent===T.spSay);if(tw.length)tw.forEach(x=>x.classList.add('blink'));else on('#flip','glow');return}
@@ -1497,7 +1502,7 @@ function verdict(good,why,n,again){ // 결과 말 없음: 맞으면 다음 사�
 function retry(r){ // 잘못 누르면 힌트만 주고 같은 사건에서 다시
  const jm=judgeMarks(r),bad=new Set(r.exp.size?jm.stray:[...r.marks]);
  for(const id of [...r.circ]){let k;if(id.startsWith('s:'))k='stmt';else{const[i,j]=id.split(':').map(Number);const row=DOCS[i]&&DOCS[i].r[j];k=row&&row[2]}if(k&&k!=='prior'&&bad.has(k))r.circ.delete(id)}
- recalc();paused=false;renderWork();if(S.tut)tutFlash(r);else if((r.wrongN=(r.wrongN||0)+1)>=2){if(r.exp.size||(r.prior&&r.prior.within)){r.rlShow=1;simShow(r,null,1)}else tutFlash(r)} // 160판 대장님: 시뮬2 판정 보여 주기를 실제 게임에도(두 번째 틀림부터)
+ recalc();paused=false;renderWork();if(S.tut)tutFlash(r);else if((r.wrongN=(r.wrongN||0)+1)>=(r.hard?1:2)){if(r.exp.size||(r.prior&&r.prior.within)){r.rlShow=1;simShow(r,null,r.hard?2:1)}else tutFlash(r)} // 160판 대장님: 시뮬2 판정 보여 주기를 실제 게임에도(두 번째 틀림부터)
  if(0)tutFlash(r); // 같은 건 두 번째 틀림부터 어긋난 칸 한 번 깜빡임(말 없음)
 }
 function leave(full){ // 퇴근: 남은 시간은 연차 도토리에서 차감(사건 한 건 시간 단위, 올림). full=내일 것을 다 당겨 할 일이 없음 → 차감 없음
@@ -1527,7 +1532,8 @@ async function submit0(o){
  if(good)S.ev+=Math.round(N.done*Math.max(1,nGood)*(again?N.retryShare:1));else{S.rejToday=(S.rejToday||0)+1;S.rejN=(S.rejN||0)+1;if(S.rejToday>=3)S.ev-=N.rej}
  const why=good?'':whyBoo(r,o);let lost=0;
  if(!good&&!r.auto&&!S.tut){lost=Math.max(0,Math.min(N.wrongMin,1079-S.min));S.min+=lost;S.lostToday=(S.lostToday||0)+lost;if(!r.retried){r.retried=true;S.retryToday=(S.retryToday||0)+1}}
-r.lastO=r.auto?null:o; basisShow(r); verdict(good,why+(lost?` · ${Math.round(lost)}분 지남`:''),(o===2&&!r.auto)?0:nGood,again); // 기각은 사진 안 띄움(대장님 12-02: 채무자 기분)
+if(!r.auto&&!S.tut){S.revW=S.revW||{};if(!good)new Set([...(r.exp||[])].map(k=>K2T[k]||k)).forEach(k=>S.revW[k]=(S.revW[k]||0)+1);else if(r.revK&&S.revW[r.revK]>0)S.revW[r.revK]--} // 193판
+r.lastO=r.auto?null:o; if(!(good&&o!==0&&!S.tut&&!SIM.on&&(r.exp.size||(r.prior&&r.prior.within))))basisShow(r); // 194판: 맞힌 보정은 해설에서 짝마다 verdict(good,why+(lost?` · ${Math.round(lost)}분 지남`:''),(o===2&&!r.auto)?0:nGood,again); // 기각은 사진 안 띄움(대장님 12-02: 채무자 기분)
 if(good&&!r.auto&&!S.tut){if((S.bal||0)>0)wl(-Math.min(S.bal,N.okBal),'정답 판정');S.dan=Math.min(100,(S.dan||0)+N.okDan)} // 133판: 정답은 사랑 쪽일 때만 일 쪽으로, 선도술 단련은 정답으로
 S.jl=S.jl||[];S.jl.push({d:S.day,o:r.auto?'도토리':['개시','보정','기각'][o],ok:good?1:0,f:fair?1:0,why:why,st:r.stmt?({clue:'단서',explain:'해명',plain:'평범'})[r.stmt.kind]:'',x:[...r.exp].map(k=>(DN[k]||k)+(k==='asset'&&r.p.aw?'('+r.p.aw+')':'')).join(','),ms:Date.now()-(r.t0||0),b:r.boss?r.d:0});drawHud();
  if(r.duo&&!r.auto){if(good){r.duo=0;qS('a').d++;meetA(null);duoSay(DUOG[((S.duoN||1)-1)%DUOG.length],0,2600)}else duoSay('음... 다시 같이 봐요.',1)} // 161판
@@ -1590,6 +1596,21 @@ async function trustHint(r){const ok=()=>REC===r&&!r.done&&S.screen==='work',w=m
   if(k==='asset'&&r.p&&r.p.aw){const lab=r.p.aw==='주소'?'집 주소':'차 번호';DOCS.forEach((x,i)=>{if(x.t==='재산목록')x.r.forEach((rw,j)=>{if(rw[0]===lab)E.push(ST.querySelector(`.work td[data-c="${i}:${j}"]`))})})}
   if(!E.length&&k==='prior')E=[ST.querySelector('.work [data-o="2"]')];
   fl(E);await w(1600)}}
+const K2T={liqv:'liq',minv:'min',obj:'objm'}; // 193판: 사건 오류 키 → 튜토리얼 키
+function revPick(){const L=[...new Set(Object.keys(TUTD).map(Number).filter(x=>x<S.day).flatMap(x=>TUTD[x]))];if(!L.length)return null;
+ const W=S.revW||{},Lt=S.revL||{},w=L.filter(k=>W[k]>0).sort((a,b)=>W[b]-W[a]);if(w.length)return w[0];
+ return L.slice().sort((a,b)=>(Lt[a]||0)-(Lt[b]||0))[0]}
+let FORCE=null; // 194판
+const COMBO=[{k:['inc','liv'],s:2},{k:['asset','tax'],s:2},{k:['min','liq'],s:2},{k:['gar','prio'],s:2},{k:['add','liv'],s:3},{k:['ret','liq'],s:3},{k:['sp','ret'],s:4,sp:'spA'},{k:['obj','liq'],s:4,sp:'objm'}]; // 194판 두 겹(점수=기준 수 합)
+function makeHard(d,c){const want=c.k.slice().sort().join();FORCE=c.k.filter(k=>k!=='sp'&&k!=='obj');try{for(let i=0;i<800;i++){const r=makeRec(d,c.sp||null);
+  if([...r.exp].sort().join()!==want||(r.prior&&r.prior.within)||r.term||r.gam||r.adc)continue;
+  if(c.k.includes('add')&&!(r.v.ad&&r.v.ad.k==='주거비'))continue;
+  if(c.k.includes('tax')&&((r.p.aw==='주소'&&r.p.tw==='집')||(r.p.aw==='차 번호'&&r.p.tw==='차')))continue;
+  const D=docs(r),keys=new Set();D.forEach(x=>x.r.forEach(w=>w[2]&&keys.add(w[2])));if(![...r.exp].every(k=>(ALT[k]||[k]).some(a=>keys.has(a))))continue;
+  r.hard=c;return r}}finally{FORCE=null}return null}
+function hardLeft(){if(S.hardD!==S.day){S.hardD=S.day;S.hardN=0}return S.hardN<(S.day>=HARD3?N.hard3:N.hard2)}
+function hardNext(){if(S.day<HARD3){const L=COMBO.slice().sort((a,b)=>a.s-b.s);S.hardI=(S.hardI||0)+1;return L[(S.hardI-1)%L.length]}
+ let t=Math.random()*COMBO.reduce((a,c)=>a+c.s,0);for(const c of COMBO){t-=c.s;if(t<=0)return c}return COMBO[COMBO.length-1]}
 function nextRec0(anim){
  const first=!S.storyDone;S.storyDone=true;
  let sp=null;
@@ -1598,7 +1619,10 @@ function nextRec0(anim){
  else if((S.bossQ||[]).length&&!S.ahead){ // 과장 배당 사건(밀린 것 포함)을 먼저: 지금보다 한 단계 뒤 규칙이 붙은 사건
   REC=makeRec(S.bossQ[0],null);REC.boss=true;if(first)S.storyDone=false;sp=null;
  }
+ else if(!first&&S.revD!==S.day&&S.day>=2){S.revD=S.day;const k=revPick();if(k){const t=S.tutD;S.tutD=S.day;REC=tutRec({k});S.tutD=t;REC.revK=k}else REC=makeRec(S.day,sp)} // 193판 복습
+ else if(!first&&S.day>=HARD2&&hardLeft()){const r=makeHard(S.day,hardNext());if(r){S.hardN++;REC=r}else REC=makeRec(S.day,sp)} // 194판 어려운 문제
  else REC=makeRec(S.day,sp);
+ if(!S.tut){S.revL=S.revL||{};for(const k of REC.exp||[])S.revL[K2T[k]||k]=S.day;if(REC.revK)S.revL[REC.revK]=S.day}
  REC.t0=Date.now();REC.photo=kid();if(sp==='byeol')REC.bi=BYEOL_DAYS.indexOf(S.day);
  DOCS=docs(REC);stmtOpen=false;rulesOpen=false;
  const keyed=DOCS.map((x,i)=>x.r.some(r=>r[2])?i:-1).filter(i=>i>=0);
@@ -2269,7 +2293,7 @@ async function opening(){
  await choose(box,['출근한다']);
 }
 /* 106판: 분기 시작(시험용). 새 규칙이 열리는 날부터 바로 시작. 시소·연차는 모형(성실+연차, 보정 체력 .5) 400판의 그날 중앙값 */
-const BR={37:[1,5.8,3],81:[3.8,4,4],76:[3.8,4,4],79:[3.8,4,4],83:[-1,6,3],60:[1,6,4],4:[0,1,0],6:[0,3,1],8:[0,4.5,1],9:[0,5.5,2],13:[0,6.5,2],17:[-2,6,1],20:[1,4.5,3],30:[4,4.8,2],35:[1,5.8,3],40:[2,4.5,3],45:[-1,6,3],50:[4,4.5,4],55:[1,6,4],65:[1,6,4],70:[3.8,4,4],89:[-1,6,3]};
+const BR={1:[0,0,0],5:[0,3,1],10:[0,5.5,2],15:[0,6.5,2],20:[-2,6,1],25:[1,4.5,3],30:[1,4.5,3],33:[4,4.8,2],38:[1,5.8,3],45:[-1,6,3],60:[1,6,4],70:[3.8,4,4],89:[-1,6,3]}; // 192판(값 임시)
 function branchPick(){
  closeModal();
  const box=modal(`<h3>분기 시작</h3><p style="font-size:13px;margin:0 0 8px;color:var(--mist)">그날 아침부터. 시소·연차는 평균 상태. 이어 하기 기록은 지워집니다.</p><div class="brg">${Object.keys(BR).map(d=>`<button class="btn" data-d="${d}">${d}일</button>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn" id="brX">닫기</button></div>`);
@@ -2584,8 +2608,8 @@ function simShow(r,o,rl){if(r.prior&&r.prior.within&&!r.searched){r.searched=tru
   rulesOpen=false;r.simIds=[];
   const openK=k0=>{let ix=has(own(k0).concat(XK[k0]||[]));{const K=own(k0).concat(XK[k0]||[]),val=i=>String(((DOCS[i].r||[]).find(w=>K.includes(w[2]))||[])[1]);for(let x=0;x<ix.length;x++)for(let y=x+1;y<ix.length;y++)if(val(ix[x])!==val(ix[y])){ix=[ix[x],ix[y]];x=y=99}}stmtOpen=false;if(ix.length){REC.ord=ix.length>1?ix.slice(0,2):[ix[0]].concat((REC.ord||[]).filter(v=>v!==ix[0]));layView()}renderWork()};
   const openS=()=>{const ix=stK==='sps'?has(['spb']):has(alt(r,stK).filter(x=>!['stmt','term','sps'].includes(x)));if(ix.length)REC.sv=ix[0];stmtOpen=true;r.stmt.page=Math.max(0,r.stmt.pages.findIndex(pg=>pg.w.some(w=>w.k===stK)));renderWork()};
-  const seq=KS.map(k=>()=>{openK(k);simLine([k],own)});if(stK&&r.stmt)seq.push(()=>{openS();simLine([stK],own)});
-  const T=rl?1800:Math.max(1200,3000/SIM.spd),tot=seq.length>1?seq.length*T:0;
+  const seq=KS.map(k=>()=>{openK(k);simLine([k],own);if(rl)basisShow(r,[k])});if(stK&&r.stmt)seq.push(()=>{openS();simLine([stK],own)});
+  const T=rl?(rl===2?2600:1800):Math.max(1200,3000/SIM.spd),tot=seq.length>1?seq.length*T:0;
   if(!seq.length)renderWork();
   seq.forEach((f,i)=>i?setTimeout(()=>{if(REC===r&&!r.done&&(SIM.on||rl)&&S.screen==='work')f()},i*T):f());
   if(tot)SIM.shw=Date.now()+tot; // 짝을 다 보여 줄 때까지 게임 시계 멈춤
