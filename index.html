@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 212판</title>
+<title>개인회생과 직원 213판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -1174,7 +1174,7 @@ function makeRec(d,special){
  let liq=house+car-sec+retH; // 예상퇴직금은 절반만 책임재산에
  if(!lk&&!special&&!gk&&d>=KEYDAY.liq&&d<N.longD&&Math.floor(liq/1e6)>Math.floor(pv/1e5)/10&&chance(N.liqVP)){lk='liqv';special='liqv'} // 185판 ⑤ 청산가치 보장 위반 사건(20~36일, 37일부터는 L1)
  if(lk!=='liqv'&&liq>pv){sec=house+car+retH-Math.floor(pv*(.5+Math.random()*.4)/1e6)*1e6;liq=house+car-sec+retH;if(sec>house+car){sec=house+car;retH=Math.max(retH?1e6:0,liq);liq=retH}}
- if(lk&&lk!=='liqv'){const P=m=>Math.round(av*m*PVF(m)/1e3)*1e3,F=x=>Math.floor(x/1e6)*1e6;retH=0;garA=0;if(lk[0]!=='t')taxP=0;let M=0;
+ if(lk&&lk!=='liqv'){const P=m=>Math.round(av*m*PVF(m)/1e3)*1e3,F=x=>Math.floor(x/1e6)*1e6;retH=0;garA=0;liq=Math.max(0,house+car-sec);if(lk[0]!=='t')taxP=0;let M=0; /* 213판 E04: 퇴직금 뺀 뒤 청산가치 다시 셈 */
   if(lk==='ok'||lk==='short'){for(let t=0;t<30&&!M;t++){const m=R(44,60),L=F(P(m))-R(0,1)*1e6;if(L>=F(P(36))+2e6){M=m;liq=L;sec=house+car-liq}}if(!M){lk=null;special=null}else if(lk==='ok'){mo=M;sum=av*M;pv=P(M)}}
   else if(lk==='none'||lk==='over'){mo=lk==='none'?pick([42,48,54,60]):pick([66,72]);sum=av*mo;pv=P(mo)}
   else if(lk[0]==='t'){for(let t=0;t<30&&!M;t++){const m=R(42,60),T=F(av*m)-R(0,1)*1e6;if(T>=F(av*36)+2e6){M=m;taxP=T}}if(!M){lk=null;special=null;taxP=0}else if(lk==='tok'){mo=M;sum=av*M;pv=P(M)}}
@@ -1257,8 +1257,8 @@ function mutate(k,p,v,d){
  if(k==='tax'){const hs=v.house&&(!v.car||chance(.5));p.tw=hs?'집':'차';if(hs)p.addrA='없음';else p.plateA='없음'}
  if(k==='asset'){p.aw=p.addrA==='없음'?'차 번호':p.plateA==='없음'?'주소':chance(.5)?'주소':'차 번호';if(p.aw==='주소')p.addrA=p.addrA.replace(/(\d)$/,m=>String((+m-1+R(1,8))%9+1));else p.plateA=p.plateA.replace(/(\d{4})$/,m=>String((+m+R(1,8)-1000)%9000+1000))}
  if(k==='sec'){const dv=R(1,9)*1e6;if(d>=PLANDAY&&chance(.4))p.secPlan+=dv;else p.secA+=dv}
- if(k==='inc'){const dv=R(1,4)*1e5*(chance(.5)?1:-1);if(d>=PLANDAY&&chance(.4))p.incPlan+=dv;else{p.incList+=dv;p.incPlan=p.incList}}
- if(k==='liv'){const dv=R(2,6)*1e5;p.livList+=dv;p.livPlan+=dv}
+ if(k==='inc'){let dv=R(1,4)*1e5*(chance(.5)?1:-1);const av0=p.incPlan-p.livPlan-(v.ad?v.ad.amt:0);if(dv<0&&av0+dv<1e5)dv=-dv; /* 213판 E03 */if(d>=PLANDAY&&chance(.4))p.incPlan+=dv;else{p.incList+=dv;p.incPlan=p.incList}}
+ if(k==='liv'){let dv=R(2,6)*1e5;const av0=p.incPlan-p.livPlan-(v.ad?v.ad.amt:0);if(av0-dv<1e5)dv=-dv; /* 213판 E03: 늘리면 가용소득이 0 이하가 될 때는 줄여 적음 */p.livList+=dv;p.livPlan+=dv}
  if(k==='min'){const t=v.minC,dv=R(3,20)*1e5;p.minC=t-dv>=1e5&&chance(.5)?t-dv:t+dv} // 185판 ⑥a 산식과 다른 숫자(0보다 큼)
  if(k==='liq'){const m=Math.floor(v.liq/1e6);p.liqPlan=m>=1?v.liq-R(1,Math.min(30,m))*1e6:v.liq+R(5,30)*1e6} // 157판 대장님: 청산가치는 0 이상(책임재산이 1 미만이면 부풀려 적은 쪽으로 어긋남)
 }
