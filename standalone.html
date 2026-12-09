@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 188판</title>
+<title>개인회생과 직원 189판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -722,6 +722,13 @@ body:not(.woSim):has(>#v2c) #app{visibility:hidden} /* 시뮬2·3·4 빠르게 �
 </div>
 <script>
 {
+const TSC={k:1}; // 189판: 시간 배율(빠르게 감기 동안만 FFK)
+(()=>{const oST=window.setTimeout.bind(window),oCT=window.clearTimeout.bind(window),oCI=window.clearInterval.bind(window),oDN=Date.now.bind(Date);let rb=oDN(),vb=rb;
+ window.__setTS=k=>{if(k===TSC.k)return;const r=oDN();vb+=(r-rb)*TSC.k;rb=r;TSC.k=k};
+ Date.now=()=>vb+(oDN()-rb)*TSC.k;
+ window.setTimeout=(f,d,...a)=>oST(f,Math.max(0,(+d||0)/TSC.k),...a);
+ const IV=new Map();let ivN=1e7;window.setInterval=(f,d,...a)=>{const id=ivN++;const run=()=>IV.set(id,oST(()=>{if(!IV.has(id))return;run();f(...a)},Math.max(1,(+d||0)/TSC.k)));run();return id};
+ window.clearInterval=id=>{if(IV.has(id)){oCT(IV.get(id));IV.delete(id)}else oCI(id)};})();
 const $=s=>document.querySelector(s);
 const ST=$('#stage'),OV=$('#ov'),PH=$('#phone'),PB=$('#phoneBtn');
 const use=n=>(window.claude&&window.claude.use)?window.claude.use(n).catch(()=>null):Promise.resolve(null);
@@ -2437,7 +2444,8 @@ function v2Up(){if(!SIM.v2||SIM.ff||!S)return;if(OV.classList.contains('on')){to
   SIM.v2.sp=SIM.spd;SIM.v2.up=(SIM.v2.up||0)+1;SIM.v2.from=S.day;SIM.watch=n;SIM.spd=8;N.dayMs=SIM.base/SIM.spd;SIM.ff=1;SIM.hold=false;
   if(RUN){RUN.sim=(RUN.sim||'')+' · '+n+'일 다시';saveRuns(loadRuns().map(r=>r.id===RUN.id?RUN:r))}
   simBadge();v2Cover()}}
-function ff2Off(){SIM.ff=0;$('#v2c')?.remove()}
+function ff2Off(){SIM.ff=0;window.__setTS(1);$('#v2c')?.remove()}
+const FFK=20; // 189판: 빠르게 감기 배율(시뮬2·3·4)
 function v2Why(){const v=SIM.v2,r=[];if(!v||!S)return r;const E=V2E[v.e];
  if(Math.abs(S.cb||0)>=N.cRed)r.push('양심·체력이 빨간불이라 배드 결말로 갑니다.');
  if(twoQ())r.push('두 그녀에게 마음이 나뉘어 천벌 결말로 갑니다.');
@@ -2463,7 +2471,7 @@ function simStart(d){
  const go=()=>{document.body.classList.remove('woSim');if(SIM.ffWO!=null){SIM.ff=SIM.ffWO;SIM.ffWO=null}if(!SIM.on||!S)return;simBadge();clearTimeout(SIM.t);simLoop();runDays()}; // 179판 대장님: 시뮬에도 프롤로그
  SIM.ffWO=SIM.ff;SIM.ff=0;document.body.classList.add('woSim');worldOpen(go);
 }
-function simStop(msg){if(!SIM.on)return;ff2Off();SIM.v2=null;SIM.rg=null;SIM.on=false;SIM.hold=false;clearTimeout(SIM.t);if(SIM.base)N.dayMs=SIM.base;const b=$('#simb');if(b)b.remove();if(msg)toast(msg,'news',2000)}
+function simStop(msg){window.__setTS(1);if(!SIM.on)return;ff2Off();SIM.v2=null;SIM.rg=null;SIM.on=false;SIM.hold=false;clearTimeout(SIM.t);if(SIM.base)N.dayMs=SIM.base;const b=$('#simb');if(b)b.remove();if(msg)toast(msg,'news',2000)}
 function simBadge(){let b=$('#simb');if(!b){b=document.createElement('div');b.id='simb';$('#app').appendChild(b)}
  b.title=`${SIM.hold?'일시정지':'자동 진행 중'} · ${SIMG[SIM.goal]}${SIM.jo?' · 판정만':''} · ${SIM.spd}배`;b.innerHTML=`<span>${SIM.hold?'정지':'시뮬'}${SIM.jo?'·판정':''}</span><button data-k="p">${SIM.hold?'▶':'⏸'}</button><button data-k="s">${SIM.spd}배</button>${SIM.v2&&!SIM.ff&&S&&S.day<89?'<button data-k="u" title="선계로 올라가기">☁</button>':''}<button data-k="x">■</button>`;
  b.onclick=e=>{e.stopPropagation();const k=e.target.dataset&&e.target.dataset.k;if(!k)return;
@@ -2472,7 +2480,7 @@ function simBadge(){let b=$('#simb');if(!b){b=document.createElement('div');b.id
   if(k==='x'){simStop('시뮬레이션을 멈췄습니다. 이제 직접 하시면 됩니다.');return}
   if(k==='u'){v2Up();return} // 164판
   simBadge()}}
-function simLoop(){if(!SIM.on)return;try{simTick()}catch(e){console.error(e)}SIM.t=setTimeout(simLoop,SIM.ff?25:Math.max(110,650/SIM.spd))}
+function simLoop(){window.__setTS(SIM.on&&SIM.ff&&!document.body.classList.contains('woSim')?FFK:1);if(!SIM.on)return;try{simTick()}catch(e){console.error(e)}SIM.t=setTimeout(simLoop,SIM.ff?25:Math.max(110,650/SIM.spd))}
 function simClick(bs){const T=bs.map(b=>b.textContent.trim());const i=simChoose(T);if(i>=0&&bs[i])bs[i].click()}
 function simChoose(T){
  const t=simTarget(),c=S?S.cb||0:0,love=simWantLove(),f=re=>T.findIndex(x=>re.test(x));let i=-1;const g0=SIM.goal,W=g0==='weda'?'a':g0==='wedb'?'b':null,hot=S&&(S.bal||0)>=18; // 151판: 결혼 목표는 그 그녀 퀘스트를, 승천 목표는 피함
