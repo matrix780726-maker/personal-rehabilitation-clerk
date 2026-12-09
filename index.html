@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 206판</title>
+<title>개인회생과 직원 207판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -790,14 +790,14 @@ const T={
  dinNo:'음...',cheers:'건배!',abu:'과장님! 딸랑딸랑~ 사랑합니다~ 과장님',abuRe:'허허.',jik:'과장님 회식이나 행사가 너무 잦습니다.',jikRe:'...',second:'서운하네',secondYes:'응.',secondNo:'응.',secondIn:'여러분들 기억할게요.',
  mw:['기각 이유가 궁금해서요.','제 사건 담당자 뵐 수 있나요?','너무나 답답해서요.','으아아아아!'],
  termOk:['만 67세','만 65세','만 26세','만 29세','중증 장애','미성년 자녀 둘','미성년 자녀 셋'],termNo:['만 45세','만 30세','만 52세','만 64세','경증 장애','미성년 자녀 하나','성년 자녀 둘'],
-spSay:'아내가 모은 돈으로 샀다',mwSp:'그 집 사실 아내 돈으로 산 건데요.',mwSpRe:'명의대로 넣는 게 원칙입니다. 배우자 돈이면 거래내역으로 소명하세요.',
+spSay:'아내가 모은 돈으로 샀다',mwSp:'그 집 사실 아내 돈으로 산 건데요.',mwSpRe:'배우자 명의 재산은 원칙적으로 청산가치에 넣지 않습니다. 사실 신청인 돈으로 샀다면 거래내역으로 소명해야 합니다.',
 objM:['신청인이 작년 말 □□은행에 적금 6을 들었는데 재산목록에 없음','신청인이 지인에게 빌려준 5를 아직 받지 않았는데 재산목록에 없음','신청인이 중고차를 팔고 받은 4를 보관하고 있는데 재산목록에 없음'],
  objN:['친구 사이에 이럴 수가 있나','돈 빌려 갈 때는 꼭 갚는다더니 괘씸함','나도 형편이 어려운데 한 푼도 못 받음'],
 crSay:['그 사람한테 3천 빌려줬다가 저까지 망하게 생겼어요!','친구라고 믿고 빌려줬는데 이게 말이 됩니까?'],crAgain:'그때 낸 이의는 어떻게 됐어요?',crRe:'채권자 집회에서 이의를 진술하실 수 있습니다. 신청인 사정은 말씀드릴 수 없습니다.',
  sajeong:['애가 초등학교','노모 부양','병원비','애들 학원비','막내가 어려서부터 중증장애','신청인 배우자가 지적장애'],
- expNote:'업무 지침이 추가되었습니다. 진술서에 수입이 달라진 사정이 해명되어 있으면 수입이 맞지 않아도 보정하지 않습니다.',
+ expNote:'업무 지침이 추가되었습니다. 진술서에 수입이 달라진 사정이 해명되어 있고 최근 급여명세서로 뒷받침되면, 소득금액증명과 수입이 맞지 않아도 보정하지 않습니다.',
  bossAsk:['요즘 일찍 들어가시던데, 일 잘하시네요. 이 사건도 오늘 안에 부탁합니다.','손이 빠르시네요. 어려운 사건 하나 더 드립니다. 오늘 안에 봐 주세요.','역시 믿고 맡깁니다. 이것도 오늘 처리 바랍니다.'],
- explain:'회사가 일이 줄어 전처럼 야근을 할 수가 없어 제 수입도 줄어서...'
+ explain:'회사 일이 줄어 야근을 못 하게 됐습니다. 수입도 줄었습니다.'
 };
 const NEWS=['배달기사 재판 게임 시험판 1차 완성!','배달기사 재판 게임 대본 분기 1차 완성!','배달기사 재판 게임 가상 플레이어 시험 통과!','배달기사 재판 게임 판결 원문 대조 끝!','배달기사 재판 게임 시험판 29차 완성!','웹툰 「진지한상」 1화 완성!','「진지한상」 1화 영어 번역 완성!','「진지한상」 3D 세트 완성!','「진지한상」 첫 장면 영상 완성!','웹툰 「진지한상」 2화 완성!','웹툰 「진지한상」 5화 완성!','「진지한상」 외전 「빙의」 구상 시작!','장인마을 웹툰 「절정」 완성!','장인마을 존·새라 재회 장면 구상 완료!','장인마을 새라 변론 장면 집필!','「최후생존자의 1억년」 4화 수정 끝!','「환영리만가설증명(매초풍편)」 집필 완료!','웹소설 「전신귀환」 60화 완성!','「전신귀환」 삽화 완성!','「전신귀환」 1화 액션 영상 완성!','「개인회생 직원 게임」 시제품 완성!']; // 135판 대장님: 창고 작품들의 지난 진행 단계에서 무작위(지금 단계보다 앞서지 않게)
 const ANCH=['신청서','재산목록','채권자목록','수입지출목록','변제계획안']; // 신청인이 낸 서류: 왼쪽에 펴 둠
@@ -822,21 +822,21 @@ const RULES=[ // 오늘의 규칙: [시작일, 한 줄, 자세한 문장]
  [KEYDAY.sec,'채권자목록 피담보채권 총액 = 재산목록 피담보채권액 · 책임재산 총액 = 담보목적물 총 가액 − 피담보채권액',DT(T.notice[11])],
  [PRIORDAY,'신청일이 종전 면책 확정일부터 5년 이내 → 기각','신청일을 확인하세요.'],
  [STMTDAY,"진술서 단서 '수입 불일치'·'부양가족 불일치' → 보정",''],
- [GAM,'도박 빚도 [개시]. 신청 직전까지 계속했으면 [담당 법관 보고]','빚의 원인만으로 기각·보정하지 않습니다. 보고하면 인가 전 중독 치료(재무 상담) 권고가 검토되지만 일이 늘고 체력이 듭니다.'],
- [OVR,'과소비 빚도 [개시]. 신청 직전까지 계속했으면 [담당 법관 보고]','빚의 원인만으로 기각·보정하지 않습니다. 보고하면 인가 전 재무 상담 권고가 검토됩니다.'],
- [TERM,'진술서에서 변제기간 단축 사유(65세 이상·30세 미만·중증 장애·미성년 자녀 2명 이상)를 찾으면 [담당 법관 보고]','실무준칙 제424호. 보고하면 인가가 가까워지지만 일이 늘고 체력이 듭니다.'],
+ [GAM,'도박으로 빚을 졌다는 이유만으로 기각하지 않음 · [개시]. 신청 직전까지 계속했으면 [담당 법관 보고]','빚의 원인만으로 기각·보정하지 않습니다. 보고하면 인가 전 중독 치료(재무 상담) 권고가 검토되지만 일이 늘고 체력이 듭니다.'],
+ [OVR,'과소비로 빚을 졌다는 이유만으로 기각하지 않음 · [개시]. 신청 직전까지 계속했으면 [담당 법관 보고]','빚의 원인만으로 기각·보정하지 않습니다. 보고하면 인가 전 재무 상담 권고가 검토됩니다.'],
+ [TERM,'진술서에서 변제기간 단축 사유(65세 이상·30세 미만·중증 장애·미성년 자녀 2명 이상 등)를 찾으면 [담당 법관 보고]','실무준칙 제424호. 보고하면 인가가 가까워지지만 일이 늘고 체력이 듭니다.'],
  [OBJ,'지인 채권자 이의신청서: 재산목록에 없는 재산이 드러나면 보정(공정 수호) · 감정뿐이면 [개시]','채무자회생법 제613조 제5항(채권자 이의), 제614조 제2항(이의 때 인가 요건). 이의신청서는 개시결정 전에도 낼 수 있습니다. 직원의 [개시]는 담당 법관께 "개시함이 상당합니다"라고 보고하는 뜻입니다. 이의신청서를 읽는 데 시간이 듭니다.'],
  [KEYDAY.inc,'수입지출목록 월 수입 = 소득금액증명 월 수입',DT(T.notice[16])],
- [KEYDAY.liv,'생계비 = 기준 중위소득 60%(채무자 및 피부양자 수 기준)',DT(T.notice[16])],
- [EXPDAY,'진술서에 수입 변동 해명 있음 → 수입 불일치는 보정 아님',DT(T.expNote)],
+ [KEYDAY.liv,'생계비는 기준 중위소득의 60%가 원칙(채무자 및 피부양자 수 기준)',DT(T.notice[16])],
+ [EXPDAY,'진술서의 수입 변동 해명 + 급여명세서가 뒷받침 → 수입 불일치는 보정 아님',DT(T.expNote)],
  [PLANDAY,'변제계획안 월 수입·생계비·피담보채권 총액도 대조',DT(T.notice[21])],
  [KEYDAY.min,'최저변제액 = 무담보채권 총액의 5%(50 미만) · 3%+1(50 이상, 최대 30) · 현재가치 ≥ 최저변제액','채권자가 이의하면 꼭 갖춰야 할 인가 요건이라 미리 봅니다(채무자회생법 제614조 제2항 제3호). 예: 무담보 40 → 2.0, 무담보 60 → 2.8.'],
  [KEYDAY.liq,'변제계획안 청산가치 = 재산목록 책임재산 총액',DT(T.notice[31])],
- [KEYDAY.liq,'현재가치 ≥ 청산가치(청산가치 보장) · 모자라면 보정','파산했을 때 채권자가 받을 몫(청산가치)보다 적게 갚는 계획은 인가할 수 없습니다(제614조 제1항 제4호). '+N.longD+'일부터는 변제기간을 늘려 채우는 길도 나옵니다.'],
+ [KEYDAY.liq,'현재가치 ≥ 청산가치(청산가치 보장) · 모자라면 보정','파산했을 때 채권자가 받을 몫(청산가치)보다 적게 갚는 계획은 인가할 수 없습니다(제614조 제1항 제4호). 다만 채권자가 동의하면 예외입니다(같은 호 단서, 게임 사건엔 동의가 없습니다). '+N.longD+'일부터는 변제기간을 늘려 채우는 길도 나옵니다.'],
  [HOUSE,'집 있는 신청인도 나옵니다 · 집 주소 = 등기부','이제 집을 가진 신청인도 옵니다(임시).'],
  [KEYDAY.tax,'과세증명 재산세·자동차세 = 재산목록 집·차','과세증명에 재산세(주택)나 자동차세가 있는데 재산목록에 그 재산이 없으면 보정하기 바랍니다.'],
- [KEYDAY.add,'추가 생계비(주거비) = 소명자료 · 없거나 다르면 보정','수입지출목록의 추가 생계비를 소명자료와 대조하기 바랍니다.'],
- [MED,'의료비도 소명자료 대조','진료비 영수증 월평균과 대조하기 바랍니다.'],
+ [KEYDAY.add,'추가 생계비(주거비) = 소명자료의 추가분 · 없거나 다르면 보정','기본 생계비(기준 중위소득 60%)에 이미 주거비 몫이 들어 있으므로, 그 몫을 넘는 부분만 추가로 인정합니다(실무준칙 제405호). 소명자료의 \'추가분\'이 그 넘는 부분입니다.'],
+ [MED,'의료비도 소명자료 추가분과 대조','기본 생계비에 든 의료비 몫을 넘는 진료비 월평균만 추가로 인정합니다.'],
  [ADD2,'교육비도 소명자료 대조 · 교육비는 미성년 자녀만, 자녀 1명 월 0.2까지','교육비는 미성년 자녀에 한하여 인정합니다. 영수증이 0.2를 넘어도 0.2까지만 추가 생계비로 봅니다(2026년 생계비 검토 위원회 의결).'],
  [SP1,'청산가치에 배우자 명의 집값이 들어가면 청산가치 칸을 짚고 보정(명의 우선)','실무준칙 제406호. 배우자 명의 재산은 청산가치에 넣지 않습니다.'],
  [SP2,'배우자 명의 집 대금이 신청인 계좌에서 나갔으면 재산목록의 그 집 줄을 짚고 소명·자료 제출 보정 · 진술서가 거래내역과 어긋나면 모두 짚고 [담당 법관 보고]','실무준칙 제406호. 대금 출처만으로 명의신탁을 단정하지 않습니다. 명의신탁 인정 요건과 부인권은 소명을 받은 뒤 판단합니다(게임은 소명 요구까지).'],
@@ -845,8 +845,8 @@ const RULES=[ // 오늘의 규칙: [시작일, 한 줄, 자세한 문장]
  [N.longD,'현재가치 ≥ 청산가치. 모자라면 변제기간을 늘림(최장 60개월) · 까닭 없이 36개월 넘으면 보정','변제기간은 3년을 넘지 못하지만, 청산가치 보장을 채우는 데 필요하면 5년까지 늘릴 수 있습니다(채무자회생법 제611조 제5항). 변제기간이 길수록 현재가치가 커집니다.'],
  [N.ltaxD,'가용소득 합계 ≥ 우선변제(조세). 모자라면 변제기간을 늘림(최장 60개월)','조세 같은 우선권 있는 채권은 변제계획에서 전액 갚아야 합니다. 3년으로 모자라면 \'등 특별한 사정\'으로 5년까지 늘립니다(제611조 제5항).'],
  [N.retD,'예상퇴직금은 절반만 재산목록에. 예: 20(2000만 원) → 10(1000만 원)','나머지 절반은 압류할 수 없습니다(민사집행법 제246조 제1항 제5호).'],
- [N.prioD,'개시결정 전에 생긴 세금은 우선권 채권, 변제계획안에서 전액 먼저 갚음 · 채권자목록 조세 = 변제계획안 우선변제(조세)',''],
- [N.garD,'압류적립금 확인서 = 변제계획안 1회차 일시 투입 · 그만큼 가용소득 합계·현재가치에 더함','이 사건들은 적립금이 커서 1회차에 한꺼번에 넣기로 한 사건입니다(진술서). 언제나 그래야 하는 것은 아닙니다.'],
+ [N.prioD,'개시결정 전 원인으로 생긴 세금은 일반의 우선권 있는 개인회생채권, 변제계획안에서 전액 갚음 · 채권자목록 조세 = 변제계획안 우선변제(조세)','변제계획에 일반의 우선권 있는 개인회생채권 전액의 변제를 정해야 합니다(채무자회생법 제611조 제1항 제2호). 개시 당시 납부기한이 오지 않은 원천징수 세금 등은 개인회생재단채권으로 따로 갚습니다(제583조 제1항 제2호). 게임의 조세는 모두 앞의 것입니다.'],
+ [N.garD,'압류적립금 확인서 = 변제계획안 1회차 일시 투입 · 그만큼 변제계획안 가용소득 합계·현재가치 칸에 더해 적음','적립금은 가용소득이 아니라 따로 내놓는 변제재원입니다(채무자회생법 제611조 제1항 제1호). 게임 변제계획안은 칸을 줄이려고 가용소득 합계 칸에 함께 더해 적습니다. 이 사건들은 적립금이 커서 1회차에 한꺼번에 넣기로 한 사건입니다(진술서). 언제나 그래야 하는 것은 아닙니다.'],
 ];
 RULES.sort((a,b)=>a[0]-b[0]); // 192판: 규칙 창은 배열 차례로 보이므로 날짜 차례로
  RULES.push([HIGH,'고소득자: 월 수입이 기준 중위소득 150% 초과이고 변제율 40% 이상이면 생계비를 기준 중위소득 100%까지 인정 · 하나라도 못 미치면 보정','2026년 생계비 검토 위원회 의결.'],[STK,'주식 투자 손실금은 청산가치에 넣지 않음 · 넣었으면 빼도록 보정','실무준칙 제408호. 투자 실패를 가장해 재산을 숨긴 경우가 아니면 손실금을 청산가치에 더하지 않습니다(이 게임에선 숨긴 경우는 나오지 않습니다).'],
@@ -1013,7 +1013,7 @@ function report(){if(!canRep())return;way('a',1);if(REC.gam){const o=REC.gam.k==
  if(REC.sp&&REC.sp.k==='B2'){REC.reported=true;S.repN=(S.repN||0)+1;wl(-N.repW,'담당 법관 보고');wc(N.spC,'406 보고 · 공정 수호');document.querySelectorAll('.toast').forEach(x=>x.remove());praise('공정 수호','훌륭!');basisShow(REC,['sps']);sfx('key');submit('close');return} // 406 B': 보고로 종결
  REC.reported=true;S.repN=(S.repN||0)+1;wl(-N.repW,'담당 법관 보고');wc(N.repC,'424 보고 · 돕기');document.querySelectorAll('.toast').forEach(x=>x.remove());praise(AOK,'훌륭!');basisShow(REC,['term']);sfx('key');renderWork()} // 대장님: 체력·가정을 덜어 양심·일로 신청인을 도움
 const AOK='인가가 가까워졌습니다.';
-const BASIS={asset:'재산목록 · 채무자회생법 제589조 제2항 제2호',tax:'재산목록·과세증명 · 채무자회생법 제589조 제2항 제2호',sec:'채권자목록 담보 · 채무자회생법 제589조 제2항 제1호',
+const BASIS={asset:'재산목록 · 채무자회생법 제589조 제2항 제2호',tax:'재산목록·과세증명 · 채무자회생법 제589조 제2항 제2호',sec:'피담보채권 · 채무자회생법 제589조 제2항 제1호(채권자목록), 제610조·제611조(변제계획안)',
  prior:'5년 안 재신청 · 채무자회생법 제595조 제5호',stmt:'진술서 · 채무자회생법 제589조 제2항 제5호',exp:'앞으로 받을 소득 · 채무자회생법 제579조 제4호 가목',
  inc:'수입지출목록 · 채무자회생법 제589조 제2항 제3호',liv:'생계비 기준 중위소득 60% · 실무준칙 제405호, 국민기초생활 보장법 제2조 제11호',
  min:'최저변제액 · 채무자회생법 제614조 제2항 제3호',minv:'최저변제액 · 채무자회생법 제614조 제2항 제3호',
@@ -1022,8 +1022,8 @@ const BASIS={asset:'재산목록 · 채무자회생법 제589조 제2항 제2호
  add:'추가 생계비 · 실무준칙 제405호',adc:'성년 자녀 부양가족 · 2025년 생계비 검토 위원회 의결',
  obj:'재산목록 누락 · 채무자회생법 제589조 제2항 제2호',objn:'채권자 이의 · 채무자회생법 제613조 제5항, 제614조 제2항',sp:'배우자 명의 재산 · 실무준칙 제406호',spb:'명의신탁 재산 · 실무준칙 제406호',sps:'명의신탁 재산 · 실무준칙 제406호',
  byeol:'별제권 · 채무자회생법 제586조, 제600조 제2항',byj:'별제권 실행·수행가능성 · 채무자회생법 제600조 제2항, 제614조 제1항 제2호',ret:'퇴직금 절반 압류금지 · 민사집행법 제246조 제1항 제5호',
- prio:'조세 우선변제 · 채무자회생법 제611조 제1항 제2호',gar:'변제에 내놓는 재산 · 채무자회생법 제611조 제1항 제1호',
- term:'변제기간 단축 · 실무준칙 제424호',edu:'교육비 한도 · 2026년 생계비 검토 위원회 의결',high:'고소득자 생계비 · 2026년 생계비 검토 위원회 의결',stk:'투자 손실금 · 실무준칙 제408호(재산 은닉을 가장한 투자 실패는 예외)',cry:'투자 손실금 · 실무준칙 제408호(재산 은닉을 가장한 투자 실패는 예외)',chg:'변제계획 변경 · 채무자회생법 제619조, 실무준칙 제442호',gam:'불성실 기각엔 부당한 목적 등이 있어야 · 채무자회생법 제595조 제7호, 대법원 2015마657·2026마6688 결정'}; // 191판
+ prio:'일반의 우선권 있는 개인회생채권 · 채무자회생법 제611조 제1항 제2호(재단채권은 제583조)',gar:'변제에 내놓는 재산 · 채무자회생법 제611조 제1항 제1호',
+ term:'변제기간 단축 · 실무준칙 제424호',edu:'교육비 한도 · 2026년 생계비 검토 위원회 의결',high:'고소득자 생계비 · 2026년 생계비 검토 위원회 의결',stk:'투자 손실금 · 실무준칙 제408호(재산 은닉을 가장한 투자 실패는 예외)',cry:'투자 손실금 · 실무준칙 제408호(재산 은닉을 가장한 투자 실패는 예외)',chg:'변제계획 변경 · 채무자회생법 제619조, 실무준칙 제442호',gam:'불성실 기각엔 부당한 목적 등이 있어야 · 채무자회생법 제595조 제7호, 대법원 2015마657(일반 법리)·2026마6688 결정'}; // 191판
 function basisShow(r,ks){ // 191판: 판정 뒤 근거 한 줄(이름·번호만, 2.5초)
  if(!r||r.auto||(typeof SIM!=='undefined'&&SIM.ff))return;
  if(!ks){ks=[...(r.exp||[])];if(!ks.length){if(r.gam)ks=['gam'];else if(r.obj)ks=['objn'];else if(r.term)ks=['term'];else if(r.hi)ks=['high'];else if(r.stk)ks=['stk'];else if(r.chg)ks=['chg'];else if(r.stmt&&r.stmt.kind==='explain')ks=['exp']}}
@@ -1167,18 +1167,18 @@ function makeRec(d,special){
  const own=special==='longT'?pick(['hc','h']):bI>=0?['c','hc','c','hc','c'][bI%5]:gk?pick(['c','c','']):d>=KEYDAY.tax?pick(['hc','hc','c','c','c','h','','']):d>=HOUSE?pick(['hc','c','c','c']):'c'; // 87판: 1~29일 임차인·차, 30일 집 있는 신청인, 과세증명 날부터 '재산 없음'도
  if(!lk&&!special&&!lowI&&!gk&&d>=N.longD&&own.includes('h')&&(FORCE&&FORCE.includes('long')||chance(N.longP))){lk=FORCE&&FORCE.includes('long')?pick(['short','none','none','over']):pick(['ok','ok','ok','ok','short','short','short','none','none','over']);special='long'}
  const house=own.includes('h')?R(150,350)*1e6:0,car=own.includes('c')?R(3,15)*1e6:0;
- let sec=house?Math.round(house*(.6+Math.random()*.25)/1e5)*1e5:Math.round(car*(.3+Math.random()*.3)/1e5)*1e5;
+ let sec=house?Math.round(house*(.6+Math.random()*.25)/1e6)*1e6:Math.max(1e6,Math.round(car*(.3+Math.random()*.3)/1e6)*1e6); // 207판 E01
  const av=inc-liv-(ad?ad.amt:0);let mo=36,sum=av*36,pv=Math.round(sum*PVF(36)/1e3)*1e3; // 184판: 변제기간 mo
  const fx=k=>special===k+'T'||((!special||FORCE)&&d>=N[k+'D']&&(FORCE&&FORCE.includes(k)||chance(N[k+'P']))); // 194판: 겹친 문제는 그 재산을 꼭 만듦 // 180판: 나1·나2·나4
  let retH=fx('ret')?Math.min(R(Math.ceil(N.retMin/2),Math.floor(N.retMax/2)),Math.max(1,Math.floor(pv*.5/1e6)))*1e6:0,taxP=fx('prio')?R(N.prioMin,N.prioMax)*1e6:0,garA=fx('gar')?R(N.garMin,N.garMax)*1e6:0;
  let liq=house+car-sec+retH; // 예상퇴직금은 절반만 책임재산에
  if(!lk&&!special&&!gk&&d>=KEYDAY.liq&&d<N.longD&&Math.floor(liq/1e6)>Math.floor(pv/1e5)/10&&chance(N.liqVP)){lk='liqv';special='liqv'} // 185판 ⑤ 청산가치 보장 위반 사건(20~36일, 37일부터는 L1)
- if(lk!=='liqv'&&liq>pv){sec=house+car+retH-Math.floor(pv*(.5+Math.random()*.4)/1e5)*1e5;liq=house+car-sec+retH}
+ if(lk!=='liqv'&&liq>pv){sec=house+car+retH-Math.floor(pv*(.5+Math.random()*.4)/1e6)*1e6;liq=house+car-sec+retH}
  if(lk&&lk!=='liqv'){const P=m=>Math.round(av*m*PVF(m)/1e3)*1e3,F=x=>Math.floor(x/1e6)*1e6;retH=0;garA=0;if(lk[0]!=='t')taxP=0;let M=0;
   if(lk==='ok'||lk==='short'){for(let t=0;t<30&&!M;t++){const m=R(44,60),L=F(P(m))-R(0,1)*1e6;if(L>=F(P(36))+2e6){M=m;liq=L;sec=house+car-liq}}if(!M){lk=null;special=null}else if(lk==='ok'){mo=M;sum=av*M;pv=P(M)}}
   else if(lk==='none'||lk==='over'){mo=lk==='none'?pick([42,48,54,60]):pick([66,72]);sum=av*mo;pv=P(mo)}
   else if(lk[0]==='t'){for(let t=0;t<30&&!M;t++){const m=R(42,60),T=F(av*m)-R(0,1)*1e6;if(T>=F(av*36)+2e6){M=m;taxP=T}}if(!M){lk=null;special=null;taxP=0}else if(lk==='tok'){mo=M;sum=av*M;pv=P(M)}}
-  if(lk!=='ok'&&lk!=='short'&&liq>pv){sec=house+car-Math.floor(pv*(.5+Math.random()*.4)/1e5)*1e5;liq=house+car-sec}} // 184판: 청산가치는 그대로 현재가치 아래(L1 바르게·안 늘림만 위)
+  if(lk!=='ok'&&lk!=='short'&&liq>pv){sec=house+car-Math.floor(pv*(.5+Math.random()*.4)/1e6)*1e6;liq=house+car-sec}} // 184판: 청산가치는 그대로 현재가치 아래(L1 바르게·안 늘림만 위)
  if(lk==='short'&&liq<=pv){lk=null;special=null}
  if(garA){sum+=garA;pv+=garA}
  if(taxP&&!(lk&&lk[0]==='t')&&taxP>sum)taxP=Math.floor(sum/1e6)*1e6; // 200판: 조세 ≤ 가용소득 합계(L2 사건만 예외) // 185판 ④ 1회차에 넣은 압류적립금도 가용소득 합계·현재가치에
@@ -1236,6 +1236,7 @@ function makeRec(d,special){
  }
  {let ak=special==='adc'?'a':special==='adcx'?'xo':(d>=ADC&&!special&&!rec.sp&&!rec.gam&&!wrong.includes('liv')&&rec.clueType!=='hh'&&chance(N.adcP))?pick(['a','a','in','old','rich',pick(['xo','xr','xs'])]):null; // 생계비 위원회: 만 19·20세 자녀, 1년 소득 없거나 총급여 500만 원 이하면 가구원
   if((ak==='in'||ak==='xo'||ak==='xr'||ak==='xs')&&v.hh<2)ak=ak==='xr'?'rich':'old';
+  if(ak==='a'&&v.hh>=4)ak='in'; // 207판 P04
   if(ak){rec.adc={k:ak,age:ak==='old'||ak==='xo'?R(21,23):R(19,20),inc:ak==='rich'||ak==='xr'?R(7,12)*1e6:pick([0,0,R(1,4)*1e6])};if(ak==='a'||ak[0]==='x')exp.add('adc')}}
  {const ok=special==='objm'?'m':special==='objn'?'n':FORCE&&FORCE.includes('obj')?'m':(d>=OBJ&&!special&&!rec.sp&&!rec.adc&&!rec.gam&&chance(N.objP))?(chance(N.objM)?'m':'n'):null; // 개인채권자(지인) 이의: 누락 드러나면 보정=공정 수호, 꽝이면 개시=작은 공정 수호
   if(ok){rec.obj={k:ok,who:pick(NAMES)+'○○',amt:R(5,40)*1e6,why:ok==='m'?pick(T.objM):pick(T.objN)};if(ok==='m')exp.add('obj')}
@@ -1269,7 +1270,8 @@ function TRV(rec,t,l){const v=rec.v,lv=rec.hi&&rec.hi.k!=='ok'?PV1(v.hh):v.liv;
  if(t==='수입지출목록')return{'월 수입':won1(v.inc),'생계비':won1(lv)}[l];
  if(t==='변제계획안')return{'월 수입':won1(v.inc),'생계비':won1(lv),'청산가치':won(v.liq),'피담보채권 총액':won(v.sec),'우선변제(조세)':won(v.taxP),'1회차 일시 투입':won(v.garA)}[l]}
 function cellCls(rec,L){const ex=[...(rec.exp||[])];
- for(const x of L)for(const r of x.r){const k=r[2];if(!k||CLX.includes(k)||x.t==='신청서')continue;
+ for(const x of L)for(const r of x.r){const k=r[2];if(!k||x.t==='신청서')continue;if(!APP.includes(x.t)&&!['prior','gam','gamn'].includes(k)){r[3]='clue';continue} // 207판 P01·P02
+  if(CLX.includes(k))continue;
   const cov=ex.filter(e=>alt(rec,e).includes(k)||(XK[e]||[]).includes(k));if(!cov.length)continue;
   if(!APP.includes(x.t)||CLUEL.includes(r[0])){r[3]='clue';continue}
   const tv=TRV(rec,x.t,r[0]),bad=cov.some(e=>!TRK.includes(e)||tv===undefined||String(r[1])!==tv);if(!bad)r[3]='ok'}}
@@ -1293,7 +1295,7 @@ function docs(rec){
   L.push({t:'배우자 등기부',r:[['명의자','배우자',sp.k==='0'?'spn':'spo'],['취득일',sp.acq,'spn'],['원인','매매','spn'],['전 소유자',sp.prev,'spn']]});
   if(d>=SP2){const fr=bad?'신청인 계좌':'배우자 계좌',k=bad?'spb':'spn';L.push({t:'금융거래내역',r:[['계약금',fr+' → 매도인',k],['중도금',fr+' → 매도인',k],['잔금',fr+' → 매도인',k]]})}}
  if(rec.stk)L.push({t:'투자 손실 내역',r:[['종류',rec.stk.what,'stkn'],['손실금',won(rec.stk.amt),rec.stk.k==='w'?'stk':'stkn']]}); // 196판
- if(rec.chg)L.push({t:'변경신청서',r:[['변경 사유',rec.chg.why,'chgn'],['소명자료',rec.chg.k==='x'?'없음':(rec.chg.why==='수입 감소'?'급여명세서':'진료비 영수증'),rec.chg.k==='x'?'chg':'chgn']]});
+ if(rec.chg){const t0=new Date(rec.filed);t0.setMonth(t0.getMonth()-(rec.chg.mo||(rec.chg.mo=R(8,20))));rec.chg.ap=rec.chg.ap||fdate(t0)}if(rec.chg)L.push({t:'변경신청서',r:[['인가일',rec.chg.ap,'chgn'],['변경신청일',fdate(rec.filed),'chgn'],['변경 사유',rec.chg.why,'chgn'],['소명자료',rec.chg.k==='x'?'없음':(rec.chg.why==='수입 감소'?'급여명세서':'진료비 영수증'),rec.chg.k==='x'?'chg':'chgn']]});
  if(rec.gam){const g=rec.gam.k;L.push({t:'금융거래내역',r:g==='o'?[['신청 5개월 전','카드 결제 3','gamn'],['신청 1개월 전','해외여행·명품 카드 결제 '+won(rec.gam.amt||(rec.gam.amt=R(8,20)*1e6)),'gam']]:[['신청 5개월 전','○○토토 송금 ×6','gam'],g==='q'?['신청 1~3개월 전','도박 송금 없음','gamn']:['신청 1개월 전','○○토토 송금 ×9','gam']]})}
  if(d>=KEYDAY.tax)L.push({t:'과세증명',r:[['재산세(주택)',v.house?'과세':'없음',K('tax')&&(p.tw==='집'?'tax':'taxn')],['자동차세',v.car?'과세':'없음',K('tax')&&(p.tw==='차'?'tax':'taxn')]]}); // 빠진 재산 줄만 정답, 다른 줄은 잘못 짚음
  if(d>=KEYDAY.sec)L.push({t:'채권자목록',r:[['채권총액',won(v.total),'nz'],['피담보채권 총액',won(p.secC),K('sec')],['무담보채권 총액',won(v.c2+(v.taxP||0)),'nz'],['최저변제액',won1(p.minC),K('min')],...(v.taxP?[['○○세무서 · 우선권(조세)',won(v.taxP),K('prio')]]:[])]}); // 180판 나2
@@ -1303,14 +1305,17 @@ function docs(rec){
  if(d>=KEYDAY.inc){L.push({t:'수입지출목록',r:[['월 수입',won1(p.incList),K('inc')],['채무자 및 피부양자',v.hh+'인',K('liv')?'hh':'stmth'],['생계비',won1(p.livList),rec.hi?(rec.hi.k==='ok'?'highn':'high'):K('liv')]]});
   if(rec.hi)L.push({t:'기타 생계비 신청서',r:[['월 수입 / 기준 중위소득',rec.hi.pct+'%',rec.hi.k==='x1'?'high':'highn'],['변제율',rec.hi.rate+'%',rec.hi.k==='x2'?'high':'highn'],['신청 생계비','기준 중위소득 100%','highn']]}); // 199판
   if(v.ad){const a=v.ad,K2=(ok)=>K('add')&&(ok?'add':'addn');const wA=a.k==='교육비'?won2:won1;L[L.length-1].r.push(['추가 '+a.k,wA(p.addA),K('add')]);
-   const pf=p.at==='none'?[['소명자료','없음',K2(1)]]:a.k==='주거비'?[['임대차계약서 월세',won1(a.amt),K2(p.at==='diff')]]:a.k==='의료비'?[['진료비 영수증 월평균',won1(a.amt),K2(p.at==='diff')]]:[['자녀 나이',a.age+'세',K2(p.at==='adult')],['학원비 영수증 월',won2(a.rc||a.amt),K2(p.at==='diff')]];
+   const pf=p.at==='none'?[['소명자료','없음',K2(1)]]:a.k==='주거비'?[['월세 중 추가분',won1(a.amt),K2(p.at==='diff')]]:a.k==='의료비'?[['진료비 월평균 추가분',won1(a.amt),K2(p.at==='diff')]]:[['자녀 나이',a.age+'세',K2(p.at==='adult')],['학원비 월',won2(a.rc||a.amt),K2(p.at==='diff')]];
    L.push({t:'소명자료',r:pf})}
   OB();
   if(rec.adc&&d>=ADC){const a=rec.adc,k=a.k==='a'||a.k[0]==='x'?'adc':'adcn';L.find(x=>x.t==='수입지출목록').r.push(['성년 자녀',a.k==='in'||a.k[0]==='x'?'피부양자에 넣음':'피부양자에서 뺌',k]);
    L.push({t:'자녀 소득증명',r:[['자녀 나이','만 '+a.age+'세',k],['지난 1년 소득',a.inc?'근로 총급여 '+won(a.inc):'없음',k],['함께 삶·부양',a.k==='xs'?'따로 삶 · 신청인 부양 안 함':'함께 삶 · 신청인이 부양',k]]})}
-  L.push({t:'소득금액증명',r:[['연 소득금액',won(v.inc*12)],['월 수입',won1(p.incCert),K('inc')]]})}
+  L.push({t:'소득금액증명',r:[['연 소득금액',won(v.inc*12)],['월 수입',won1(p.incCert),K('inc')]]});
+  if(rec.stmt&&rec.stmt.kind==='explain')L.push({t:'급여명세서',r:[['최근 3개월 월평균',won1(p.incList),'expn']]})} // 207판 법률 표 10
  if(v.garA)L.push({t:'압류적립금 확인서',r:[['적립금',won(v.garA),K('gar')]]}); // 180판 나4
- if(d>=PLANDAY)L.push({t:'변제계획안',r:[['월 수입',won1(p.incPlan),K('inc',1)],['생계비',won1(p.livPlan),rec.hi?(rec.hi.k==='ok'?'highn':'high'):K('liv',1)],['변제기간',(v.mo||36)+'개월',v.lk==='tshort'?'ltax':'long'],['가용소득 합계',won1(v.sum),v.lk==='short'?'long':v.lk==='tshort'?'ltax':v.lk==='liqv'||v.lk==='minv'?v.lk:K('min')&&'sumn'],['현재가치',won1(v.pv),(K('liq')||K('min'))&&(v.lk==='short'?'long':v.lk==='liqv'||v.lk==='minv'?v.lk:'pv')],['청산가치',won(p.liqPlan),K('liq')],['피담보채권 총액',won(p.secPlan),K('sec',1)],...(v.taxP?[['우선변제(조세)',won(p.prioPlan),K('prio')]]:[]),...(v.garA?[['1회차 일시 투입',won(p.garPlan),K('gar')]]:[])]});
+ const dd=!v.lk&&!rec.hi?(p.incPlan-v.inc)-(p.livPlan-v.liv):0,mo0=v.mo||36,dk=p.incPlan!==v.inc?K('inc',1):K('liv',1),sumD=v.sum+dd*mo0,pvD=v.pv+Math.round(dd*mo0*PVF(mo0)/1e3)*1e3; // 207판 E02
+ const sk0=v.lk==='short'?'long':v.lk==='tshort'?'ltax':v.lk==='liqv'||v.lk==='minv'?v.lk:K('min')&&'sumn',pk0=(K('liq')||K('min'))&&(v.lk==='short'?'long':v.lk==='liqv'||v.lk==='minv'?v.lk:'pv');
+ if(d>=PLANDAY)L.push({t:'변제계획안',r:[['월 수입',won1(p.incPlan),K('inc',1)],['생계비',won1(p.livPlan),rec.hi?(rec.hi.k==='ok'?'highn':'high'):K('liv',1)],['변제기간',(v.mo||36)+'개월',v.lk==='tshort'?'ltax':'long'],['가용소득 합계',won1(sumD),sk0&&dd&&dk?dk:sk0],['현재가치',won1(pvD),pk0&&dd&&dk?dk:pk0],['청산가치',won(p.liqPlan),K('liq')],['피담보채권 총액',won(p.secPlan),K('sec',1)],...(v.taxP?[['우선변제(조세)',won(p.prioPlan),K('prio')]]:[]),...(v.garA?[['1회차 일시 투입',won(p.garPlan),K('gar')]]:[])]});
  cellCls(rec,L); // 201판
  return L.map(x=>({...x,r:x.r.filter(r=>r[2]||r[0]==='종전 사건'||x.t==='신청서')})).filter(x=>x.r.length||x.search);
  return L.filter(x=>x.r.length||x.search);
@@ -1405,13 +1410,13 @@ ST.addEventListener('click',e=>{
  if(e.target.closest('#frame')&&url(REC.photo)){const b=$('#big');b.firstChild.style.backgroundImage=url(REC.photo)?`url('${esc(url(REC.photo))}')`:'';b.classList.add('on')}
 });
 const ALT={byj:['byj'],high:['high'],stk:['stk','liq'],chg:['chg'],liqv:['liqv'],minv:['minv'],long:['long'],ltax:['ltax'],byeol:['byeol'],ret:['ret','liqa','liq'],prio:['prio'],gar:['gar'],obj:['obj','liq','liqa'],adc:['adc','hh','liv'],sp:['sp','liq','spo'],spb:['spb','spo'],sps:['sps'],term:['term'],add:['add'],asset:['asset'],tax:['tax','taxa'],sec:['sec'],liq:['liq','liqa'],inc:['inc'],liv:['liv'],min:['min']}; // 184판: 짝맞추기 줄(sec↔liq, inc·liv↔min) 지움, 채무자 및 피부양자 수=hh·책임재산 총액=liqa·현재가치=pv 따로
-const alt=(r,k)=>k==='stmt'?(r.clueType==='hh'?['stmt','hh','liv','stmth']:['stmt','inc','stmti']):(ALT[k]||[k]);
+const alt=(r,k)=>k==='stmt'?(r.clueType==='hh'?['stmt','hh','liv','stmth']:r.d>=KEYDAY.inc?['stmt']:['stmt','inc','stmti']):(ALT[k]||[k]);
 function hardCov(r,ex){let best=[];const go=(i,used,acc)=>{if(acc.length>best.length)best=acc.slice();if(i>=ex.length)return;for(const a of alt(r,ex[i]))if(r.marks.has(a)&&!used.has(a)){used.add(a);acc.push(ex[i]);go(i+1,used,acc);acc.pop();used.delete(a)}go(i+1,used,acc)};go(0,new Set(),[]);return best} // 195판: 지식마다 다른 칸
 function judgeMarks(r){const ex=[...r.exp];const cov=r.hard?hardCov(r,ex):ex.filter(k=>alt(r,k).some(a=>r.marks.has(a)));const ok=new Set(ex.flatMap(k=>alt(r,k)));return{cov,miss:ex.filter(k=>!cov.includes(k)),stray:[...r.marks].filter(m=>!ok.has(m))}}
 /* 튜토리얼: 새 단계가 열리는 날 따라 하기(선택), 시계 멈춤 */
 const TUTD={1:['asset'],[KEYDAY.sec]:['sec'],[PRIORDAY]:['prior'],[STMTDAY]:['stmt'],[OBJ]:['objm','objn'],[KEYDAY.inc]:['inc'],[TERM]:['term'],[KEYDAY.liv]:['liv'],[EXPDAY]:['exp'],[PLANDAY]:['plan'],[KEYDAY.add]:['add'],[KEYDAY.min]:['min'],[KEYDAY.liq]:['liq'],[MED]:['add'],[KEYDAY.tax]:['tax'],[HIGH]:['high'],[GAM]:['gamc'],[N.retD]:['ret'],[ADC]:['adc','adcx'],[N.prioD]:['prio'],[N.longD]:['long'],[STK]:['stk'],[CHG]:['chg'],[CRY]:['cry'],[ADD2]:['add'],[SP1]:['sp'],[OVR]:['gamo'],[SP2]:['spb','sps'],[N.garD]:['gar'],[N.ltaxD]:['ltax']}; // 192판: 하루 하나(11 별제권·15 집은 튜토리얼 없이 새 규칙)
 const TUTK={high:'고소득자 생계비',stk:'주식 손실',cry:'가상화폐 손실',chg:'변제계획 변경',gamc:'도박',gamo:'과소비',long:'3년 넘는 변제기간',ltax:'조세와 변제기간',ret:'예상퇴직금',prio:'조세 우선변제',gar:'압류적립금',asset:'재산',sec:'피담보채권',prior:'종전 사건',stmt:'진술서',inc:'월 수입',liv:'생계비',plan:'변제계획안',min:'최저변제액',liq:'청산가치',tax:'과세증명',add:'추가 생계비',adc:'성년 자녀 피부양자',objm:'이의 누락',objn:'이의 꽝',adcx:'성년 자녀 빼기',sp:'배우자 명의 집',spb:'금융거래내역',sps:'진술서 어긋남',term:'변제기간 단축'};
-const TUTL={high:'기타 생계비 신청서: 월 수입이 기준 중위소득 150%를 넘고 변제율이 40% 이상인지 보세요',stk:'변제계획안 청산가치에 주식 투자 손실금이 더해졌으면 청산가치 칸을 누르세요',cry:'가상화폐 손실금도 청산가치에 더하지 않습니다',chg:'변경신청서 사유에 맞는 소명자료가 붙었는지 보세요',long:'현재가치가 청산가치에 못 미치는데 변제기간이 36개월인지 보세요',ltax:'가용소득 합계가 우선변제(조세)에 못 미치는데 변제기간이 36개월인지 보세요',ret:'퇴직금 확인서의 절반만 재산목록에 들어갔는지 보세요. 틀렸으면 재산목록 칸을 누르세요',prio:'채권자목록의 세금이 변제계획안 우선변제에 전액 들어갔는지 보세요',gar:'압류적립금이 변제계획안 1회차에 들어갔는지 보세요',objm:'이의신청서에 드러난 재산이 재산목록에 없으면 재산목록 기타 재산 칸을 누르세요',objn:'이의신청서를 읽고 드러난 누락이 없으면 [개시]',adcx:'만 21세 이상이거나 소득이 많은 자녀를 채무자 및 피부양자 수에 넣었는지 보세요',adc:'만 19·20세 자녀가 소득이 없거나 적은데 채무자 및 피부양자 수에서 빠졌는지 보세요',sp:'청산가치에 배우자 명의 집값이 섞였으면 청산가치 칸을 누르세요',spb:'거래내역에서 누구 돈으로 샀는지 보고, 재산목록의 배우자 명의 집 줄을 누르세요',sps:'진술서와 거래내역이 어긋난 곳을 모두 짚으세요',term:'이번엔 보정이 아닙니다. 65세 이상·30세 미만·중증 장애·미성년 자녀 둘 이상이면 [담당 법관 보고]',add:'추가 생계비를 소명자료와 대조하세요',tax:'과세증명엔 과세인데 재산목록에 빠진 칸을 누르세요',asset:'모니터 안 단추를 누르면 서류가 튀어나옵니다. 등록원부와 다르게 적힌 재산목록 칸을 누르세요',sec:'피담보채권 칸 가운데 홀로 다르게 적힌 칸을 누르세요',prior:'종전 면책 확정일부터 5년 내 신청이면 [기각]',stmt:'진술서는 오른쪽 칸에 뜹니다. 글자를 누르면 그 사정이 떠오릅니다. 왼쪽 서류와 다른 말을 찾아 누르세요',exp:'진술서에 수입이 준 까닭이 적혀 있으면 수입이 달라도 [개시]',gamc:"진술서에 '생활비 부족' 말고 더 적힌 사정을 찾아 누르세요. 도박이라도 기각·보정하지 않습니다",gamo:"진술서에 '생활비 부족' 말고 더 적힌 사정을 찾아 누르세요. 과소비라도 기각·보정하지 않습니다",inc:'소득금액증명과 다르게 적힌 월 수입 칸을 누르세요',liv:'채무자 및 피부양자 수로 기준 중위소득 60%를 찾아 생계비와 대조',plan:'변제계획안 숫자도 다른 서류와 대조',min:'무담보채권 총액으로 최저변제액을 셈해 보세요(50 미만 5%, 50 이상 3%+1)',liq:'청산가치와 책임재산 총액을 대조'};
+const TUTL={high:'기타 생계비 신청서: 월 수입이 기준 중위소득 150%를 넘고 변제율이 40% 이상인지 보세요',stk:'변제계획안 청산가치에 주식 투자 손실금이 더해졌으면 청산가치 칸을 누르세요',cry:'가상화폐 손실금도 청산가치에 더하지 않습니다',chg:'변경신청서 사유에 맞는 소명자료가 붙었는지 보세요',long:'현재가치가 청산가치에 못 미치는데 변제기간이 36개월인지 보세요',ltax:'가용소득 합계가 우선변제(조세)에 못 미치는데 변제기간이 36개월인지 보세요',ret:'퇴직금 확인서의 절반만 재산목록에 들어갔는지 보세요. 틀렸으면 재산목록 칸을 누르세요',prio:'채권자목록의 세금이 변제계획안 우선변제에 전액 들어갔는지 보세요',gar:'압류적립금이 변제계획안 1회차에 들어갔는지 보세요',objm:'이의신청서에 드러난 재산이 재산목록에 없으면 재산목록 기타 재산 칸을 누르세요',objn:'이의신청서를 읽고 드러난 누락이 없으면 [개시]',adcx:'만 21세 이상이거나 소득이 많은 자녀를 채무자 및 피부양자 수에 넣었는지 보세요',adc:'만 19·20세 자녀가 소득이 없거나 적은데 채무자 및 피부양자 수에서 빠졌는지 보세요',sp:'청산가치에 배우자 명의 집값이 섞였으면 청산가치 칸을 누르세요',spb:'거래내역에서 누구 돈으로 샀는지 보고, 재산목록의 배우자 명의 집 줄을 누르세요',sps:'진술서와 거래내역이 어긋난 곳을 모두 짚으세요',term:'이번엔 보정이 아닙니다. 65세 이상·30세 미만·중증 장애·미성년 자녀 둘 이상 등이면 [담당 법관 보고]',add:'추가 생계비를 소명자료와 대조하세요',tax:'과세증명엔 과세인데 재산목록에 빠진 칸을 누르세요',asset:'모니터 안 단추를 누르면 서류가 튀어나옵니다. 등록원부와 다르게 적힌 재산목록 칸을 누르세요',sec:'피담보채권 칸 가운데 홀로 다르게 적힌 칸을 누르세요',prior:'종전 면책 확정일부터 5년 내 신청이면 [기각]',stmt:'진술서는 오른쪽 칸에 뜹니다. 글자를 누르면 그 사정이 떠오릅니다. 왼쪽 서류와 다른 말을 찾아 누르세요',exp:'진술서에 수입이 준 까닭이 적혀 있으면 수입이 달라도 [개시]',gamc:"진술서에 '생활비 부족' 말고 더 적힌 사정을 찾아 누르세요. 도박이라도 기각·보정하지 않습니다",gamo:"진술서에 '생활비 부족' 말고 더 적힌 사정을 찾아 누르세요. 과소비라도 기각·보정하지 않습니다",inc:'소득금액증명과 다르게 적힌 월 수입 칸을 누르세요',liv:'채무자 및 피부양자 수로 기준 중위소득 60%를 찾아 생계비와 대조',plan:'변제계획안 숫자도 다른 서류와 대조',min:'무담보채권 총액으로 최저변제액을 셈해 보세요(50 미만 5%, 50 이상 3%+1)',liq:'청산가치와 책임재산 총액을 대조'};
 function tutSteps(d){if(d===1)return[{k:'asset',clean:1},{k:'asset',guide:1},{solo:1}];return TUTD[d].map(k=>({k,guide:1})).concat({solo:1})}
 const tutStep=()=>S.tut&&S.tut[S.tutI||0];
 function tutRec(st){
