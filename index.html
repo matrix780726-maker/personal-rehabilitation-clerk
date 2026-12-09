@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 189판</title>
+<title>개인회생과 직원 190판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -753,7 +753,7 @@ const N0=JSON.parse(JSON.stringify(N));
 try{const t=JSON.parse(localStorage.getItem('irpF_tune')||'{}');for(const k in t)if(k in N&&typeof t[k]==='number')N[k]=t[k]}catch(e){}
 const PANEL={1:1538543,2:2519575,3:3215422,4:3896843};
 const END=90,MIDD=20,GAM=60 // 109판: 도박·과소비 신청인 + 지인 채권자; // 87판: 전체 90일(66판 45일)
-const KEYDAY={asset:1,sec:4,inc:9,liv:9,min:17,liq:20,tax:35,add:45,ret:N.retD,prio:N.prioD,gar:N.garD},ADD2=50,HOUSE=30,SP1=65,SP2=70,ADC=55,OBJ=40,PLANDAY=13; // 49판: 1~10일차를 촘촘히(전 11·16·21·26·31)
+const KEYDAY={asset:1,sec:4,inc:9,liv:9,min:17,liq:20,tax:35,add:45,ret:N.retD,prio:N.prioD,gar:N.garD},ADD2=50,HOUSE=30,SP1=65,SP2=70,ADC=55,OBJ=8,PLANDAY=13; // 49판: 1~10일차를 촘촘히(전 11·16·21·26·31)
 const DOW=['월','화','수','목','금'];
 const PRIORDAY=KEYDAY.sec;
 const gdate=d=>{const t=new Date(2026,11,1);let n=0;while(n<d-1){t.setDate(t.getDate()+1);if(t.getDay()%6)n++}return t};
@@ -819,6 +819,7 @@ const RULES=[ // 오늘의 규칙: [시작일, 한 줄, 자세한 문장]
  [STMTDAY,"진술서 단서 '수입 불일치'·'부양가족 불일치' → 보정",''],
  [GAM,'도박·과소비 빚도 [개시]. 신청 직전까지 계속했으면 [담당 법관 보고]','빚의 원인만으로 기각·보정하지 않습니다. 보고하면 인가 전 중독 치료(재무 상담) 권고가 검토되지만 일이 늘고 체력이 듭니다.'],
  [STMTDAY,'진술서에서 변제기간 단축 사유(65세 이상·30세 미만·중증 장애·미성년 자녀 2명 이상)를 찾으면 [담당 법관 보고]','실무준칙 제424호. 보고하면 인가가 가까워지지만 일이 늘고 체력이 듭니다.'],
+ [OBJ,'지인 채권자 이의신청서: 재산목록에 없는 재산이 드러나면 보정(공정 수호) · 감정뿐이면 [개시]','채무자회생법 제613조 제5항(채권자 이의), 제614조 제2항(이의 때 인가 요건). 이의신청서는 개시결정 전에도 낼 수 있습니다. 직원의 [개시]는 담당 법관께 "개시함이 상당합니다"라고 보고하는 뜻입니다. 이의신청서를 읽는 데 시간이 듭니다.'],
  [KEYDAY.inc,'수입지출목록 월 수입 = 소득금액증명 월 수입',DT(T.notice[16])],
  [KEYDAY.liv,'생계비 = 중위소득 60%(가구원 수 기준)',DT(T.notice[16])],
  [16,'진술서에 수입 변동 해명 있음 → 수입 불일치는 보정 아님',DT(T.expNote)],
@@ -833,7 +834,6 @@ const RULES=[ // 오늘의 규칙: [시작일, 한 줄, 자세한 문장]
  [SP1,'청산가치에 배우자 명의 집값이 들어가면 보정(명의 우선)','실무준칙 제406호. 배우자 명의 재산은 청산가치에 넣지 않습니다.'],
  [SP2,'배우자 명의 집이라도 신청인 계좌에서 대금이 나갔으면 넣도록 보정 · 진술서가 거래내역과 어긋나면 모두 짚고 [담당 법관 보고]','실무준칙 제406호'],
  [ADC,'만 19·20세 자녀가 지난 1년 소득 없거나 적으면(총급여 5(500만 원) 이하) 가구원 수에 넣도록 보정 · 요건 안 맞는데 넣었으면 빼도록 보정(공정 수호)','서울회생법원 생계비 검토 위원회 2024. 12. 의결(2025년부터). 인정 여부는 법원 재량입니다.'],
- [OBJ,'지인 채권자 이의신청서: 재산목록에 없는 재산이 드러나면 보정(공정 수호) · 감정뿐이면 [개시]','채무자회생법 제613조 제5항(채권자 이의), 제614조 제2항(이의 때 인가 요건). 이의신청서는 개시결정 전에도 낼 수 있습니다. 직원의 [개시]는 담당 법관께 "개시함이 상당합니다"라고 보고하는 뜻입니다. 이의신청서를 읽는 데 시간이 듭니다.'],
  [BYEOL_DAYS[0],'등기부·등록원부에 임의경매개시결정 → 그 칸을 짚고 보정','담보권자(별제권자)는 변제계획과 따로 담보를 실행할 수 있습니다(채무자회생법 제586조). 경매가 이미 시작됐으면 인가 뒤 집·차를 잃을 수 있음을 알리고, 중지명령(제593조 제1항 제3호)을 살핍니다.'],
  [N.longD,'현재가치 ≥ 청산가치. 모자라면 변제기간을 늘림(최장 60개월) · 까닭 없이 36개월 넘으면 보정','변제기간은 3년을 넘지 못하지만, 청산가치 보장을 채우는 데 필요하면 5년까지 늘릴 수 있습니다(채무자회생법 제611조 제5항). 변제기간이 길수록 현재가치가 커집니다.'],
  [N.ltaxD,'가용소득 합계 ≥ 우선변제(조세). 모자라면 변제기간을 늘림(최장 60개월)','조세 같은 우선권 있는 채권은 변제계획에서 전액 갚아야 합니다. 3년으로 모자라면 \'등 특별한 사정\'으로 5년까지 늘립니다(제611조 제5항).'],
@@ -1242,12 +1242,14 @@ function docs(rec){
  if(rec.gam){const g=rec.gam.k;L.push({t:'금융거래내역',r:g==='o'?[['신청 5개월 전','카드 결제 3','gamn'],['신청 1개월 전','해외여행·명품 카드 결제 '+won(rec.gam.amt||(rec.gam.amt=R(8,20)*1e6)),'gam']]:[['신청 5개월 전','○○토토 송금 ×6','gam'],g==='q'?['신청 1~3개월 전','도박 송금 없음','gamn']:['신청 1개월 전','○○토토 송금 ×9','gam']]})}
  if(d>=KEYDAY.tax)L.push({t:'과세증명',r:[['재산세(주택)',v.house?'과세':'없음',K('tax')&&(p.tw==='집'?'tax':'taxn')],['자동차세',v.car?'과세':'없음',K('tax')&&(p.tw==='차'?'tax':'taxn')]]}); // 빠진 재산 줄만 정답, 다른 줄은 잘못 짚음
  if(d>=KEYDAY.sec)L.push({t:'채권자목록',r:[['채권총액',won(v.total)],['담보총액',won(p.secC),K('sec')],['무담보총액',won(v.c2+(v.taxP||0))],['최저변제액',won1(p.minC),K('min')],...(v.taxP?[['○○세무서 · 우선권(조세)',won(v.taxP),K('prio')]]:[])]}); // 180판 나2
+ const OB=()=>{if(rec.obj&&d>=OBJ){const o=rec.obj,k=o.k==='m'?'obj':'objn';L.push({t:'이의신청서',r:[['채권자',o.who+' (신청인 지인)','objn'],['채권액',won(o.amt),'objn'],['이의 사유',o.why,k],['첨부',o.k==='m'?'통장 사본':'없음',k]]})}}; // 190판: 8일 이의
+ if(d<KEYDAY.inc)OB();
  if(d>=STMTDAY&&d<KEYDAY.inc)L.push({t:'수입지출목록',r:[['월 수입',won1(p.incList),'stmti'],['가구원 수',v.hh+'인','stmth']]}); // 146판: 진술서 짝 칸은 수입지출목록(6~8일엔 이 두 줄만)
  if(d>=KEYDAY.inc){L.push({t:'수입지출목록',r:[['월 수입',won1(p.incList),K('inc')],['가구원 수',v.hh+'인',K('liv')&&'hh'],['생계비',won1(p.livList),K('liv')]]});
   if(v.ad){const a=v.ad,K2=(ok)=>K('add')&&(ok?'add':'addn');const wA=a.k==='교육비'?won2:won1;L[L.length-1].r.push(['추가 '+a.k,wA(p.addA),K('add')]);
    const pf=p.at==='none'?[['소명자료','없음',K2(1)]]:a.k==='주거비'?[['임대차계약서 월세',won1(a.amt),K2(p.at==='diff')]]:a.k==='의료비'?[['진료비 영수증 월평균',won1(a.amt),K2(p.at==='diff')]]:[['자녀 나이',a.age+'세',K2(p.at==='adult')],['학원비 영수증 월',won2(a.rc||a.amt),K2(p.at==='diff')]];
    L.push({t:'소명자료',r:pf})}
-  if(rec.obj&&d>=OBJ){const o=rec.obj,k=o.k==='m'?'obj':'objn';L.push({t:'이의신청서',r:[['채권자',o.who+' (신청인 지인)','objn'],['채권액',won(o.amt),'objn'],['이의 사유',o.why,k],['첨부',o.k==='m'?'통장 사본':'없음',k]]})}
+  OB();
   if(rec.adc&&d>=ADC){const a=rec.adc,k=a.k==='a'||a.k[0]==='x'?'adc':'adcn';L.find(x=>x.t==='수입지출목록').r.push(['성년 자녀',a.k==='in'||a.k[0]==='x'?'가구원 수에 넣음':'가구원 수에서 뺌',k]);
    L.push({t:'자녀 소득증명',r:[['자녀 나이','만 '+a.age+'세',k],['지난 1년 소득',a.inc?'근로 총급여 '+won(a.inc):'없음',k]]})}
   L.push({t:'소득금액증명',r:[['연 소득금액',won(v.inc*12)],['월 수입',won1(p.incCert),K('inc')]]})}
@@ -2248,7 +2250,7 @@ async function opening(){
  await choose(box,['출근한다']);
 }
 /* 106판: 분기 시작(시험용). 새 규칙이 열리는 날부터 바로 시작. 시소·연차는 모형(성실+연차, 보정 체력 .5) 400판의 그날 중앙값 */
-const BR={37:[1,5.8,3],81:[3.8,4,4],76:[3.8,4,4],79:[3.8,4,4],83:[-1,6,3],60:[1,6,4],4:[0,1,0],6:[0,3,1],9:[0,5.5,2],13:[0,6.5,2],17:[-2,6,1],20:[1,4.5,3],30:[4,4.8,2],35:[1,5.8,3],40:[2,4.5,3],45:[-1,6,3],50:[4,4.5,4],55:[1,6,4],65:[1,6,4],70:[3.8,4,4],89:[-1,6,3]};
+const BR={37:[1,5.8,3],81:[3.8,4,4],76:[3.8,4,4],79:[3.8,4,4],83:[-1,6,3],60:[1,6,4],4:[0,1,0],6:[0,3,1],8:[0,4.5,1],9:[0,5.5,2],13:[0,6.5,2],17:[-2,6,1],20:[1,4.5,3],30:[4,4.8,2],35:[1,5.8,3],40:[2,4.5,3],45:[-1,6,3],50:[4,4.5,4],55:[1,6,4],65:[1,6,4],70:[3.8,4,4],89:[-1,6,3]};
 function branchPick(){
  closeModal();
  const box=modal(`<h3>분기 시작</h3><p style="font-size:13px;margin:0 0 8px;color:var(--mist)">그날 아침부터. 시소·연차는 평균 상태. 이어 하기 기록은 지워집니다.</p><div class="brg">${Object.keys(BR).map(d=>`<button class="btn" data-d="${d}">${d}일</button>`).join('')}</div><div class="row" style="margin-top:12px"><button class="btn" id="brX">닫기</button></div>`);
