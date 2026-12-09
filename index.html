@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 213판</title>
+<title>개인회생과 직원 214판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -1244,7 +1244,7 @@ function makeRec(d,special){
  if(special==='byeol'){exp.add('byj');rec.job='택배기사'} // 183판: 짚을 칸이 생김
  rec.exp=exp;rec.wrong=wrong;
  rec.filed=gdate(d);
- if(d>=PRIORDAY&&!special&&!rec.gam){const r=Math.random();if(r<.15||r<.25){const within=r<.15;const t=new Date(rec.filed);
+ if(d>=PRIORDAY&&!special&&!rec.gam&&!rec.chg){const r=Math.random();if(r<.15||r<.25){const within=r<.15;const t=new Date(rec.filed);
   if(within){t.setMonth(t.getMonth()-R(12,59))}else{t.setMonth(t.getMonth()-R(61,96))}
   t.setDate(R(1,28));rec.prior={no:`${t.getFullYear()-R(3,4)}개회${R(10000,99999)}`,conf:t,within}}}
  if(rec.prior&&rec.prior.within)rec.exp.add('prior');
@@ -1280,7 +1280,8 @@ function docs(rec){
  const K=(k,plan)=>act.includes(k)&&(!plan||d>=PLANDAY)?k:null;
  const L=[];
  const app={t:'신청서',r:[]};
- if(d>=PRIORDAY){app.r.push(['신청일',fdate(rec.filed),'prior']);app.r.push(['종전 사건',rec.prior?'있음':'없음']);if(rec.prior&&!rec.searched)app.search=1}
+ if(rec.chg){if(!rec.chg.ap){const t0=new Date(rec.filed);t0.setMonth(t0.getMonth()-(rec.chg.mo||(rec.chg.mo=R(8,20))));rec.chg.ap=fdate(t0)}if(!rec.chg.f0){const t1=new Date(rec.filed);t1.setMonth(t1.getMonth()-rec.chg.mo-(rec.chg.m0=R(3,6)));rec.chg.f0=fdate(t1)}} /* 214판: 최초 신청일 */
+ if(d>=PRIORDAY){app.r.push(['신청일',rec.chg&&rec.chg.f0?rec.chg.f0:fdate(rec.filed),'prior']);app.r.push(['종전 사건',rec.prior?'있음':'없음']);if(rec.prior&&!rec.searched)app.search=1}
  // 146판 대장님: 신청서엔 신청일·종전 사건만 // 112판: 진술서 단서의 짝 칸이라 눌러도 정답 // 108판: 진술서 문장과 맞춰 볼 자리
  L.push(app);
  if(rec.searched)L.push({t:'종전 사건 검색',r:[['사건번호',rec.prior.no],['면책결정 확정일',fdate(rec.prior.conf),'prior']]});
@@ -1313,9 +1314,9 @@ function docs(rec){
   L.push({t:'소득금액증명',r:[['연 소득금액',won(v.inc*12)],['월 수입',won1(p.incCert),K('inc')]]});
   if(rec.stmt&&rec.stmt.kind==='explain')L.push({t:'급여명세서',r:[['최근 3개월 월평균',won1(p.incList),'expn']]})} // 207판 법률 표 10
  if(v.garA)L.push({t:'압류적립금 확인서',r:[['적립금',won(v.garA),K('gar')]]}); // 180판 나4
- const dd=!v.lk&&!rec.hi?(p.incPlan-v.inc)-(p.livPlan-v.liv):0,mo0=v.mo||36,dk=p.incPlan!==v.inc?K('inc',1):K('liv',1),sumD=v.sum+dd*mo0,pvD=v.pv+Math.round(dd*mo0*PVF(mo0)/1e3)*1e3; // 207판 E02
+ const dd=!v.lk&&!rec.hi?(p.incPlan-v.inc)-(p.livPlan-v.liv):0,mo0=v.mo||36,dk=p.incPlan!==v.inc?K('inc',1):K('liv',1),gd=v.garA&&p.garPlan!==v.garA?p.garPlan-v.garA:0,sumD=v.sum+dd*mo0+gd,pvD=v.pv+Math.round(dd*mo0*PVF(mo0)/1e3)*1e3+gd; /* 214판 P06 */ // 207판 E02
  const sk0=v.lk==='short'?'long':v.lk==='tshort'?'ltax':v.lk==='liqv'||v.lk==='minv'?v.lk:K('min')&&'sumn',pk0=(K('liq')||K('min'))&&(v.lk==='short'?'long':v.lk==='liqv'||v.lk==='minv'?v.lk:'pv');
- if(d>=PLANDAY)L.push({t:'변제계획안',r:[['월 수입',won1(p.incPlan),K('inc',1)],['생계비',won1(p.livPlan),rec.hi?(rec.hi.k==='ok'?'highn':'high'):K('liv',1)],['변제기간',(v.mo||36)+'개월',v.lk==='tshort'?'ltax':'long'],['가용소득 합계',won1(sumD),sk0&&dd&&dk?dk:sk0],['현재가치',won1(pvD),pk0&&dd&&dk?dk:pk0],['청산가치',won(p.liqPlan),K('liq')],['피담보채권 총액',won(p.secPlan),K('sec',1)],...(v.taxP?[['우선채권(조세)',won(p.prioPlan),K('prio')]]:[]),...(v.garA?[['1회차 일시 투입',won(p.garPlan),K('gar')]]:[])]});
+ if(d>=PLANDAY)L.push({t:'변제계획안',r:[['월 수입',won1(p.incPlan),K('inc',1)],['생계비',won1(p.livPlan),rec.hi?(rec.hi.k==='ok'?'highn':'high'):K('liv',1)],['변제기간',(v.mo||36)+'개월',v.lk==='tshort'?'ltax':'long'],['가용소득 합계',won1(sumD),dd&&dk&&(sk0||gd)?dk:gd&&K('gar')?'gar':sk0],['현재가치',won1(pvD),dd&&dk&&(pk0||gd)?dk:gd&&K('gar')?'gar':pk0],['청산가치',won(p.liqPlan),K('liq')],['피담보채권 총액',won(p.secPlan),K('sec',1)],...(v.taxP?[['우선채권(조세)',won(p.prioPlan),K('prio')]]:[]),...(v.garA?[['1회차 일시 투입',won(p.garPlan),K('gar')]]:[])]});
  cellCls(rec,L); // 201판
  return L.map(x=>({...x,r:x.r.filter(r=>r[2]||r[0]==='종전 사건'||x.t==='신청서')})).filter(x=>x.r.length||x.search);
  return L.filter(x=>x.r.length||x.search);
@@ -1410,7 +1411,7 @@ ST.addEventListener('click',e=>{
  if(e.target.closest('#frame')&&url(REC.photo)){const b=$('#big');b.firstChild.style.backgroundImage=url(REC.photo)?`url('${esc(url(REC.photo))}')`:'';b.classList.add('on')}
 });
 const ALT={byj:['byj'],high:['high'],stk:['stk','liq'],chg:['chg'],liqv:['liqv'],minv:['minv'],long:['long'],ltax:['ltax'],byeol:['byeol'],ret:['ret','liqa','liq'],prio:['prio'],gar:['gar'],obj:['obj','liq','liqa'],adc:['adc','hh','liv'],sp:['sp','liq','spo'],spb:['spb','spo'],sps:['sps'],term:['term'],add:['add'],asset:['asset'],tax:['tax','taxa'],sec:['sec'],liq:['liq','liqa'],inc:['inc'],liv:['liv'],min:['min']}; // 184판: 짝맞추기 줄(sec↔liq, inc·liv↔min) 지움, 채무자 및 피부양자 수=hh·책임재산 총액=liqa·현재가치=pv 따로
-const alt=(r,k)=>k==='stmt'?(r.clueType==='hh'?['stmt','hh','liv','stmth']:r.d>=KEYDAY.inc?['stmt']:['stmt','inc','stmti']):(ALT[k]||[k]);
+const alt=(r,k)=>k==='stmt'?(r.clueType==='hh'?['stmt','hh','liv','stmth']:['stmt','inc','stmti']) /* 214판: 207판 P03 되돌림 */:(ALT[k]||[k]);
 function hardCov(r,ex){let best=[];const go=(i,used,acc)=>{if(acc.length>best.length)best=acc.slice();if(i>=ex.length)return;for(const a of alt(r,ex[i]))if(r.marks.has(a)&&!used.has(a)){used.add(a);acc.push(ex[i]);go(i+1,used,acc);acc.pop();used.delete(a)}go(i+1,used,acc)};go(0,new Set(),[]);return best} // 195판: 지식마다 다른 칸
 function judgeMarks(r){const ex=[...r.exp];const cov=r.hard?hardCov(r,ex):ex.filter(k=>alt(r,k).some(a=>r.marks.has(a)));const ok=new Set(ex.flatMap(k=>alt(r,k)));return{cov,miss:ex.filter(k=>!cov.includes(k)),stray:[...r.marks].filter(m=>!ok.has(m))}}
 /* 튜토리얼: 새 단계가 열리는 날 따라 하기(선택), 시계 멈춤 */
