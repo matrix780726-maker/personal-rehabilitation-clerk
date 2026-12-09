@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 214판</title>
+<title>개인회생과 직원 215판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -1315,8 +1315,9 @@ function docs(rec){
   if(rec.stmt&&rec.stmt.kind==='explain')L.push({t:'급여명세서',r:[['최근 3개월 월평균',won1(p.incList),'expn']]})} // 207판 법률 표 10
  if(v.garA)L.push({t:'압류적립금 확인서',r:[['적립금',won(v.garA),K('gar')]]}); // 180판 나4
  const dd=!v.lk&&!rec.hi?(p.incPlan-v.inc)-(p.livPlan-v.liv):0,mo0=v.mo||36,dk=p.incPlan!==v.inc?K('inc',1):K('liv',1),gd=v.garA&&p.garPlan!==v.garA?p.garPlan-v.garA:0,sumD=v.sum+dd*mo0+gd,pvD=v.pv+Math.round(dd*mo0*PVF(mo0)/1e3)*1e3+gd; /* 214판 P06 */ // 207판 E02
+ const xk=!v.lk&&rec.exp?(rec.exp.has('adc')?'adc':rec.exp.has('high')?'high':null):null; /* 215판: 성년 자녀·고소득자 오류면 합계·현재가치도 파생 정답 */
  const sk0=v.lk==='short'?'long':v.lk==='tshort'?'ltax':v.lk==='liqv'||v.lk==='minv'?v.lk:K('min')&&'sumn',pk0=(K('liq')||K('min'))&&(v.lk==='short'?'long':v.lk==='liqv'||v.lk==='minv'?v.lk:'pv');
- if(d>=PLANDAY)L.push({t:'변제계획안',r:[['월 수입',won1(p.incPlan),K('inc',1)],['생계비',won1(p.livPlan),rec.hi?(rec.hi.k==='ok'?'highn':'high'):K('liv',1)],['변제기간',(v.mo||36)+'개월',v.lk==='tshort'?'ltax':'long'],['가용소득 합계',won1(sumD),dd&&dk&&(sk0||gd)?dk:gd&&K('gar')?'gar':sk0],['현재가치',won1(pvD),dd&&dk&&(pk0||gd)?dk:gd&&K('gar')?'gar':pk0],['청산가치',won(p.liqPlan),K('liq')],['피담보채권 총액',won(p.secPlan),K('sec',1)],...(v.taxP?[['우선채권(조세)',won(p.prioPlan),K('prio')]]:[]),...(v.garA?[['1회차 일시 투입',won(p.garPlan),K('gar')]]:[])]});
+ if(d>=PLANDAY)L.push({t:'변제계획안',r:[['월 수입',won1(p.incPlan),K('inc',1)],['생계비',won1(p.livPlan),rec.hi?(rec.hi.k==='ok'?'highn':'high'):K('liv',1)],['변제기간',(v.mo||36)+'개월',v.lk==='tshort'?'ltax':'long'],['가용소득 합계',won1(sumD),dd&&dk&&(sk0||gd)?dk:gd&&K('gar')?'gar':xk||sk0],['현재가치',won1(pvD),dd&&dk&&(pk0||gd)?dk:gd&&K('gar')?'gar':xk||pk0],['청산가치',won(p.liqPlan),K('liq')],['피담보채권 총액',won(p.secPlan),K('sec',1)],...(v.taxP?[['우선채권(조세)',won(p.prioPlan),K('prio')]]:[]),...(v.garA?[['1회차 일시 투입',won(p.garPlan),K('gar')]]:[])]});
  cellCls(rec,L); // 201판
  return L.map(x=>({...x,r:x.r.filter(r=>r[2]||r[0]==='종전 사건'||x.t==='신청서')})).filter(x=>x.r.length||x.search);
  return L.filter(x=>x.r.length||x.search);
