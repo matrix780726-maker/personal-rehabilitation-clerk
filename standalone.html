@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 230판</title>
+<title>개인회생과 직원 232판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -762,10 +762,10 @@ const PANEL={1:1538543,2:2519575,3:3215422,4:3896843};
 const PV1=h=>Math.round(PANEL[h]/1e5)*1e5; // 205판 B1: 화면·셈은 0.1 단위 반올림(4인 3.9)
 const HHMIN={'애가 초등학교':2,'노모 부양':2,'애들 학원비':3,'막내가 어려서부터 중증장애':3,'신청인 배우자가 지적장애':2,'미성년 자녀 하나':2,'미성년 자녀 둘':3,'미성년 자녀 셋':4,'성년 자녀 둘':3},hhFit=h=>t=>(HHMIN[t]||1)<=h; // 205판 A1
 const END=90,MIDD=20,GAM=19 // 109판: 도박·과소비 신청인 + 지인 채권자; // 87판: 전체 90일(66판 45일)
-const KEYDAY={asset:1,sec:2,inc:6,liv:8,min:13,liq:14,tax:17,add:12,ret:N.retD,prio:N.prioD,gar:N.garD},ADD2=27,HOUSE=15,SP1=28,SP2=30,ADC=21,OBJ=5,PLANDAY=10;
-const TERM=7,EXPDAY=9,MED=16,OVR=29,HIGH=18,LOWL=34,STK=22,CHG=25,CRY=26,HARD2=33,HARD3=39; // 192판: 1~32일 매일 새 지식(HIGH·STK·CHG·CRY·HARD는 다음 판들 자리) // 49판: 1~10일차를 촘촘히(전 11·16·21·26·31)
+const KEYDAY={asset:1,sec:6,inc:2,liv:8,min:13,liq:14,tax:17,add:12,ret:N.retD,prio:N.prioD,gar:N.garD},ADD2=27,HOUSE=15,SP1=16,SP2=18,ADC=21,OBJ=5,PLANDAY=10;
+const TERM=7,EXPDAY=3,MED=26,OVR=29,HIGH=30,LOWL=34,STK=22,CHG=25,CRY=28,HARD2=33,HARD3=39; // 192판: 1~32일 매일 새 지식 // 231판: 406을 16·18일로(의료비 26·가상화폐 28·고소득자 30과 자리 바꿈) // 49판: 1~10일차를 촘촘히(전 11·16·21·26·31)
 const DOW=['월','화','수','목','금'];
-const PRIORDAY=3;
+const PRIORDAY=9; // 232판: 3→9(해명 3일과 자리 바꿈)
 const gdate=d=>{const t=new Date(2026,11,1);let n=0;while(n<d-1){t.setDate(t.getDate()+1);if(t.getDay()%6)n++}return t};
 const fdate=t=>`${t.getFullYear()}. ${t.getMonth()+1}. ${t.getDate()}.`;
 const quota=d=>d<=10?N.q1:d<=MIDD?N.q2:N.q3;
@@ -1671,7 +1671,7 @@ if(r.stmt&&!r.auto&&!S.tut){if(r.stmt.read<SP){S.cons--;wc(-N.cSkip,'진술서 �
  if(S.today>=qd()){
   if((S.bossPend||0)>0&&S.min<1080){ // 과장 배당: 할당을 다 채운 순간 갑자기 한 건 더
    S.bossPend--;S.bossN=(S.bossN||0)+1;S.q=qd()+1;
-   {const ST5=[KEYDAY.sec,KEYDAY.inc,PLANDAY,KEYDAY.min,KEYDAY.liq],base=Math.max(S.day,S.bossD||0),bd=ST5.find(x=>x>base)||KEYDAY.liq;S.bossD=bd;S.bossQ=(S.bossQ||[]).concat(bd)} // 못 끝내면 다음 날로 넘어가 쌓임
+   {const ST5=[KEYDAY.sec,KEYDAY.inc,PLANDAY,KEYDAY.min,KEYDAY.liq].sort((a,b)=>a-b),base=Math.max(S.day,S.bossD||0),bd=ST5.find(x=>x>base)||KEYDAY.liq;S.bossD=bd;S.bossQ=(S.bossQ||[]).concat(bd)} // 못 끝내면 다음 날로 넘어가 쌓임
    {const t=pick(T.bossAsk);if(S.askActive)toast('<small>과장</small>'+esc(t),'news',3000);else phoneShow({text:t,cls:'boss',auto:3500})}nextRec(true);paused=false;return;
   }
   if(S.min>=1080||preCap()<=0){paused=false;leave();return}
