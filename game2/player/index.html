@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>개인회생 게임 2 · 사건 1 · 이어 보기</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  html, body { touch-action: manipulation; margin: 0; height: 100%; background: #000; overflow: hidden; }
   body { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #cfd8d0; cursor: default; }
   #stage { position: absolute; left: 50%; top: 50%; overflow: hidden; transform-origin: center center; background: #000; }
   .layer { position: absolute; inset: 0; transform-origin: center center; opacity: 0; will-change: transform, opacity; }
@@ -50,7 +50,7 @@
   <div id="scan"></div>
   <div id="bar"></div>
   <div id="pause">멈춤</div>
-  <div id="hint">화면 누르기·스페이스: 멈춤 / ← →: 장면 이동 / F: 전체 화면</div>
+  <div id="hint">한 번 누르기: 멈춤 / 두 번 누르기: 전체 화면(가로) / ← →: 장면 이동 / F: 전체 화면</div>
   <div id="end">
     <p>게임은 게임일 뿐이고, 중요한 건 당신이 신뢰할 만한 법률가를 찾는 것입니다.</p>
     <p class="s">지금 빚 때문에 힘드시다면 신용회복위원회(1600-5500), 대한법률구조공단(132), 정신건강 위기상담(109)에 연락해 보세요.</p>
@@ -336,9 +336,27 @@ addEventListener("keydown", (e) => {
   if (e.key === " ") { e.preventDefault(); togglePause(); }
   else if (e.key === "ArrowRight") start(Math.min(seq.length - 1, idx + 1), "fade");
   else if (e.key === "ArrowLeft") start(Math.max(0, idx - 1), "fade");
-  else if (e.key === "f" || e.key === "F") { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.(); }
+  else if (e.key === "f" || e.key === "F") goFull();
 });
-document.getElementById("stage").addEventListener("click", togglePause);
+// 한 번 누르기: 멈춤/재생. 두 번 누르기: 전체 화면 + 가로 고정(휴대폰)
+async function goFull() {
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      try { screen.orientation?.unlock?.(); } catch (e) {}
+      await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      return;
+    }
+    const el = document.documentElement;
+    await (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+    try { await screen.orientation.lock("landscape"); } catch (e) {}
+  } catch (e) {}
+}
+let tapTimer = null;
+document.getElementById("stage").addEventListener("click", () => {
+  if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; goFull(); return; }
+  tapTimer = setTimeout(() => { tapTimer = null; togglePause(); }, 280);
+});
+document.addEventListener("dblclick", (e) => e.preventDefault());
 
 function fit() {
   portrait = innerHeight > innerWidth;
