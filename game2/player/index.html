@@ -2,54 +2,66 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>개인회생 게임 2 · 사건 1 · 이어 보기</title>
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
   body { font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #cfd8d0; cursor: default; }
-  #stage { position: absolute; left: 50%; top: 50%; width: 1672px; height: 941px; overflow: hidden;
-           transform-origin: center center; background: #000; }
+  #stage { position: absolute; left: 50%; top: 50%; overflow: hidden; transform-origin: center center; background: #000; }
   .layer { position: absolute; inset: 0; transform-origin: center center; opacity: 0; will-change: transform, opacity; }
+  .bg { position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover;
+        filter: blur(28px) brightness(.32) saturate(1.2); display: none; }
+  .win { position: absolute; overflow: hidden; background: #000; }
   .cam { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; transform-origin: 0 0; will-change: transform; }
-  .cam img { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; display: block; user-select: none; }
-  .cam canvas { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; mix-blend-mode: screen; pointer-events: none; }
+  .win img.shot { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; display: block; user-select: none; }
+  .win canvas { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; mix-blend-mode: screen; pointer-events: none; }
+  .full { display: none; }
+  .full .inner { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; transform-origin: 0 0; }
+  .lens { position: absolute; border: 4px solid rgba(150,255,170,.75); box-shadow: 0 0 0 9999px rgba(0,0,0,.28); border-radius: 6px; pointer-events: none; }
   .card { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; flex-direction: column;
-          background: #000; letter-spacing: .18em; }
-  .card .a { font-size: 26px; color: #7f9a86; margin-bottom: 18px; }
-  .card .b { font-size: 46px; color: #dfe9e0; font-weight: 300; }
+          background: #000; letter-spacing: .18em; text-align: center; }
+  .card .a { font-size: 30px; color: #7f9a86; margin-bottom: 20px; }
+  .card .b { font-size: 52px; color: #dfe9e0; font-weight: 300; }
   #vignette { position: absolute; inset: 0; pointer-events: none;
               background: radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,.45) 100%); }
   #scan { position: absolute; inset: 0; pointer-events: none; opacity: 0;
           background: repeating-linear-gradient(0deg, rgba(120,255,150,.10) 0 2px, rgba(0,0,0,0) 2px 5px); mix-blend-mode: screen; }
-  #bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: rgba(110,220,140,.45); }
-  #hint { position: absolute; left: 28px; bottom: 22px; font-size: 17px; color: rgba(200,215,205,.65); letter-spacing: .05em;
-          transition: opacity 1.5s; }
-  #pause { position: absolute; right: 30px; top: 70px; font-size: 18px; color: rgba(200,230,205,.8); letter-spacing: .1em; display: none; }
+  #bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: rgba(110,220,140,.45); }
+  #hint { position: absolute; left: 28px; right: 28px; bottom: 22px; font-size: 18px; color: rgba(200,215,205,.65); letter-spacing: .05em; transition: opacity 1.5s; }
+  #pause { position: absolute; right: 30px; top: 40px; font-size: 22px; color: rgba(200,230,205,.85); letter-spacing: .1em; display: none; }
   #end { position: absolute; inset: 0; background: #000; opacity: 0; display: flex; align-items: center; justify-content: center;
-         flex-direction: column; pointer-events: none; text-align: center; line-height: 1.9; }
+         flex-direction: column; pointer-events: none; text-align: center; line-height: 1.9; padding: 0 70px; box-sizing: border-box; word-break: keep-all; }
   #end p { margin: 0; font-size: 34px; color: #c9d3cb; letter-spacing: .03em; }
-  #end .s { font-size: 28px; color: #9fb0a3; margin-top: 18px; }
-  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #6f8a75; letter-spacing: .2em; }
+  #end .s { font-size: 28px; color: #9fb0a3; margin-top: 22px; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 26px; color: #6f8a75; letter-spacing: .2em; }
+  /* 세로(휴대폰) 화면 */
+  .portrait .bg, .portrait .full { display: block; }
+  .portrait #hint { font-size: 26px; bottom: 40px; text-align: center; }
+  .portrait #end p { font-size: 40px; }
+  .portrait #end .s { font-size: 32px; }
+  .portrait .card .b { font-size: 64px; }
 </style>
 </head>
 <body>
 <div id="stage">
-  <div class="layer" id="L0"><div class="cam"><img alt=""><canvas width="836" height="471"></canvas></div><div class="card"><div class="a"></div><div class="b"></div></div></div>
-  <div class="layer" id="L1"><div class="cam"><img alt=""><canvas width="836" height="471"></canvas></div><div class="card"><div class="a"></div><div class="b"></div></div></div>
+  <div id="L0" class="layer"></div>
+  <div id="L1" class="layer"></div>
   <div id="vignette"></div>
   <div id="scan"></div>
   <div id="bar"></div>
   <div id="pause">멈춤</div>
-  <div id="hint">스페이스·화면 누르기: 멈춤 / ← →: 장면 이동 / F: 전체 화면</div>
+  <div id="hint">화면 누르기·스페이스: 멈춤 / ← →: 장면 이동 / F: 전체 화면</div>
   <div id="end">
     <p>게임은 게임일 뿐이고, 중요한 건 당신이 신뢰할 만한 법률가를 찾는 것입니다.</p>
-    <p class="s">지금 빚 때문에 힘드시다면 신용회복위원회(1600-5500), 대한법률구조공단(132),<br>정신건강 위기상담(109)에 연락해 보세요.</p>
+    <p class="s">지금 빚 때문에 힘드시다면 신용회복위원회(1600-5500), 대한법률구조공단(132), 정신건강 위기상담(109)에 연락해 보세요.</p>
   </div>
   <div id="loading">불러오는 중</div>
 </div>
 <script>
 /* 개인회생 게임 2 · 사건 1 — 스크린샷을 이어 보는 재생 페이지.
    동영상 파일이 아니라, 스크린샷 위에서 시점 이동·화면 전환·코드 비를 그려 동영상처럼 보이게 한다.
+   가로 화면: 16:9 한 화면에서 시점이 움직인다(확대는 1.45배까지만).
+   세로 화면(휴대폰): 위 칸에 그림 전체를 잘림 없이 두고, 아래 칸에서 시점이 움직이며 대사·문구를 크게 보여 준다.
    01_진입은 02_대체시안_진입으로 대체했다(대장님 지시). 28번 「전 경로 적용」 뒤에 플레이어의 검토 S1~S9를 이어 붙였다. */
 const W = 1672, H = 941;
 const SHOT = "../screenshots/", MASK = "masks/";
@@ -116,6 +128,13 @@ const seq = [
   { f: "31_결말_화풍5_시도1", tr: "slow", rain: .25, keys: [F, { r: [250, 110, 1620, 640], d: 6 }, H_(6)], last: true },
 ];
 
+
+/* ---------- 화면 배치 ---------- */
+let SW = W, SH = H, portrait = false;
+// 세로: 1080×1920. 위 칸(그림 전체) / 아래 칸(시점 창)
+const P = { w: 1080, h: 1920, fullTop: 190, detailTop: 830, detailH: 860 };
+const FULL_S = P.w / W, FULL_H = Math.round(H * FULL_S);
+
 /* ---------- 시간 계산 ---------- */
 const TR = { black: 1.4, zoom: 1.1, fade: 0.9, glitch: 0.75, push: 1.0, text: 0.45, slow: 2.2 };
 for (const it of seq) {
@@ -127,33 +146,34 @@ const total = seq.reduce((s, it) => s + it.dur, 0);
 const starts = []; { let s = 0; for (const it of seq) { starts.push(s); s += it.dur; } }
 
 const ease = (x) => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-function view(r) {
-  const w = r[2] - r[0], h = r[3] - r[1];
-  let z = Math.min(W / w, H / h); z = Math.max(1, Math.min(1.9, z));
-  const hw = W / (2 * z), hh = H / (2 * z);
-  let cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
-  cx = Math.max(hw, Math.min(W - hw, cx)); cy = Math.max(hh, Math.min(H - hh, cy));
-  return [cx, cy, z];
-}
-function camAt(it, t) {
-  let cur = view(it.keys[0]);
+function rectAt(it, t) {           // 시점 사각형을 시간에 따라 보간
+  let cur = it.keys[0];
   for (const k of it.keys.slice(1)) {
     if (k.hold) { if (t <= k.d) return cur; t -= k.d; continue; }
-    const nx = view(k.r);
     if (t <= k.d) {
-      const p = reduce ? ease(t / k.d) * .4 : ease(t / k.d);   // 움직임 줄이기 설정이면 덜 움직인다
-      return [cur[0] + (nx[0] - cur[0]) * p, cur[1] + (nx[1] - cur[1]) * p, cur[2] + (nx[2] - cur[2]) * p];
+      const p = reduce ? ease(t / k.d) * .4 : ease(t / k.d);
+      return cur.map((v, i) => v + (k.r[i] - v) * p);
     }
-    t -= k.d; cur = nx;
+    t -= k.d; cur = k.r;
   }
   return cur;
+}
+// 창(vw×vh)에 사각형 r을 맞추는 배율과 중심. 창을 꽉 채우는 배율(cover)보다 작아지지 않는다.
+function fitView(r, vw, vh, maxMul) {
+  const cover = Math.max(vw / W, vh / H);
+  let s = Math.min(vw / (r[2] - r[0]), vh / (r[3] - r[1]));
+  s = Math.max(cover, Math.min(cover * maxMul, s));
+  const hw = vw / (2 * s), hh = vh / (2 * s);
+  let cx = (r[0] + r[2]) / 2, cy = (r[1] + r[3]) / 2;
+  cx = Math.max(hw, Math.min(W - hw, cx)); cy = Math.max(hh, Math.min(H - hh, cy));
+  return { s, cx, cy, hw, hh };
 }
 
 /* ---------- 코드 비 ---------- */
 const GLYPH = "0123456789ABCDEF<>=+-*/§¶法조항채권회생파산면책담보별제";
 class Rain {
-  constructor(cv) {
-    this.c = cv; this.x = cv.getContext("2d");
+  constructor(cv, cv2) {
+    this.c = cv; this.x = cv.getContext("2d"); this.c2 = cv2; this.x2 = cv2.getContext("2d");
     this.t = document.createElement("canvas"); this.t.width = cv.width; this.t.height = cv.height;
     this.tx = this.t.getContext("2d");
     this.fs = 9; this.cols = Math.ceil(cv.width / this.fs);
@@ -164,7 +184,7 @@ class Rain {
     this.tx.clearRect(0, 0, this.t.width, this.t.height);
     this.y = Array.from({ length: this.cols }, () => -Math.random() * 60);
     this.v = Array.from({ length: this.cols }, () => .45 + Math.random() * .8);
-    if (k > 0) for (let i = 0; i < 70; i++) this.tick();   // 들어올 때 이미 비가 내리고 있게
+    if (k > 0) for (let i = 0; i < 70; i++) this.tick();
     this.draw();
   }
   tick() {
@@ -190,37 +210,60 @@ class Rain {
   }
   draw() {
     const x = this.x; x.clearRect(0, 0, this.c.width, this.c.height);
+    this.x2.clearRect(0, 0, this.c2.width, this.c2.height);
     if (!this.k || !this.mask) return;
     x.globalAlpha = this.k; x.drawImage(this.t, 0, 0); x.globalAlpha = 1;
     x.globalCompositeOperation = "destination-in"; x.drawImage(this.mask, 0, 0, this.c.width, this.c.height);
     x.globalCompositeOperation = "source-over";
+    if (portrait) this.x2.drawImage(this.c, 0, 0);
   }
 }
 
 /* ---------- 층(두 장을 번갈아 쓴다) ---------- */
 const imgs = {}, masks = {};
+const LAYER_HTML = `<img class="bg" alt="">
+  <div class="win full"><div class="inner"><img class="shot" alt=""><canvas width="836" height="471"></canvas><div class="lens"></div></div></div>
+  <div class="win detail"><div class="cam"><img class="shot" alt=""><canvas width="836" height="471"></canvas></div></div>
+  <div class="card"><div class="a"></div><div class="b"></div></div>`;
 const layers = [0, 1].map((i) => {
-  const el = document.getElementById("L" + i);
-  return { el, cam: el.querySelector(".cam"), img: el.querySelector("img"), card: el.querySelector(".card"),
-           rain: new Rain(el.querySelector("canvas")), it: null, t: 0 };
+  const el = document.getElementById("L" + i); el.innerHTML = LAYER_HTML;
+  const q = (s) => el.querySelector(s);
+  return { el, bg: q(".bg"), full: q(".full"), inner: q(".full .inner"), lens: q(".lens"), detail: q(".detail"), cam: q(".cam"),
+           shots: el.querySelectorAll("img.shot"), card: q(".card"),
+           rain: new Rain(q(".detail canvas"), q(".full canvas")), it: null, t: 0 };
 });
+function layoutLayer(L) {
+  if (portrait) {
+    Object.assign(L.full.style, { left: "0px", top: P.fullTop + "px", width: P.w + "px", height: FULL_H + "px" });
+    L.inner.style.transform = `scale(${FULL_S})`;
+    Object.assign(L.detail.style, { left: "0px", top: P.detailTop + "px", width: P.w + "px", height: P.detailH + "px" });
+  } else {
+    Object.assign(L.detail.style, { left: "0px", top: "0px", width: W + "px", height: H + "px" });
+  }
+}
 function mount(L, it) {
   L.it = it; L.t = 0;
-  if (it.act) {
-    L.cam.style.display = "none"; L.card.style.display = "flex";
+  const isAct = !!it.act;
+  L.card.style.display = isAct ? "flex" : "none";
+  L.detail.style.visibility = L.full.style.visibility = L.bg.style.visibility = isAct ? "hidden" : "visible";
+  if (isAct) {
     L.card.querySelector(".a").textContent = it.act[0]; L.card.querySelector(".b").textContent = it.act[1];
     L.rain.reset(null, 0);
   } else {
-    L.cam.style.display = "block"; L.card.style.display = "none";
-    L.img.src = imgs[it.f].src;
+    const src = imgs[it.f] ? imgs[it.f].src : "";
+    L.shots.forEach((im) => (im.src = src)); L.bg.src = src;
     L.rain.reset(masks[it.f] || null, masks[it.f] ? it.rain : 0);
   }
   paint(L);
 }
 function paint(L) {
   if (!L.it || L.it.act) return;
-  const [cx, cy, z] = camAt(L.it, L.t);
-  L.cam.style.transform = `translate(${W / 2}px,${H / 2}px) scale(${z}) translate(${-cx}px,${-cy}px)`;
+  const r = rectAt(L.it, L.t);
+  const vw = portrait ? P.w : W, vh = portrait ? P.detailH : H;
+  const v = fitView(r, vw, vh, portrait ? 2.1 : 1.45);
+  L.cam.style.transform = `translate(${vw / 2}px,${vh / 2}px) scale(${v.s}) translate(${-v.cx}px,${-v.cy}px)`;
+  if (portrait) Object.assign(L.lens.style, { left: (v.cx - v.hw) + "px", top: (v.cy - v.hh) + "px",
+                                               width: (2 * v.hw) + "px", height: (2 * v.hh) + "px" });
 }
 function fx(L, o, tx = 0, s = 1, filt = "", clip = "") {
   L.el.style.opacity = o; L.el.style.transform = `translateX(${tx}px) scale(${s})`;
@@ -233,6 +276,7 @@ const scan = document.getElementById("scan"), bar = document.getElementById("bar
 function start(k, forced) {
   if (k < 0 || k >= seq.length) return;
   const it = seq[k], prev = layers[front], next = layers[1 - front];
+  if (trans) { fx(trans.from, 0); trans.from.it = null; trans = null; }
   mount(next, it);
   let type = forced || it.tr || "fade";
   if (reduce && (type === "glitch" || type === "zoom" || type === "push")) type = "fade";
@@ -249,7 +293,7 @@ function applyTrans() {
     case "black": fx(from, Math.max(0, 1 - 2 * p)); fx(to, Math.max(0, 2 * p - 1)); break;
     case "slow": fx(from, Math.max(0, 1 - 1.6 * p)); fx(to, Math.max(0, (p - .45) / .55)); break;
     case "zoom": fx(from, 1 - e, 0, 1 + .35 * e, `blur(${e * 6}px)`); fx(to, e, 0, 1.12 - .12 * e); break;
-    case "push": fx(from, 1 - e, -e * W * .35); fx(to, e, (1 - e) * W * .35); break;
+    case "push": fx(from, 1 - e, -e * SW * .35); fx(to, e, (1 - e) * SW * .35); break;
     case "glitch": {
       const j = () => (Math.random() - .5) * 40 * (1 - Math.abs(p - .5) * 2);
       const a = Math.random() * 70, b = Math.random() * (90 - a);
@@ -277,7 +321,7 @@ function frame(now) {
     bar.style.width = (100 * Math.min(1, (starts[idx] + cur.t) / total)) + "%";
     if (cur.t >= cur.it.dur && !trans) {
       if (idx < seq.length - 1) start(idx + 1);
-      else if (!ended) { ended = true; }
+      else ended = true;
     }
   }
   if (ended) {   // 끝: 천천히 어두워지고 안내 문구만 남는다. 버튼은 두지 않는다.
@@ -297,8 +341,20 @@ addEventListener("keydown", (e) => {
 document.getElementById("stage").addEventListener("click", togglePause);
 
 function fit() {
-  const s = Math.min(innerWidth / W, innerHeight / H);
-  document.getElementById("stage").style.transform = `translate(-50%,-50%) scale(${s})`;
+  portrait = innerHeight > innerWidth;
+  if (portrait) {   // 휴대폰 화면 비율에 맞춰 세로 길이를 정한다
+    P.h = Math.max(1500, Math.round(P.w * innerHeight / innerWidth));
+    P.detailH = Math.max(700, Math.min(1150, P.h - FULL_H - 32 - 200));
+    P.fullTop = Math.max(40, Math.round((P.h - (FULL_H + 32 + P.detailH)) / 2));
+    P.detailTop = P.fullTop + FULL_H + 32;
+  }
+  document.body.classList.toggle("portrait", portrait);
+  SW = portrait ? P.w : W; SH = portrait ? P.h : H;
+  const st = document.getElementById("stage");
+  st.style.width = SW + "px"; st.style.height = SH + "px";
+  const s = Math.min(innerWidth / SW, innerHeight / SH);
+  st.style.transform = `translate(-50%,-50%) scale(${s})`;
+  layers.forEach((L) => { layoutLayer(L); paint(L); L.rain.draw(); });
 }
 addEventListener("resize", fit); fit();
 
