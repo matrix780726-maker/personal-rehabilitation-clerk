@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 248판</title>
+<title>개인회생과 직원 249판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -788,8 +788,9 @@ td.tclue{outline:2px dashed #b08a2e;outline-offset:-3px} /* 220판 튜토리얼 
 @keyframes s0pt{50%{background:#ffd43b;box-shadow:0 0 0 3px #ffd43b}}.s0step li.now{background:#fff3bf;border-radius:3px}
 @media (prefers-reduced-motion:reduce){.s0pt{animation:none;background:#ffd43b}}
 @keyframes s0bl{50%{background:#ffe27a;box-shadow:0 0 0 3px #ffe27a}}
-.s0band{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:13px;padding:3px 12px;border-radius:12px;opacity:0;pointer-events:none;white-space:nowrap}
-.s0band.on{opacity:.9}
+.s0band{position:absolute;left:50%;top:0;transform:translateX(-50%);background:rgba(40,36,30,.5);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);font-size:12px;padding:2px 10px;border-radius:10px;opacity:0;pointer-events:none;white-space:nowrap;z-index:5}
+.s0band.on{animation:s0bandf 2.6s ease-out forwards}
+@keyframes s0bandf{0%{opacity:0}10%{opacity:1}75%{opacity:1}100%{opacity:0}}
 #s0f{position:absolute;z-index:60;font-size:30px;transform:translate(-30%,-10%);transition:left .55s ease,top .55s ease;pointer-events:none;filter:drop-shadow(0 2px 2px #0006)}
 #s0f.tap b{display:inline-block;transform:scale(.82)}
 #s0blk{position:absolute;inset:0;z-index:59}
@@ -2101,7 +2102,7 @@ async function s0End1(){const L=S0.L,K=s0P().sk||{},sk=Object.keys(K).map(i=>+i+
  const nx=L<2?`${S0LVN[L+1]} 단계로`:null,o=[];if(nx)o.push(nx);if(sk.length)o.push('건너뛴 장으로');o.push('잔다');
  const k=await ask('',`${S0LVN[L]} 단계를 마쳤습니다.${sk.length?` 건너뛴 장: ${sk.join('·')}장.`:''} ${L<2?`다음은 ${S0LVN[L+1]} 단계(${S0LVD[L+1]})입니다.`:'내일부터는 타인이 작성한 서류에서 잘못 기재된 칸을 찾습니다.'}`,o);
  if(o[k]===nx){s0Pass(L+1);return}if(o[k]==='건너뛴 장으로'){S0.dir=1;s0Chap(sk[0]-1);return}s0Done()}
-function s0Band(t){const b=$('#s0band');if(b){b.textContent=t||'';b.classList.toggle('on',!!t)}}
+function s0Band(t){const b=$('#s0band');if(!b)return;if(b.textContent===(t||'')&&b.classList.contains('on'))return;const f=ST.querySelector('.s0form');if(f)b.style.top=(f.offsetTop+4)+'px';b.textContent=t||'';b.classList.remove('on');if(t){void b.offsetWidth;b.classList.add('on')}} // 249판: 양식 위쪽 끝·반투명·잠깐 보였다 사라짐
 function s0Blink(){
  ST.querySelectorAll('.s0blink').forEach(e=>e.classList.remove('s0blink'));clearTimeout(S0.at);
  const el=s0BlinkEl();if(!el)return;el.classList.add('s0blink');el.scrollIntoView({block:'nearest',inline:'nearest'});
