@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 250판</title>
+<title>개인회생과 직원 251판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -715,6 +715,7 @@ body:not(.woSim):has(>#v2c) #app{visibility:hidden} /* 시뮬2·3·4 빠르게 �
 .basis{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);z-index:8;pointer-events:none;text-align:center;font-size:12px;line-height:1.5;color:#5f5f5f;background:#fffffff7;box-shadow:0 1px 4px #0002;border-radius:8px;padding:3px 10px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;width:max-content;max-width:94%;box-sizing:border-box;opacity:0;animation:basisF 3.5s ease-out forwards}
 @keyframes basisF{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
 td.tclue{outline:2px dashed #b08a2e;outline-offset:-3px} /* 220판 튜토리얼 단서 칸 */
+td.tclue::after{content:'대조할 곳 · 짚지 않아도 됩니다';display:block;font-size:10px;line-height:1.2;font-weight:400;color:#8a6a1e;white-space:normal} /* 251판 */
 
 /* 233판 실화면 안내자 */
 #gdblk{position:absolute;inset:0;z-index:8;background:transparent;cursor:pointer}
@@ -2254,7 +2255,7 @@ async function submit0(o){
 if(!r.auto&&!S.tut){S.revW=S.revW||{};if(!good)new Set([...(r.exp||[])].map(k=>K2T[k]||k)).forEach(k=>S.revW[k]=(S.revW[k]||0)+1);else if(r.revK&&S.revW[r.revK]>0)S.revW[r.revK]--} // 193판
 r.lastO=r.auto?null:o; if(!(good&&o!==0&&!S.tut&&!SIM.on&&(r.exp.size||(r.prior&&r.prior.within))))basisShow(r); // 194판: 맞힌 보정은 해설에서 짝마다 verdict(good,why+(lost?` · ${Math.round(lost)}분 지남`:''),(o===2&&!r.auto)?0:nGood,again); // 기각은 사진 안 띄움(대장님 12-02: 채무자 기분)
 if(good&&!r.auto&&!S.tut){if((S.bal||0)>0)wl(-Math.min(S.bal,N.okBal),'정답 판정');S.dan=Math.min(100,(S.dan||0)+N.okDan)} // 133판: 정답은 사랑 쪽일 때만 일 쪽으로, 선도술 단련은 정답으로
-S.jl=S.jl||[];S.jl.push({d:S.day,o:r.auto?'도토리':['개시','보정','기각'][o],ok:good?1:0,f:fair?1:0,why:why,st:r.stmt?({clue:'단서',explain:'해명',plain:'평범'})[r.stmt.kind]:'',x:[...r.exp].map(k=>(DN[k]||k)+(k==='asset'&&r.p.aw?'('+r.p.aw+')':'')).join(','),ms:Date.now()-(r.t0||0),b:r.boss?r.d:0,bs:r.auto?'':basisL(r).join(' / '),xn:r.auto?'':minvNote(r)});drawHud();
+setTimeout(logMid,0); /* 251판: 판정마다 기록 */S.jl=S.jl||[];S.jl.push({d:S.day,o:r.auto?'도토리':['개시','보정','기각'][o],ok:good?1:0,f:fair?1:0,why:why,st:r.stmt?({clue:'단서',explain:'해명',plain:'평범'})[r.stmt.kind]:'',x:[...r.exp].map(k=>(DN[k]||k)+(k==='asset'&&r.p.aw?'('+r.p.aw+')':'')).join(','),ms:Date.now()-(r.t0||0),b:r.boss?r.d:0,bs:r.auto?'':basisL(r).join(' / '),xn:r.auto?'':minvNote(r)});drawHud();
  if(r.duo&&!r.auto){if(good){r.duo=0;qS('a').d++;meetA(null);duoSay(DUOG[((S.duoN||1)-1)%DUOG.length],0,2600)}else duoSay('음... 다시 같이 봐요.',1)} // 161판
  if(!good){await sleep(N.wrongPause);if(S&&S.screen==='work')retry(r);return}
  if(good&&nGood>=2&&!(o===2&&!r.auto))await sleep(1000);
@@ -3398,6 +3399,7 @@ const saveRuns=r=>{try{const sd=new Set(SEEDRUNS.map(x=>x.id));localStorage.setI
 const hm=m=>m==null?'-':`${Math.floor(m/60)}:${String(Math.round(m%60)).padStart(2,'0')}`;
 function startRun(){RUN={id:Date.now().toString(36),at:new Date().toISOString(),tune:tuneDiff(),days:[],result:null,seed:(_mr()*2**31)|0};if(S)S.seed=RUN.seed;const r=loadRuns();r.push(RUN);saveRuns(r)}
 function pushRun(){if(!RUN)return;const r=loadRuns();const i=r.findIndex(x=>x.id===RUN.id);if(i>=0)r[i]=RUN;else r.push(RUN);saveRuns(r);if(db){db.doc('plays/'+RUN.id).set(RUN).catch(()=>{})}}
+function logMid(){if(!S)return;const k=S.rejN;logDay('');S.rejN=k} // 251판: 하루 중간 저장(반려 수는 그대로)
 function logDay(note){
  if(!S)return;if(!RUN){RUN={id:Date.now().toString(36),at:new Date().toISOString(),tune:tuneDiff(),days:[],result:null,cont:1}}
  RUN.days=RUN.days.filter(x=>x.d!==S.day);
