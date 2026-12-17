@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 249판</title>
+<title>개인회생과 직원 250판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -738,6 +738,8 @@ td.tclue{outline:2px dashed #b08a2e;outline-offset:-3px} /* 220판 튜토리얼 
 /* 234판 0일 방공부 */
 .s0{position:relative;display:flex;flex-direction:column;height:100dvh;max-height:100%;background:#f4efe4}
 .s0top{display:flex;align-items:center;gap:8px;padding:8px 48px 8px 10px;border-bottom:1px solid var(--line);font-size:15px}
+button.s0lvb{border:0;font-family:inherit;cursor:pointer;padding:3px 6px}
+#s0nx,#s0lvx,#s0skip{position:relative;z-index:61}
 .s0top b{flex:1;line-height:1.3}
 .s0dots{display:flex;gap:4px}.s0dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink);display:block}.s0dots i.on{background:var(--ink)}.s0dots i.cur{background:var(--sp);border-color:var(--sp)}
 .s0skip{min-height:34px;padding:4px 10px;font-size:13px}
@@ -1981,7 +1983,9 @@ async function s0Pass(L){
 function s0End(){const n=S0&&S0.next;S0=null;$('#s0f')?.remove();$('#s0blk')?.remove();if(typeof n==='function')n()}
 // 쓰는 서류: 장의 증거서류 + 앞 장에서 채운 값(내 서류철)
 function s0Evs(){const L=S0.C.ev.map(id=>S0EV.find(e=>e.id===id)).filter(Boolean);const F=Object.assign({},S0.F||{});S0CH.slice(0,S0.ci).forEach(C=>C.cells.forEach(c=>{if(c.keep&&F[c.keep]==null)F[c.keep]=c.a}));const ks=Object.keys(F);if(ks.length&&S0.ci>0)L.push({id:'mine',t:'내 서류철',h:'<b>앞 장에서 기재한 값</b><br>'+ks.map(k=>`${esc(k)} ${s0I(esc(F[k]))}`).join('<br>')});L.push(s0HowTab(S0.ci));return L}
+function s0Halt(){if(!S0)return;S0.tok++;clearTimeout(S0.at);$('#s0f')?.remove();$('#s0blk')?.remove();S0.busy=0;S0.fing=0;S0.running=0;S0.ff=0}
 function s0Chap(ci){
+ if(S0.busy||S0.running)s0Halt();
  if(!s0Has(ci)){const j=s0Go(ci,S0.dir||1);if(j<0||j>=S0CH.length){s0End1();return}ci=j}
  const C=S0CH[ci],L=S0.L,p=s0P(),sv=(p.V||{})[ci];
  S0.ci=ci;S0.C=C;S0.v={};S0.pf={};
@@ -1993,7 +1997,7 @@ function s0Chap(ci){
  const secs=[...new Set(C.cells.filter(c=>!c.fx&&s0LvOf(c)===L).map(c=>c.sec))];
  let sec='',rows='';C.cells.forEach((c,i)=>{if(c.sec!==sec){sec=c.sec;rows+=`<tr><th colspan="2" class="s0sec"><span>${esc(sec)}</span>${secs.includes(sec)?`<button class="s0na" data-s="${secs.indexOf(sec)}"></button>`:''}</th></tr>`}rows+=c.fx?`<tr><td class="s0l">${esc(c.l)}</td><td class="s0v fx" data-f="${i}">${esc(c.fx)}</td></tr>`:`<tr><td class="s0l">${esc(c.l)}</td><td class="s0v" data-i="${i}"></td></tr>`});
  const pv=s0Go(ci-1,-1);
- ST.innerHTML=`<div class="s0"><div class="s0top"><button class="btn s0nav" id="s0prev" ${pv>=0?'':'disabled'} aria-label="앞 장">◀</button><b>${ci+1}장 · ${esc(C.t.replace(/ \(.*\)$/,''))}<span class="s0dots"><span class="s0lvb">${S0LVN[L]}</span>${dots}</span></b><button class="btn s0nav" id="s0nx" aria-label="이 장 건너뛰기">▶</button><button class="btn s0skip" id="s0skip">1일로</button></div>
+ ST.innerHTML=`<div class="s0"><div class="s0top"><button class="btn s0nav" id="s0prev" ${pv>=0?'':'disabled'} aria-label="앞 장">◀</button><b>${ci+1}장 · ${esc(C.t.replace(/ \(.*\)$/,''))}<span class="s0dots"><button class="s0lvb" id="s0lvx" aria-label="이 단계 건너뛰기">${S0LVN[L]} ⏭</button>${dots}</span></b><button class="btn s0nav" id="s0nx" aria-label="이 장 건너뛰기">▶</button><button class="btn s0skip" id="s0skip">1일로</button></div>
  <div class="s0form"><div class="s0doc"><h4>${esc(C.t)}</h4><table>${rows}</table></div></div>
  <div class="s0mean" id="s0mean"><span>칸을 누르면 그 칸의 뜻이 나옵니다.</span></div>
  <div class="s0ev"><div class="s0tabs">${S0.E.map((e,i)=>`<button data-e="${i}">${esc(e.t)}</button>`).join('')}</div><div class="s0evb" id="s0evb"></div></div>
@@ -2001,9 +2005,10 @@ function s0Chap(ci){
  S0.secs=secs;s0Paint();
  $('#s0prev').onclick=()=>{if(S0.busy||pv<0)return;S0.dir=-1;s0Chap(pv)};
  $('#s0nx').onclick=()=>s0SkipChap();
+ $('#s0lvx').onclick=e=>{e.stopPropagation();s0SkipLv()};
  ST.querySelectorAll('.s0dots i[data-c]').forEach(d=>d.onclick=()=>{const j=+d.dataset.c;if(S0.busy||j===ci||!s0Has(j))return;if(j>ci)s0SkipChap(j);else{S0.dir=-1;s0Chap(j)}});
  ST.querySelectorAll('.s0na').forEach(b=>b.onclick=e=>{e.stopPropagation();if(S0.busy)return;s0NaSec(secs[+b.dataset.s])});
- $('#s0skip').onclick=async()=>{if(await ask('','학습을 중단하고 1일로 이동하시겠습니까? 기재한 칸은 저장됩니다.',['1일로 이동','학습 계속'])===0)s0End()};
+ $('#s0skip').onclick=async()=>{if(S0.busy||S0.running)s0Halt();clearTimeout(S0.at);if(await ask('','학습을 중단하고 1일로 이동하시겠습니까? 기재한 칸은 저장됩니다.',['1일로 이동','학습 계속'])===0)s0End();else if(S0)s0Next()};
  ST.querySelectorAll('.s0tabs button').forEach(b=>b.onclick=()=>{if(S0.busy&&!S0.fing)return;s0Tab(+b.dataset.e);s0Blink()});
  ST.querySelectorAll('.s0v[data-i]').forEach(td=>td.onclick=()=>{if(S0.busy&&!S0.fing)return;const c=S0.C.cells[+td.dataset.i];if(S0.pf[c.k])return;if(S0.sk[c.k]){s0NaCell(c.k,0);s0Sel(+td.dataset.i);return}s0Sel(+td.dataset.i)});
  $('#s0evb').onclick=e=>{const v=e.target.closest('i[data-v]');if(!v||(S0.busy&&!S0.fing))return;s0Put1(v.dataset.v,v)};
@@ -2092,11 +2097,16 @@ function s0PaintSec(){ST.querySelectorAll('.s0na').forEach(b=>{const sec=S0.secs
 function s0NaCell(k,on){if(on)S0.sk[k]=1;else delete S0.sk[k];S0.sel=null;S0.rev=0;ST.querySelectorAll('.s0v').forEach(td=>td.classList.remove('sel'));s0Save();s0Paint();s0Next()}
 function s0NaSec(sec){const L=S0.C.cells.filter(c=>!c.fx&&c.sec===sec&&!S0.pf[c.k]),back=L.some(c=>S0.sk[c.k]);L.forEach(c=>{if(back)delete S0.sk[c.k];else if(!S0.v[c.k])S0.sk[c.k]=1});S0.sel=null;S0.rev=0;s0Save();s0Paint();s0Next()}
 async function s0SkipChap(to){
- if(S0.busy)return;const ci=S0.ci,j=to==null?s0Go(ci+1,1):to,left=s0Left()>=0;
- if(left&&await ask('',`${ci+1}장을 건너뛰시겠습니까? 기재한 칸은 저장되며, ◀ 또는 위의 점을 누르면 언제든지 돌아올 수 있습니다.`,['건너뛰기','계속 기재'])!==0)return;
+ const was=S0.busy||S0.running;if(was)s0Halt();const ci=S0.ci,j=to==null?s0Go(ci+1,1):to,left=s0Left()>=0;
+ if(left&&await ask('',`${ci+1}장을 건너뛰시겠습니까? 기재한 칸은 저장되며, ◀ 또는 위의 점을 누르면 언제든지 돌아올 수 있습니다.`,['건너뛰기','계속 기재'])!==0){if(S0)s0Next();return}
  if(left){const K=Object.assign({},s0P().sk);K[ci]=1;s0PP({sk:K})}
  S0.dir=1;if(j>=S0CH.length)s0End1();else s0Chap(j);
 }
+async function s0SkipLv(){ // 250판: 단계 건너뛰기
+ if(!S0)return;if(S0.busy||S0.running)s0Halt();clearTimeout(S0.at);const L=S0.L;
+ const k=await ask('',L<2?`${S0LVN[L]} 단계를 건너뛰고 ${S0LVN[L+1]} 단계로 이동하시겠습니까? 기재한 칸은 저장되며, 방에서 언제든지 이어서 학습할 수 있습니다.`:`${S0LVN[L]} 단계를 건너뛰고 1일로 이동하시겠습니까? 기재한 칸은 저장됩니다.`,[L<2?`${S0LVN[L+1]} 단계로`:'1일로 이동','계속 기재']);
+ if(!S0)return;if(k!==0){s0Next();return}
+ if(L<2)s0Pass(L+1);else s0End()}
 async function s0End1(){const L=S0.L,K=s0P().sk||{},sk=Object.keys(K).map(i=>+i+1);s0PP({end:1});
  if(L===2&&!sk.length)s0Put({done:1});
  const nx=L<2?`${S0LVN[L+1]} 단계로`:null,o=[];if(nx)o.push(nx);if(sk.length)o.push('건너뛴 장으로');o.push('잔다');
@@ -2121,6 +2131,7 @@ function s0BlinkEl(){
 var S0AUTO=1; // 시험 스크립트는 0으로 끔
 async function s0AutoTap(el,tok){
  if(!S0AUTO||!S0||tok!==S0.tok||S0.busy||S0.running||!el||!el.isConnected||!el.classList.contains('s0blink'))return;
+ if(document.querySelector('#ov.on')){S0.at=setTimeout(()=>s0AutoTap(el,tok),1000);return}
  let f=$('#s0f'),mk=!f;if(mk){f=document.createElement('div');f.id='s0f';f.innerHTML='<b>👆</b>';$('#app').appendChild(f);const r=el.getBoundingClientRect(),a=$('#app').getBoundingClientRect();f.style.left=(r.left-a.left+r.width/2)+'px';f.style.top=(r.top-a.top+r.height/2+60)+'px'}
  S0.fing=1;try{await s0Tap(el)}finally{if(mk)f.remove();if(S0)S0.fing=0}
 }
@@ -2144,7 +2155,7 @@ async function s0Next(){
  if(!S0||S0.running)return;const i=s0Left();
  if(i<0){if(S0.rev){s0Band('기재를 마친 장 · ▶ 다음 장 / ◀ 앞 장');return}s0Fin();return}
  const c=S0.C.cells[i],st=s0St(c);
- if(st==='show'){S0.running=1;await s0Show(i);if(S0){S0.running=0;s0Next()}return}
+ if(st==='show'){const tk=S0.tok;S0.running=1;await s0Show(i);if(S0&&tk===S0.tok){S0.running=0;s0Next()}return}
  s0Band(st==='guide'?(S0.L>0?'칸을 누르면 풀이가 단계별로 제시되고 근거가 깜빡입니다':'함께 기재합니다 · 깜빡이는 곳을 누르십시오'):'스스로 기재하십시오');s0Blink();
 }
 async function s0Fin(){
