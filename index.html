@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 246판</title>
+<title>개인회생과 직원 247판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -2083,7 +2083,7 @@ function s0Put1(v,el){
 }
 // 다음 할 칸: 하 단계는 보여 주기(손가락) → 같이(깜빡임) → 혼자, 중·상 단계는 첫 칸만 같이, 나머지 혼자
 const s0Left=()=>S0.C.cells.findIndex(c=>!c.fx&&!S0.v[c.k]&&!(S0.sk&&S0.sk[c.k]));
-const s0St=c=>S0.L===0?c.st:'guide'; // 239판: 중·상도 가르치는 단계 — 늘 풀이+답 짚기
+const s0St=c=>S0.L===0&&c.st==='show'?'show':'guide'; // 247판 대장님 "전부 다 가르쳐줘야지": 스스로 기재 칸 없음, 모두 깜빡여 안내 // 239판: 중·상도 가르치는 단계 — 늘 풀이+답 짚기
 // 237판 "0일차의 각 단계마다 건너뛰기 돌아가기": 칸·묶음·장 [해당 없음]↔[↩ 되돌리기]. 238판부터 단계(P[하·중·상])마다 따로 저장
 function s0Save(){const p=s0P(),V=Object.assign({},p.V),v={};Object.keys(S0.v).forEach(k=>{if(!S0.pf[k])v[k]=S0.v[k]});V[S0.ci]={v,s:S0.sk};s0PP({V})}
 function s0Paint(){S0.C.cells.forEach((c,i)=>{if(c.fx)return;const td=ST.querySelector(`.s0v[data-i="${i}"]`);if(!td)return;const pf=S0.pf[c.k];if(pf){td.className='s0v pre '+pf;td.textContent=S0.v[c.k]}else if(S0.v[c.k]){td.className='s0v ok';td.textContent=S0.v[c.k]}else if(S0.sk[c.k]){td.className='s0v na';td.textContent='해당 없음 · 누르면 되돌립니다'}else{td.className='s0v';td.textContent=''}});s0PaintSec()}
