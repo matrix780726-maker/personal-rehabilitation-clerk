@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 247판</title>
+<title>개인회생과 직원 248판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -2103,13 +2103,25 @@ async function s0End1(){const L=S0.L,K=s0P().sk||{},sk=Object.keys(K).map(i=>+i+
  if(o[k]===nx){s0Pass(L+1);return}if(o[k]==='건너뛴 장으로'){S0.dir=1;s0Chap(sk[0]-1);return}s0Done()}
 function s0Band(t){const b=$('#s0band');if(b){b.textContent=t||'';b.classList.toggle('on',!!t)}}
 function s0Blink(){
- ST.querySelectorAll('.s0blink').forEach(e=>e.classList.remove('s0blink'));
- const i=S0.sel!=null?S0.sel:s0Left(),c=S0.C.cells[i];if(!c)return;const st=s0St(c);if(!st||st==='solo')return;
- if(S0.sel==null){ST.querySelector(`.s0v[data-i="${i}"]`)?.classList.add('s0blink');return}
- if(S0.L>0&&S0STEP[c.k]&&(S0.sti||1)<S0STEP[c.k].length)return;
- if(c.c){[...ST.querySelectorAll('.s0ch button')].find(b=>b.textContent===c.a)?.classList.add('s0blink');return}
- const e=s0EvOf(c.a);if(e<0)return;
- if(S0.ev!==e)ST.querySelector(`.s0tabs button[data-e="${e}"]`)?.classList.add('s0blink');else $('#s0evb').querySelector(`i[data-v="${CSS.escape(c.a)}"]`)?.classList.add('s0blink');
+ ST.querySelectorAll('.s0blink').forEach(e=>e.classList.remove('s0blink'));clearTimeout(S0.at);
+ const el=s0BlinkEl();if(!el)return;el.classList.add('s0blink');el.scrollIntoView({block:'nearest',inline:'nearest'});
+ // 248판 대장님 "다 자동진행되게 해. 하중상 단계 모두.": 누르지 않으면 손가락이 스스로 누름
+ let ms=1600;if(el.id==='s0stn'){const st=S0STEP[S0.C.cells[S0.sel].k],t=st[Math.min(S0.sti||1,st.length)-1]||'';ms=Math.min(10000,1800+55*t.length)}
+ const tok=S0.tok;S0.at=setTimeout(()=>s0AutoTap(el,tok),ms);
+}
+function s0BlinkEl(){
+ const i=S0.sel!=null?S0.sel:s0Left(),c=S0.C.cells[i];if(!c)return null;const st=s0St(c);if(!st||st==='solo')return null;
+ if(S0.sel==null)return ST.querySelector(`.s0v[data-i="${i}"]`);
+ if(S0.L>0&&S0STEP[c.k]&&(S0.sti||1)<S0STEP[c.k].length)return $('#s0stn');
+ if(c.c)return [...ST.querySelectorAll('.s0ch button')].find(b=>b.textContent===c.a)||null;
+ const e=s0EvOf(c.a);if(e<0)return null;
+ return S0.ev!==e?ST.querySelector(`.s0tabs button[data-e="${e}"]`):$('#s0evb').querySelector(`i[data-v="${CSS.escape(c.a)}"]`);
+}
+var S0AUTO=1; // 시험 스크립트는 0으로 끔
+async function s0AutoTap(el,tok){
+ if(!S0AUTO||!S0||tok!==S0.tok||S0.busy||S0.running||!el||!el.isConnected||!el.classList.contains('s0blink'))return;
+ let f=$('#s0f'),mk=!f;if(mk){f=document.createElement('div');f.id='s0f';f.innerHTML='<b>👆</b>';$('#app').appendChild(f);const r=el.getBoundingClientRect(),a=$('#app').getBoundingClientRect();f.style.left=(r.left-a.left+r.width/2)+'px';f.style.top=(r.top-a.top+r.height/2+60)+'px'}
+ S0.fing=1;try{await s0Tap(el)}finally{if(mk)f.remove();if(S0)S0.fing=0}
 }
 const s0W=ms=>new Promise(z=>setTimeout(z,S0&&S0.ff?60:ms));
 async function s0Tap(el){
@@ -2141,7 +2153,8 @@ async function s0Fin(){
  await new Promise(z=>setTimeout(z,1400));
  const nj=s0Go(S0.ci+1,1);
  if(nj>=S0CH.length){s0End1();return}
- const k=await ask('',`다음은 ${nj+1}장 ${S0CH[nj].t}입니다.`,['다음 장','1일로']);
+ const at=setTimeout(()=>{const b=document.querySelector('#ov.on .row button');if(S0AUTO&&b&&b.textContent==='다음 장')b.click()},4000); // 248판 자동진행: 4초 뒤 다음 장
+ const k=await ask('',`다음은 ${nj+1}장 ${S0CH[nj].t}입니다.`,['다음 장','1일로']);clearTimeout(at);
  if(k===0){S0.dir=1;s0Chap(nj)}else s0Done();
 }
 async function s0Done(){const box=scene(url('20a')?'20a':'04a');await bubble(box,'cap','불을 끄고 누웠다. 내일은 첫 출근.');s0End()}
