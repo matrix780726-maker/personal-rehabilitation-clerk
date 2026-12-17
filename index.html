@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>개인회생과 직원 232판</title>
+<title>개인회생과 직원 236판</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
@@ -715,6 +715,68 @@ body:not(.woSim):has(>#v2c) #app{visibility:hidden} /* 시뮬2·3·4 빠르게 �
 .basis{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);z-index:8;pointer-events:none;text-align:center;font-size:12px;line-height:1.5;color:#5f5f5f;background:#fffffff7;box-shadow:0 1px 4px #0002;border-radius:8px;padding:3px 10px;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;width:max-content;max-width:94%;box-sizing:border-box;opacity:0;animation:basisF 3.5s ease-out forwards}
 @keyframes basisF{0%{opacity:0}10%{opacity:1}80%{opacity:1}100%{opacity:0}}
 td.tclue{outline:2px dashed #b08a2e;outline-offset:-3px} /* 220판 튜토리얼 단서 칸 */
+
+/* 233판 실화면 안내자 */
+#gdblk{position:absolute;inset:0;z-index:8;background:transparent;cursor:pointer}
+#gdc{position:absolute;z-index:8;pointer-events:none;width:0;height:0;transition:left .55s ease-in-out,top .55s ease-in-out}
+#gdc b{position:absolute;left:-13px;top:-3px;font-size:30px;line-height:1;filter:drop-shadow(0 2px 3px #0008);transition:transform .15s}
+#gdc.tap b{transform:scale(.82) translateY(3px)}
+#gdc.tap::before{content:'';position:absolute;left:-16px;top:-16px;width:32px;height:32px;border-radius:50%;border:3px solid #ffd43b;box-sizing:border-box;animation:gdt .35s ease-out forwards}
+#gdc.wait b{animation:gdw .6s ease-in-out infinite alternate}
+@keyframes gdt{from{transform:scale(.3);opacity:1}to{transform:scale(1.5);opacity:0}}
+@keyframes gdw{to{transform:translateY(6px)}}
+.gdring{position:absolute;z-index:8;pointer-events:none;transform:translate(-50%,-50%);border:3px dashed #ffd43b;border-radius:10px;box-sizing:border-box;animation:gdr .9s ease-out}
+@keyframes gdr{from{opacity:0;transform:translate(-50%,-50%) scale(1.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#gdln{position:absolute;left:0;top:0;z-index:8;pointer-events:none}
+#gdln path{fill:none;stroke:#ffd43b;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 3px #0008)}
+#gdb{position:absolute;z-index:8;pointer-events:none;background:#1d1c1a;color:#fff;padding:7px 10px;border-radius:8px;font-size:13px;line-height:1.4;box-shadow:0 3px 10px #0006;animation:gdbin .3s ease-out}
+#gdb small{display:block;color:#ffd43b;font-size:11px}
+#gdb::after{content:'';position:absolute;left:var(--ax,50%);bottom:-6px;transform:translateX(-50%);border:6px solid transparent;border-bottom:0;border-top-color:#1d1c1a}
+@keyframes gdbin{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){#gdc{transition:none}}
+
+/* 234판 0일 방공부 */
+.s0{position:relative;display:flex;flex-direction:column;height:100dvh;max-height:100%;background:#f4efe4}
+.s0top{display:flex;align-items:center;gap:8px;padding:8px 48px 8px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.s0top b{flex:1;line-height:1.3}
+.s0dots{display:flex;gap:4px}.s0dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--ink);display:block}.s0dots i.on{background:var(--ink)}.s0dots i.cur{background:var(--sp);border-color:var(--sp)}
+.s0skip{min-height:34px;padding:4px 10px;font-size:13px}
+.s0form{flex:1 1 52%;overflow:auto;padding:8px}
+.s0doc{background:#fff;border:1px solid var(--line);box-shadow:0 2px 0 var(--line);padding:10px 10px 12px}
+.s0doc h4{margin:0 0 8px;text-align:center;font-size:17px;letter-spacing:.08em}
+.s0doc table{width:100%;border-collapse:collapse;font-size:14px}
+.s0doc td,.s0doc th{border:1px solid #bdb7aa;padding:5px 6px;vertical-align:middle;word-break:keep-all;overflow-wrap:anywhere}
+.s0sec{background:#efe9dc;text-align:left;font-size:13px}
+.s0l{width:42%;font-size:13px;color:#4a463f}
+.s0v{min-height:30px;height:34px;cursor:pointer;background:#fffef8;font-weight:700}
+.s0v.sel{background:#fff4c2;outline:2px solid #e0b100}
+.s0v.ok{color:#1f3c88;cursor:default;font-family:'Nanum Pen Script','Nanum Myeongjo',serif}
+.s0hint{font-weight:400;font-size:12px;color:var(--mist)}
+.s0ch{display:flex;flex-wrap:wrap;gap:4px}.s0ch button{font:inherit;font-size:13px;padding:4px 8px;border:1.5px solid var(--ink);border-radius:5px;background:#fff}
+.s0mean{padding:7px 12px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:14px;line-height:1.45;min-height:58px}
+.s0mean small{display:block;color:var(--mist);font-size:11px}
+.s0mean.bad{background:#fdecea}.s0mean em{display:block;font-style:normal;color:#b3261e;font-weight:700;margin-top:2px}
+.s0mean.done{background:#e6f2e2;font-weight:700}
+.s0ev{flex:1 1 38%;display:flex;flex-direction:column;min-height:0}
+.s0tabs{display:flex;gap:4px;overflow-x:auto;padding:6px 8px 0}
+.s0tabs button{flex:none;font:inherit;font-size:13px;padding:5px 9px;border:1px solid var(--line);border-bottom:0;background:#e8e2d4;border-radius:6px 6px 0 0}
+.s0tabs button.on{background:#fff;font-weight:700}
+.s0evb{flex:1;overflow:auto;background:#fff;margin:0 8px 8px;border:1px solid var(--line);padding:10px;font-size:14px;line-height:1.7}
+.s0evb i{font-style:normal;padding:1px 4px;border-bottom:2px dotted #8a877f;cursor:pointer}
+.s0evb i.s0no{background:#fdecea}
+.s0blink{animation:s0bl 1s ease-in-out infinite}
+@keyframes s0bl{50%{background:#ffe27a;box-shadow:0 0 0 3px #ffe27a}}
+.s0band{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-size:13px;padding:3px 12px;border-radius:12px;opacity:0;pointer-events:none;white-space:nowrap}
+.s0band.on{opacity:.9}
+#s0f{position:absolute;z-index:60;font-size:30px;transform:translate(-30%,-10%);transition:left .55s ease,top .55s ease;pointer-events:none;filter:drop-shadow(0 2px 2px #0006)}
+#s0f.tap b{display:inline-block;transform:scale(.82)}
+#s0blk{position:absolute;inset:0;z-index:59}
+.s0v.shake{animation:s0sh .35s}
+@keyframes s0sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.s0v.fx{cursor:default;background:#eeeae0;color:#6b675f;font-weight:400;font-size:13px}
+.s0q{display:block;margin-top:4px;color:#1f5e2c;font-size:13px}
+.s0v.ok{font-size:17px}
+.s0mean{flex:none;max-height:40%;overflow:auto}
 </style>
 </head>
 <body>
@@ -748,7 +810,7 @@ const chance=p=>Math.random()<p;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const won=n=>Math.floor(n/1e6).toLocaleString('ko-KR');
 const MINF=u=>Math.ceil(Math.round(Math.min(30e6,u<50e6?u*.05:u*.03+1e6))/1e5)*1e5; // 205판 B3 올림 // 185판 ⑥ 최저변제액(제614조 제2항 제3호, 게임 단위): 5천만 미만 5%, 이상 3%+100만, 3천만 상한
-const PVF=m=>{let s=0;for(let k=1;k<=m;k++)s+=Math.pow(1+.05/12,-k);return s/m}; // 184판: 현재가치 계수(라이프니츠 연 5%, 월 단위) 36개월 .927·48개월 .905·60개월 .883
+const PVF=m=>{let s=Math.min(3,m);for(let k=1;k<=m-3;k++)s+=Math.pow(1+.05/12,-k);return s/m}; // 236판: 현재가치 계수 = {3 + (m−3)개월 라이프니츠(연 5%)} ÷ m — 변제계획안 작성요령(36개월 33.7719)·회생위원 직무편람 제5판 163~164쪽. 36개월 .938·48개월 .916·60개월 .894 (184판은 m개월 라이프니츠 .927)
 const won1=n=>(Math.floor(n/1e5)/10).toFixed(1);
 const won2=n=>(Math.floor(n/1e4)/100).toFixed(2); // 186판 교육비(0.01 단위)
 const sleep=ms=>new Promise(r=>setTimeout(r,typeof SIM!=='undefined'&&SIM.ff?Math.min(ms,30):ms));
@@ -1376,7 +1438,7 @@ let TRKR=null,REC=null,DOCS=[],timer=null,paused=false,ev={},stmtOpen=false,rule
 function renderWork(anim){
  hud(true);drawHud();
  const left=S.ahead?Math.max(0,preCap()-(S.pre||0)):Math.max(0,qd()-(S.today||0)),pi=Math.ceil(left/Math.max(1,S.ahead?preCap():qd())*5),pk=pi>0?'02'+'edcba'[pi-1]:'';
- const tabs=DOCS.map((x,i)=>{const lb=TABN[x.t]||x.t;return `<button data-t="${i}" class="${!rulesOpen&&(stmtOpen?REC.sv===i:(REC.view.includes(i)||REC.vb===i))?'on':''}${lb.length>=5?' lg':''}">${esc(lb)}</button>`}).join('')+(REC.stmt?`<button data-t="s" class="${stmtOpen&&!rulesOpen?'on':''}">진술서</button>`:''),ruleB=`<button data-t="r" class="rule ${rulesOpen?'on':''}">규칙</button>`+(bDay()?`<button data-t="ik" class="rule ik${S.ikSeen===S.day?'':' new'}">익현</button>`:''),nT=DOCS.length+(REC.stmt?1:0); // 145판 대장님: 규칙은 모니터 밖 시계 밑
+ const tabs=DOCS.map((x,i)=>{const lb=TABN[x.t]||x.t;return `<button data-t="${i}" class="${!rulesOpen&&(stmtOpen?REC.sv===i:(REC.view.includes(i)||REC.vb===i))?'on':''}${lb.length>=5?' lg':''}">${esc(lb)}</button>`}).join('')+(REC.stmt?`<button data-t="s" class="${stmtOpen&&!rulesOpen?'on':''}">진술서</button>`:''),ruleB=`<button data-t="r" class="rule ${rulesOpen?'on':''}">규칙</button>`+(bDay()?`<button data-t="ik" class="rule ik${S.ikSeen===S.day?'':' new'}">익현</button>`:'')+gdBtn(),nT=DOCS.length+(REC.stmt?1:0); // 145판 대장님: 규칙은 모니터 밖 시계 밑
  const panel=(REC.boss?REC.d:S.day)>=KEYDAY.liv?`<div class="panel">기준 중위소득 60% · ${[1,2,3,4].map(h=>`${h}인 <b>${won1(PV1(h))}</b>`).join(' · ')}</div>`:'';
  let body='';
  if(rulesOpen){
@@ -1398,7 +1460,7 @@ function renderWork(anim){
  setTimeout(placePB,0);ST.innerHTML=`<div class="work"${url('11a')?` style="background:linear-gradient(#f2efe8b8,#f2efe8b8),url('${esc(url('11a'))}') center/cover"`:''}>${itm}${frame}<div class="mid">${S.tut?`<div class="tut"><span>${esc(tutLine())}</span><button id="tutskip">튜토리얼 생략</button></div>`:''}${inPC?'':`${panel}<div class="tabs">${tabs}${ruleB}${cntH}${spdH()}</div>`}${body}</div><div class="ops">${REC.marks.has('prior')?'<div class="hint">기각 누르세요</div>':''}${canRep()?'<div class="rep"><div class="rephint">보고하세요!</div><button class="btn" id="report">담당 법관 보고</button></div>':''}<button class="btn dark" data-o="0">개시</button><button class="btn" data-o="1">보정</button><button class="btn" data-o="2">기각</button></div></div>`;
  ['a','b'].forEach(w=>{const e=document.getElementById('gf'+w);if(e)e.onclick=ev=>{ev.stopPropagation();if(!S.tut&&!$('#msgr'))openMsg(w)}}); // 141판: 얼굴 동그라미 = 연락·메신저
  if(anim)ST.querySelector('.work .mid').classList.add('slidein');
- if(S.tut)tutDeco();
+ if(S.tut||GD.st)tutDeco();if(GD.dec)ST.querySelector(GD.dec)?.classList.add('glow');
 }
 const HUNTN={saj:'채무 발생 경위',stmt:'서류와 다른 기재',sps:'서류와 다른 기재',exp:'수입 변동 사유',why:'변제기간 단축 사유',term:'변제기간 단축 사유'}; // 159판: sps가 글자 그대로 보이던 것
 function huntT(st){const a=huntAll(st).filter(x=>x.k!=='gamw'),t=a.filter(x=>x.k!=='saj');return t.length?t:a} // 108판: 사연은 판정과 무관 → 찾을 것에서 뺌(사연만 있으면 사연)
@@ -1406,7 +1468,7 @@ function huntAll(st){const o=[];st.pages.forEach((pg,p)=>pg.w.forEach((w,i)=>o.p
 function huntList(st){const all=huntT(st),c={};all.forEach(x=>{c[x.k]=c[x.k]||[0,0];c[x.k][1]++;if(st.found.includes(x.id))c[x.k][0]++});return Object.keys(c).map(k=>`${HUNTN[k]||k} 찾기 ${c[k][0]}/${c[k][1]}`+(c[k][0]>=c[k][1]?' ✓':'')).join(' · ')}
 function huntGuide(st,clue){const all=huntT(st),c={};all.forEach(x=>{if(!st.found.includes(x.id))c[x.k]=(c[x.k]||0)+1});const left=Object.keys(c).map(k=>`${HUNTN[k]||k} ${c[k]}개`).join(', ');if(!left)return;setTimeout(()=>toast((clue?'단서를 찾았습니다.<br>':'')+'남은 대상: '+left+'<br><small style="font-size:14px">장을 넘겨 찾거나, 보정을 누르세요</small>','green',2600),clue?950:950)}
 function huntCheck(st){const all=huntT(st);if(st.done||!all.every(x=>st.found.includes(x.id))){toast('찾았다!','green',900);return false}
- st.done=true;st.pic=st.pic||pick(['10a','10b','10c','10d','10e']);st.shown=1;S.acorn=(S.acorn||0)+N.huntAcorn;hintQ('acorn');S.hunt=(S.hunt||0)+1;toast('모두 찾았습니다! 도토리 '+N.huntAcorn+'개','green',1600);return true}
+ st.done=true;st.pic=st.pic||pick(['10a','10b','10c','10d','10e']);st.shown=1;if(REC&&REC.gdAsk){toast('모두 찾았습니다!','green',1400)}else{S.acorn=(S.acorn||0)+N.huntAcorn;hintQ('acorn');S.hunt=(S.hunt||0)+1;toast('모두 찾았습니다! 도토리 '+N.huntAcorn+'개','green',1600)} /* 233판: [묻기]로 찾은 건 도토리 없음 */;return true}
 function glow(k,lab,c3){ // 202판: 숙련 번짐은 단서 칸에만 // 숙련 번짐: 어긋난 짝 칸에만(재산은 집 주소끼리 또는 차 번호끼리)
  if(!k||c3!=='clue'||!REC||!S||!S.mst)return '';const e=[...REC.exp].find(x=>alt(REC,x).includes(k)||(XK[x]||[]).includes(k));if(!e)return '';const m=S.mst[e]||0;k=e;if(m<N.mst0)return '';if(k==='asset'&&REC.p.aw&&lab&&lab!==(REC.p.aw==='주소'?'집 주소':'차 번호'))return '';
  const a=Math.min(N.mstMax,(m-N.mst0+1)*N.mstA)/100;return ` style="box-shadow:inset 0 0 16px rgba(196,111,85,${a}),0 0 0 2px rgba(196,111,85,${(a*0.8).toFixed(2)});background:rgba(196,111,85,${(a/2.5).toFixed(3)})"`;
@@ -1430,7 +1492,7 @@ ST.addEventListener('click',e=>{
  if(!S||!REC||S.screen!=='work')return;
  if(e.target.closest('.doc.bk')&&REC.vb!=null&&!stmtOpen&&!rulesOpen){REC.popI=REC.vb;REC.ord=[REC.vb].concat(REC.ord||[]);layView();renderWork();return} // 146판: 뒤에 겹친 서류를 누르면 앞으로
  const t=e.target.closest('[data-t]');
- if(t){const v=t.dataset.t;if(v==='ik'){if(!paused)ikMsg();return}if(v==='r'){ // 규칙 단추: 튜토리얼 다시 / 규칙 보기 중 고름
+ if(t){const v=t.dataset.t;if(v==='gd'){if(!paused&&!GD.on)gdAsk();return}if(v==='ik'){if(!paused)ikMsg();return}if(v==='r'){ // 규칙 단추: 튜토리얼 다시 / 규칙 보기 중 고름
   if(rulesOpen||S.tut){rulesOpen=!rulesOpen;renderWork();return}if(paused)return;
   const last=Math.max(...Object.keys(TUTD).map(Number).filter(x=>x<=S.day)),opts=['규칙 보기','튜토리얼 다시: 기본'];if(last>1)opts.push('튜토리얼 다시: '+TUTD[last].map(k=>TUTK[k]).join('·'),'튜토리얼 다시: 고르기');opts.push('닫기'); /* 219판 가6 */
   paused=true;ask('규칙','튜토리얼을 다시 하시겠습니까? 규칙을 보시겠습니까?',opts).then(c=>{paused=false;const o=opts[c]||'';
@@ -1469,8 +1531,9 @@ const TUTD={1:['asset'],[KEYDAY.sec]:['sec'],[PRIORDAY]:['prior'],[STMTDAY]:['st
 const TUTK={lowl:'생계비를 낮게 잡은 신청',minv:'최저변제액 미달',liqv:'청산가치 보장 위반',byj:'별제권',house:'집 주소',high:'고소득자 생계비',stk:'주식 손실',cry:'가상화폐 손실',chg:'변제계획 변경',gamc:'도박',gamo:'과소비',long:'3년을 초과하는 변제기간',ltax:'조세와 변제기간',ret:'예상퇴직금',prio:'조세 우선변제',gar:'압류적립금',asset:'재산',sec:'피담보채권',prior:'종전 사건',stmt:'진술서',inc:'월 수입',liv:'생계비',plan:'변제계획안',min:'최저변제액',liq:'청산가치',tax:'과세증명',add:'추가 생계비',adc:'성년 자녀 피부양자',objm:'이의신청에 따른 누락재산 확인',objn:'이유 없는 이의',adcx:'피부양자 제외',sp:'배우자 명의 집',spb:'금융거래내역',sps:'진술 내용 불일치',term:'변제기간 단축'};
 const TUTL={minv:'변제계획안 현재가치가 최저변제액에 미달하면 현재가치 칸을 누르세요',liqv:'변제계획안 현재가치가 청산가치에 미달하면 현재가치 칸을 누르세요(청산가치 보장)',byj:'진술서에서 담보 차로 소득 활동하는 줄을 누르고 [담당 법관 보고]. 등록원부 경매개시결정은 단서입니다',house:'집 있는 신청인: 등기부와 다르게 기재된 재산목록 집 주소 칸을 누르세요',lowl:'생계비를 기준보다 낮게 잡아 가용소득을 만든 신청: 생계비 칸을 누르고 [보정]. 바로 기각은 오답',high:'월 수입 기준 중위소득 150% 초과·변제율 40% 이상이면 생계비 100%까지 인정. 못 미치면 변제계획안 생계비 칸을 누르세요',stk:'변제계획안 청산가치에 주식 투자 손실금이 더해졌으면 청산가치 칸을 누르세요',cry:'가상화폐 손실금이 청산가치에 더해졌으면 청산가치 칸을 누르세요',chg:'변경 사유에 맞는 소명자료가 없으면 변경신청서 소명자료 칸을 누르세요',long:'현재가치가 청산가치에 못 미치면 변제기간을 최장 60개월까지 연장. 36개월이면 변제기간 칸을 누르세요',ltax:'가용소득 합계가 우선채권(조세)에 못 미치면 최장 60개월까지 연장. 36개월이면 변제기간 칸을 누르세요',ret:'퇴직금 확인서 금액의 절반만 재산목록에 기재되었는지 확인하세요. 잘못 기재되었으면 재산목록 칸을 누르세요',prio:'채권자목록의 조세가 변제계획안 우선채권(조세)에 전액 기재되었는지 확인하세요',gar:'압류적립금이 1회차 일시 투입과 가용소득 합계·현재가치에 합산하여 기재되었는지 확인하세요',objm:'이의신청서에 드러난 재산이 재산목록에 없으면 재산목록 기타 재산 칸을 누르세요',objn:'이의신청서를 읽고 드러난 누락이 없으면 [개시]',adcx:'만 21세 이상·총급여 5(500만 원) 초과·따로 사는 자녀를 피부양자에 넣었으면 수입지출목록 성년 자녀 칸을 누르세요',adc:'만 19·20세 자녀가 함께 살며 총급여 5(500만 원) 이하인데 피부양자에서 빠졌으면 수입지출목록 성년 자녀 칸을 누르세요',sp:'배우자 명의 재산이 청산가치에 산입되었으면 청산가치 칸을 누르세요',spb:'거래내역에서 매수대금의 출처를 확인하고, 재산목록의 배우자 명의 집 줄을 누르세요',sps:'진술서와 거래내역이 불일치하는 기재를 모두 짚으세요',term:'이번엔 보정이 아닙니다. 65세 이상·30세 미만·중증 장애·미성년 자녀 둘 이상 등이면 [담당 법관 보고]. 단축은 법관이 판단합니다',add:'추가 생계비를 소명자료와 대조하세요',tax:'과세증명서상 과세 대상 재산이 재산목록에 빠진 칸을 누르세요',asset:'모니터 안 단추를 누르면 서류가 표시됩니다. 등록원부와 다르게 기재된 재산목록 칸을 누르세요',sec:'피담보채권액을 확인하여 잘못 기재된 칸을 누르세요',prior:'종전 면책 확정일부터 5년 내 신청이면 [기각]',stmt:'진술서는 오른쪽 칸에 뜹니다. 글자를 누르면 그 사정이 떠오릅니다. 왼쪽 서류와 다른 기재를 찾아 누르세요',exp:'진술서에 수입 변동 사유가 기재되어 있고 소명되면 수입이 달라도 [개시]',gamc:"진술서에 '생활비 부족' 외에 기재된 채무 발생 경위를 찾아 누르세요. 도박이라도 기각·보정하지 않습니다",gamo:"진술서에 '생활비 부족' 외에 기재된 채무 발생 경위를 찾아 누르세요. 과소비라도 기각·보정하지 않습니다",inc:'소득금액증명과 다르게 기재된 월 수입 칸을 누르세요',liv:'채무자 및 피부양자 수로 기준 중위소득 60%를 찾아 생계비와 대조',plan:'변제계획안 숫자도 다른 서류와 대조',min:'채권총액(피담보채권·조세 포함)으로 산정: 50(5000만 원) 미만 5%, 이상 3%+1, 최대 30(3000만 원)',liq:'변제계획안 청산가치와 재산목록 청산가치를 대조'};
 function tutPick(){return new Promise(res=>{const ds=Object.keys(TUTD).map(Number).filter(x=>x<=S.day).sort((a,b)=>a-b);const box=modal('<h3>튜토리얼 다시</h3><div class="row tpick" style="max-height:62vh;overflow:auto;flex-wrap:wrap"></div>');const row=box.querySelector('.row');ds.concat(0).forEach(d=>{const b=document.createElement('button');b.className='btn';b.textContent=d?d+'일 '+(d===1?'기본':TUTD[d].map(k=>TUTK[k]).join('·')):'닫기';b.onclick=()=>{closeModal();res(d||null)};row.appendChild(b)})})} // 219판 가6
-function tutSteps(d){if(d===1)return[{k:'asset',clean:1},{k:'asset',guide:1},{solo:1}];return TUTD[d].map(k=>({k,guide:1})).concat({solo:1})}
-const tutStep=()=>S.tut&&S.tut[S.tutI||0];
+function tutSteps(d){const sh=k=>!S.tutRe&&!(typeof SIM!=='undefined'&&SIM.on)&&!(S.gdSeen||{})[k]; /* 233판: 처음 보는 지식만 보여 주기 */if(d===1)return[{k:'asset',clean:1,show:sh('clean')?1:0},{k:'asset',guide:1},{solo:1}];const ks=TUTD[d];return(sh(ks[0])?[{k:ks[0],show:1,guide:1}]:[]).concat(ks.map(k=>({k,guide:1})),{solo:1})}
+var GD={tok:0,on:0,st:null,ff:0,dec:null}; // 233판 실화면 안내자
+const tutStep=()=>GD.st||(S.tut&&S.tut[S.tutI||0]);
 function tutRec(st){
  const td=S.tutD||S.day,d=td,only=(r,k)=>r.wrong.length===1&&r.wrong[0]===k&&!r.prior&&!r.stmt&&[...r.exp].every(x=>x===k); /* 219판 가1 */
  for(let i=0;i<600;i++){
@@ -1513,7 +1576,7 @@ function assetPair(W,doc){
   if(x.t===doc&&hs[vi])hs[vi].classList.add('blink')});
 }
 const tabOf=t=>DOCS.findIndex(x=>x.t===t);
-function tutLine(){const st=tutStep();if(!st)return '';if(st.solo)return '혼자 해 보세요';if(st.k==='byj'){if(canRep())return '[담당 법관 보고]를 누르세요 · 보정이 아닙니다';return TUTL.byj} /* 219판 다20 */if(st.k==='add'&&!tutCov()){const td=S.tutD||S.day;return td>=ADD2?'교육비는 미성년 자녀만, 1명 월 0.2(20만 원)까지. 어긋나면 추가 교육비 칸을 누르세요':td>=MED?'의료비는 소명자료의 추가분만. 다르면 추가 의료비 칸을 누르세요':'주거비는 소명자료의 추가분만. 다르면 추가 주거비 칸을 누르세요'} /* 219판 다16 */if(REC.sp&&REC.sp.k==='B2'&&canRep())return '[담당 법관 보고] · 진술서가 어긋나면 보고로 끝냅니다';if(/^gam[co]$/.test(st.k)&&REC.gam){if(REC.reported)return '이제 [개시]';if(canRep())return '[담당 법관 보고] · 체력이 들지만 신청인을 돕습니다'}if(st.k==='term'&&REC.term){if(REC.reported)return '고칠 곳이 없으면 [개시]';if(canRep())return '[담당 법관 보고]를 누르세요 · 보정이 아닙니다'}if(st.clean){tutSee();return REC.tutSaw.has('등록원부')?'같으면 고칠 것 없음 → [개시]':'재산목록 차 번호와 등록원부 차 번호가 같은지 확인하세요'}if(tutStray())return '바르게 기재된 칸도 짚었습니다. 그 칸을 다시 눌러 지우세요';if(tutCov())return REC.exp.has('prior')?'[기각]':'보정 대상 칸을 짚었으면 [보정](고치거나 소명하라는 권고)';return TUTL[st.k]}
+function tutLine(){const st=tutStep();if(!st)return '';if(st.solo)return '혼자 해 보세요';if(st.show&&GD.on)return '보세요 · 화면을 누르면 빨리';if(st.k==='byj'){if(canRep())return '[담당 법관 보고]를 누르세요 · 보정이 아닙니다';return TUTL.byj} /* 219판 다20 */if(st.k==='add'&&!tutCov()){const td=S.tutD||S.day;return td>=ADD2?'교육비는 미성년 자녀만, 1명 월 0.2(20만 원)까지. 어긋나면 추가 교육비 칸을 누르세요':td>=MED?'의료비는 소명자료의 추가분만. 다르면 추가 의료비 칸을 누르세요':'주거비는 소명자료의 추가분만. 다르면 추가 주거비 칸을 누르세요'} /* 219판 다16 */if(REC.sp&&REC.sp.k==='B2'&&canRep())return '[담당 법관 보고] · 진술서가 어긋나면 보고로 끝냅니다';if(/^gam[co]$/.test(st.k)&&REC.gam){if(REC.reported)return '이제 [개시]';if(canRep())return '[담당 법관 보고] · 체력이 들지만 신청인을 돕습니다'}if(st.k==='term'&&REC.term){if(REC.reported)return '고칠 곳이 없으면 [개시]';if(canRep())return '[담당 법관 보고]를 누르세요 · 보정이 아닙니다'}if(st.clean){tutSee();return REC.tutSaw.has('등록원부')?'같으면 고칠 것 없음 → [개시]':'재산목록 차 번호와 등록원부 차 번호가 같은지 확인하세요'}if(tutStray())return '바르게 기재된 칸도 짚었습니다. 그 칸을 다시 눌러 지우세요';if(tutCov())return REC.exp.has('prior')?'[기각]':'보정 대상 칸을 짚었으면 [보정](고치거나 소명하라는 권고)';return TUTL[st.k]}
 function hk0(){const st=tutStep();return st&&st.k}
 function tutDeco(){
  const W=ST.querySelector('.work'),st=tutStep();if(!W||!st||st.solo)return;
@@ -1557,6 +1620,265 @@ function tutEnd(skip){
   ask('',d1?'내일부터 시계가 갑니다.':'이제 시계가 갑니다.',['확인']).then(()=>{paused=false;if(d1){S.dayDone=true;S.min=1080;S.noOver=1;drawHud()}else nextRec(true)});
  });
 }
+/* 233판 대장님 12-14: 실화면 안내자 — 손가락이 실제 업무 화면을 직접 누름, 판정 순간엔 멈춰 단추를 빛내고 까닭 한 줄, 판정은 플레이어 */
+function gdBtn(){return(S&&!S.tut&&S.day>1&&!S.dayDone&&!(typeof SIM!=='undefined'&&SIM.on))?'<button data-t="gd" class="rule gd">묻기</button>':''}
+function gdOff(){GD.tok++;GD.on=0;GD.st=null;GD.ff=0;GD.dec=null;['#gdc','#gdblk','#gdb','#gdln'].forEach(q=>document.querySelector(q)?.remove());document.querySelectorAll('.gdring').forEach(e=>e.remove())}
+function gdXY(el){const a=$('#app').getBoundingClientRect(),r=el.getBoundingClientRect();return[r.left-a.left+r.width/2,r.top-a.top+r.height/2,r]}
+const gdW=ms=>new Promise(z=>setTimeout(z,GD.ff?40:ms));
+async function gdMove(el){const c=$('#gdc');if(!c||!el||!el.isConnected)return;try{el.scrollIntoView({block:'nearest',inline:'nearest'})}catch(e){}const[x,y]=gdXY(el);c.style.left=x+'px';c.style.top=y+'px';await gdW(600)}
+async function gdTap(el){if(!el)return;await gdMove(el);const c=$('#gdc');c&&c.classList.add('tap');await gdW(240);c&&c.classList.remove('tap');if(el.isConnected)el.click();await gdW(380)}
+async function gdLook(el){if(!el||!el.isConnected)return;await gdMove(el);const[x,y,r]=gdXY(el),g=document.createElement('div');g.className='gdring';g.style.cssText=`left:${x}px;top:${y}px;width:${r.width+12}px;height:${r.height+12}px`;$('#app').appendChild(g);await gdW(700);setTimeout(()=>g.remove(),900)}
+function gdLine(a,b){$('#gdln')?.remove();if(!a||!b||!a.isConnected||!b.isConnected)return;const A=$('#app'),[x1,y1]=gdXY(a),[x2,y2]=gdXY(b),sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='gdln';sv.setAttribute('width',A.clientWidth);sv.setAttribute('height',A.clientHeight);sv.innerHTML=`<path d="M${x1} ${y1} Q${(x1+x2)/2} ${Math.min(y1,y2)-34} ${x2} ${y2}"/>`;A.appendChild(sv)}
+// 틀린 칸 하나: 견줄 서류(값이 다른 같은 칸)를 먼저 펴서 보고, 틀린 칸을 누르고, 노란 줄로 잇기
+async function gdCell(i,j,ok){
+ const w0=(DOCS[i]&&DOCS[i].r[j])||[],k=w0[2],v=String(w0[1]);if(!k)return;const K=new Set([k].concat(alt(REC,k),(typeof XK!=='undefined'&&XK[k])||[]));let ev=null;
+ DOCS.forEach((x,a)=>{if(a===i)return;x.r.forEach((w,b)=>{if(w[2]&&K.has(w[2])&&String(w[1])!==v&&(!ev||(w[3]==='clue'&&!ev[2])))ev=[a,b,w[3]==='clue']})});
+ if(stmtOpen&&!rulesOpen){await gdTap(ST.querySelector('[data-t="s"]'));if(!ok())return}
+ if(ev&&!REC.view.includes(ev[0])){await gdTap(ST.querySelector(`[data-t="${ev[0]}"]`));if(!ok())return}
+ for(let t=0;t<2&&(!REC.view.includes(i)||REC.vb===i);t++){await gdTap(ST.querySelector(`[data-t="${i}"]`));if(!ok())return}
+ const q=(a,b)=>ST.querySelector(`td[data-c="${a}:${b}"]`);if(ev)await gdLook(q(ev[0],ev[1]));if(!ok())return;
+ for(let t=0;t<2;t++){const A=q(i,j);if(!A||A.classList.contains('on'))break;await gdTap(A);if(!ok())return}
+ const A=q(i,j),E=ev&&q(ev[0],ev[1]);if(A&&E&&A.classList.contains('on')){gdLine(E,A);await gdW(1100);$('#gdln')?.remove()}
+}
+function gdWant(){const r=REC;if(r.prior&&r.prior.within)return '[data-o="2"]';if(canRep()&&!r.reported)return '#report';return(r.exp.size||(r.special==='byeol'&&!r.reported))?'[data-o="1"]':'[data-o="0"]'}
+function gdWhy(sel){const r=REC;if(sel==='#report')return r.gam?'빚의 원인은 기각·보정 사유가 아닙니다 → [담당 법관 보고]':'보정이 아닙니다. 법관이 판단할 사정 → [담당 법관 보고]';if(sel==='[data-o="2"]')return '5년 안에 다시 낸 신청 → [기각]';if(sel==='[data-o="1"]')return '어긋난 칸 → 고치거나 소명하라고 [보정]';if(r.reported)return '보고는 끝. 고칠 칸이 없으면 [개시]';if(r.stmt&&r.stmt.kind==='explain'&&!r.exp.size)return '수입이 달라도 진술서에 사유가 있습니다 → [개시]';return '고칠 칸이 없습니다 → [개시]'}
+async function gdShow(st){
+ if(!S||S.screen!=='work'||!REC||GD.on)return;gdOff();if(st)GD.st=st;const tok=GD.tok,r=REC,A=$('#app');GD.on=1;
+ const ok=()=>GD.tok===tok&&REC===r&&S&&S.screen==='work'&&!r.done;
+ const c=document.createElement('div');c.id='gdc';c.innerHTML='<b>👆</b>';const bl=document.createElement('div');bl.id='gdblk';bl.onclick=()=>{GD.ff=1};A.appendChild(bl);A.appendChild(c);
+ {const a=A.getBoundingClientRect();c.style.left=(a.width*.5)+'px';c.style.top=(a.height*.86)+'px'}
+ renderWork();await gdW(450);
+ const cnt={},seen=new Set(),key=e=>e.dataset.t!=null?'t'+e.dataset.t:e.dataset.c?'c'+e.dataset.c:e.dataset.w!=null?'w'+(r.stmt?r.stmt.page:'')+':'+e.dataset.w:(e.id||e.tagName+e.textContent);
+ const isDec=e=>e.matches('[data-o],#report');
+ for(let g=0;g<26&&ok();g++){
+  while(ok()&&$('#ov').classList.contains('on'))await gdW(300);if(!ok())break;
+  renderWork();const W=ST.querySelector('.work');if(!W)break;const stp=tutStep()||{},L=[...W.querySelectorAll('.glow,.blink,.tclue')];
+  const can=e=>!isDec(e)&&(cnt[key(e)]||0)<3,tap=L.find(e=>can(e)&&e.matches('td.blink')&&!stp.clean&&!e.classList.contains('on'))||L.find(e=>can(e)&&(e.matches('[data-t],#srch,#flip')||e.matches('.word.tap.blink'))); // 보이는 틀린 칸이 먼저, 없으면 탭
+  if(tap){cnt[key(tap)]=(cnt[key(tap)]||0)+1;if(tap.matches('td[data-c]')){const[i,j]=tap.dataset.c.split(':').map(Number);await gdCell(i,j,ok)}else await gdTap(tap);continue}
+  const lk=L.filter(e=>!seen.has(key(e))&&(e.matches('td.tclue,h4.blink')||(e.matches('td.blink')&&stp.clean)));
+  if(lk.length){for(const e of lk){seen.add(key(e));await gdLook(e);if(!ok())break}continue}
+  break}
+ if(ok()&&GD.st){for(const k of judgeMarks(REC).miss){if(['stmt','term','sps','byj','prior'].includes(k))continue;let p=null;DOCS.forEach((x,i)=>x.r.forEach((w,j)=>{if(!p&&w[2]&&!w[3]&&alt(REC,k).includes(w[2])&&!REC.marks.has(w[2])&&rowVis(w[2]))p=[i,j]}));if(p)await gdCell(p[0],p[1],ok);if(!ok())break}}
+ if(!ok())return;
+ renderWork();const W=ST.querySelector('.work'),dd=W&&[...W.querySelectorAll('[data-o].glow,#report.glow')][0];
+ const sel=GD.st?gdWant():dd?(dd.id==='report'?'#report':`[data-o="${dd.dataset.o}"]`):gdWant();
+ GD.dec=sel;GD.on=0;['#gdblk','#gdln'].forEach(q=>$(q)?.remove());renderWork();const D=ST.querySelector(sel);
+ {const k=(tutStep()||{});if(S.tut&&k.show){S.gdSeen=S.gdSeen||{};S.gdSeen[k.clean?'clean':k.k]=1}}
+ if(!D)return;await gdMove(D);if(!ok())return;$('#gdc')?.classList.add('wait');
+ const[x,,R]=gdXY(D),b=document.createElement('div');b.id='gdb';b.innerHTML=`<small>판단은 직원님이</small>${esc(gdWhy(sel))}`;A.appendChild(b);
+ const aw=A.clientWidth,bw=Math.min(250,aw-16),lft=Math.max(8,Math.min(aw-bw-8,x-bw/2));b.style.width=bw+'px';b.style.left=lft+'px';b.style.top=(R.top-A.getBoundingClientRect().top-b.offsetHeight-12)+'px';b.style.setProperty('--ax',(x-lft)+'px');
+}
+function gdAsk(){if(!S||!REC||S.tut||GD.on||S.screen!=='work')return;const r=REC,k=r.prior&&r.prior.within?'prior':r.special==='byeol'?'byj':r.sp&&r.sp.k==='B2'?'sps':r.gam?'gam'+r.gam.k:r.term?'term':r.obj?(r.obj.k==='m'?'objm':'objn'):(r.stmt&&r.stmt.kind==='explain'&&!r.exp.size)?'exp':r.exp.has('stmt')?'stmt':([...r.exp][0]||'none');
+ if(!r.retried){r.retried=true;S.retryToday=(S.retryToday||0)+1}r.gdAsk=1;S.gdN=(S.gdN||0)+1; // 물어서 한 사건 = 다시 본 사건(숙련·평가 덜)
+ gdShow({k,guide:1,ask:1})}
+/* 234~235판 대장님 12-17: 0일 방에서 양식 공부 — 칸의 뜻 → 같이 채우기 → 혼자 채우기. 칸 뜻은 법원 양식 작성요령 문장 그대로
+   235판 대장님 09:29 "문제 및 해설, 틀린그림찾기 역설계 해서 배우게 해": 문제집 55문제의 정답 칸을 연습 신청인 서류의 함정으로 심음.
+   틀리면 x=해설집 문장, 바르게 채우면 q=업무에서 나오는 날·문제 */
+const S0K='irpS0';
+const s0Get=()=>{try{return JSON.parse(localStorage.getItem(S0K)||'{}')}catch(e){return{}}};
+const s0Put=o=>{try{localStorage.setItem(S0K,JSON.stringify(Object.assign(s0Get(),o)))}catch(e){}};
+const s0I=(v,t)=>`<i data-v="${v}">${t||v}</i>`;
+// 연습 신청인 증거서류(가상, 금액은 실제의 100만 분의 1)
+const S0EV=[
+ {id:'jm',t:'주민등록등본',h:`<b>주민등록표(등본)</b><br>세대주 성명 ${s0I('김하늘')}<br>주소 ${s0I('서울 ○○구 가람로 7, 101호')}<br>세대원: 배우자 박도윤(47), 자녀 김솔(19), 자녀 김별(9)`},
+ {id:'ls',t:'임대차계약서',h:`<b>주택 임대차계약서</b> (2026. 11. 1. 계약·입주)<br>목적물 ${s0I('서울 ○○구 누리로 15, 302호')}<br>임차인 김하늘 · 연락처 ${s0I('010-2345-6789')}<br>임대보증금 ${s0I('10')} · 월 임대료 ${s0I('0.5')}<br><small>전입신고는 아직 하지 않음</small>`},
+ {id:'pay',t:'급여명세서',h:`<b>급여명세서</b> ${s0I('(주)한빛물류')} · 대리 김하늘 · 입사 ${s0I('2019. 3. 2.')}<br>지급일 ${s0I('매월 25일')}<br>월 지급액 4.6 · 공제(소득세·주민세·건강보험료·국민연금보험료·고용보험료) 0.6 · 실수령액 ${s0I('4.0')}<br>연말성과급(공제 뒤) 연 ${s0I('2.4')}`},
+ {id:'memo',t:'대리인 메모',h:`<b>변제계획안 초안 메모</b><br>신청일 ${s0I('2026. 12. 18.')}<br>변제기간 ${s0I('36개월')} · 월 변제예정액 ${s0I('1.0')}<br><small>금액은 실제의 100만 분의 1</small>`},
+ {id:'bk',t:'통장 사본',h:`<b>통장 ①</b> 예금주 김하늘 · 잔고 ${s0I('0.3')}<br>${s0I('하나로은행 123-45-678901')}<br><br><b>통장 ②</b> 예금주 법무사 이정우 사무소(대리인)<br>${s0I('새솔은행 987-65-432100')}<br><br>지갑 속 현금 0.05`},
+ {id:'sp',t:'배우자 사건 통지',h:`<b>서울회생법원 통지</b><br>채무자 ${s0I('박도윤')} · 사건번호 ${s0I('2026개회51234')}<br>개인회생절차 개시신청 사건이 계속 중입니다.`},
+ {id:'debt',t:'부채증명서',h:`<b>부채증명서 3장</b> (산정기준일 2026. 12. 18.)<br>· ${s0I('C크레디트(주)')} — 2019. 3. 21. 신용대출 30 · 원금 ${s0I('27')} · 이자 ${s0I('5.4')}<br>· ${s0I('A은행(주)')} — 2017. 9. 4. 마이너스 통장 · 원금 ${s0I('15')} · 이자 ${s0I('0')}<br>· ${s0I('B상호저축은행(주)')} — 2018. 9. 19. 신용대출 25 · 원금 ${s0I('20')} · 이자 ${s0I('4')}<br><small>담보 없음</small>`},
+ {id:'car',t:'자동차등록원부',h:`<b>자동차등록원부</b><br>자동차등록번호 ${s0I('12가 3456')} · 소유자 김하늘 · 저당권 없음<br>시가 증명(중고차 시세) ${s0I('6')}<br><br><small>자동차보험증권에 적힌 번호: 12가 3465 (보험사 오기)</small>`},
+ {id:'ins',t:'보험 증명서',h:`<b>보험회사 증명서</b> 한결생명 · 증권번호 77-1023<br>개인회생절차 신청 시 해약반환금 예상액 ${s0I('0.4')}`},
+ {id:'ret',t:'퇴직금 확인서',h:`<b>퇴직금 계산서</b> (사용자 작성)<br>지금 퇴직할 경우 예상퇴직금 ${s0I('8')}`},
+ {id:'loan',t:'차용증',h:`<b>차용증</b><br>2025. 6. 1. 최민준이 김하늘에게서 ${s0I('2')}를 빌림 · 아직 갚지 않음`},
+ {id:'sph',t:'배우자 등기부',h:`<b>등기사항전부증명서</b> 서울 ○○구 해솔로 3, 아파트 1203호<br>소유자 ${s0I('박도윤')} (배우자) · 시가 30`},
+ {id:'fam',t:'가족관계·자녀 소득',h:`<b>가족관계증명서·소득 자료</b><br>배우자 박도윤 · 동거 · 월 수입 3.5 (직장인)<br>자녀 김솔 · 만 19세 · 동거 · 지난 1년 소득 없음 (자녀 소득증명)<br>자녀 김별 · 만 9세 · 동거`},
+ {id:'med',t:'기준 중위소득표',h:`<b>보건복지부 공표 기준 중위소득</b> (게임 단위)<br>1인 2.6 · 2인 4.2 · 3인 ${s0I('5.4')} · 4인 6.5<br><b>그 60%</b><br>1인 1.5 · 2인 2.5 · 3인 ${s0I('3.2')} · 4인 3.9`},
+ {id:'why',t:'신청인 진술 메모',h:`<b>신청인이 말한 사정</b><br>"월급으로 생활비가 늘 모자라 카드로 돌려 막았습니다. 2024년에 남편 수술비가 크게 들었습니다."<br>소송·지급명령·압류를 받은 일: 없음<br>파산·면책·회생·개인회생·신용회복위원회 워크아웃을 이용한 일: 없음`}
+];
+const S0SRC={a:'개인회생절차 개시신청서 작성요령',b:'개인회생채권자목록 작성 시 유의 사항',c:'재산목록 작성 시 유의 사항',d:'수입 및 지출에 관한 목록 작성 시 유의 사항',e:'진술서',f:'변제계획안(가용소득만으로 변제하는 경우)'};
+// 장: t=양식, src=칸 뜻 출처, ev=쓰는 증거서류, cells: k=칸, l=칸 이름(양식 그대로), a=답, c=고르기 보기, m=칸 뜻(양식 원문), x=틀릴 때 한 줄(해설집), q=업무에서, keep=서류철에 남길 이름, fx=고정값(채우지 않음), st=show/guide/solo
+const S0CH=[
+{t:'개인회생절차 개시신청서',src:S0SRC.a,ev:['jm','ls','pay','memo','bk','sp'],cells:[
+ {k:'nm',sec:'신청인',l:'성명',a:'김하늘',m:'신청인의 성명 등 인적사항을 모두 기재합니다.',st:'show'},
+ {k:'ad1',sec:'신청인',l:'주민등록상 주소',a:'서울 ○○구 가람로 7, 101호',m:'신청인의 성명 등 인적사항을 모두 기재합니다.',st:'show'},
+ {k:'ad2',sec:'신청인',l:'현 주 소',a:'서울 ○○구 누리로 15, 302호',m:'현주소는 법원으로부터 우편물을 송달받을 수 있는 확실한 주소를 기재하여야 합니다.',st:'guide'},
+ {k:'tel',sec:'신청인',l:'전화번호(휴대전화)',a:'010-2345-6789',m:'연락이 가능한 휴대폰 등 전화번호를 반드시 기재하여야 합니다.',st:'guide'},
+ {k:'sp',sec:'신청인',l:'주채무자·보증채무자·연대채무자·배우자의 사건 — 성명',a:'박도윤',m:'부부 중 하나에 파산사건 또는 개인회생사건이 계속되어 있으면 같은 법원에 신청할 수 있고 신청서의 해당란에 성명과 사건번호를 기재하여야 합니다.',st:'guide'},
+ {k:'spn',sec:'신청인',l:'주채무자·보증채무자·연대채무자·배우자의 사건 — 사건번호',a:'2026개회51234',m:'부부 중 하나에 파산사건 또는 개인회생사건이 계속되어 있으면 같은 법원에 신청할 수 있고 신청서의 해당란에 성명과 사건번호를 기재하여야 합니다.'},
+ {k:'kind',sec:'신청이유 1',l:'급여소득자 / 영업소득자',a:'급여소득자',c:['급여소득자','영업소득자'],m:'급여소득자 또는 영업소득자인지 여부를 신청이유 1항의 해당란에 ☑ 표시를 합니다.'},
+ {k:'per',sec:'신청이유 2',l:'변제예정액 — 개월간',a:'36개월',m:'변제계획안에 예정되어 있는 변제기간과 월변제예정액을 각 기재합니다.'},
+ {k:'amt',sec:'신청이유 2',l:'변제예정액 — 월',a:'1.0',m:'변제계획안에 예정되어 있는 변제기간과 월변제예정액을 각 기재합니다. 여기서 기재하는 금액은 변제계획인가시의 월변제예정액과 달라질 수 있습니다.'},
+ {k:'d1',sec:'신청이유 2',l:'제1회 납입일',a:'2027. 2. 25.',c:['2027. 1. 25.','2027. 2. 18.','2027. 2. 25.'],m:'신청일로부터 2개월 후의 일정한 날(급여소득자의 경우 급여일)을 정하여 그 날을 제1회의 납입개시일과 매월 변제일로 기재합니다.',x:'신청일 2026. 12. 18.부터 2개월 뒤, 그다음 급여일'},
+ {k:'dm',sec:'신청이유 2',l:'이후 매월',a:'매월 25일',m:'신청일로부터 2개월 후의 일정한 날(급여소득자의 경우 급여일)을 정하여 그 날을 제1회의 납입개시일과 매월 변제일로 기재합니다.'},
+ {k:'acc',sec:'신청이유 3',l:'적립금을 반환받을 신청인의 예금계좌',a:'하나로은행 123-45-678901',m:'개인회생절차 개시 후 변제계획이 불인가될 경우 그 동안 적립된 금액을 반환받을 예금계좌를 기재합니다.',x:'첨부서류 7: 신청인 본인의 예금계좌 사본(대리인의 예금계좌 사본 아님)'}
+]},
+{t:'개인회생채권자목록',src:S0SRC.b,ev:['memo','debt'],cells:[
+ {k:'base',sec:'머리',l:'채권현재액 산정기준일',a:'2026. 12. 18.',m:'채권현재액을 산정함에 있어서 기준이 되는 일자로 신청일 또는 신청예정일을 기재합니다.',st:'guide'},
+ {k:'c1',sec:'채권번호 1',l:'채권자',a:'A은행(주)',m:'채권의 기재는 우선권이 있는 채권, 담보부 개인회생채권, 무담보 일반개인회생채권, 후순위 채권의 순서로 기재하고 발생일자에 따라 오래된 것부터 먼저 기재합니다.',x:'모두 담보 없는 일반 채권 → 발생일이 가장 오래된 것부터',st:'guide'},
+ {k:'c1p',sec:'채권번호 1',l:'채권현재액(원금)',a:'15',m:'채권현재액 산정기준일 현재의 원금과 이자(지연손해금 포함)를 구분하여 기재합니다.'},
+ {k:'c1i',sec:'채권번호 1',l:'채권현재액(이자)',a:'0',m:'채권현재액 산정기준일 현재의 원금과 이자(지연손해금 포함)를 구분하여 기재합니다.'},
+ {k:'c2',sec:'채권번호 2',l:'채권자',a:'B상호저축은행(주)',m:'발생일자에 따라 오래된 것부터 먼저 기재합니다. 법인 등의 경우 법인등기부에 기재된 정식 명칭을 기재합니다.',x:'2017 → 2018 → 2019 순서'},
+ {k:'c2p',sec:'채권번호 2',l:'채권현재액(원금)',a:'20',m:'채권현재액 산정기준일 현재의 원금과 이자(지연손해금 포함)를 구분하여 기재합니다.'},
+ {k:'c2i',sec:'채권번호 2',l:'채권현재액(이자)',a:'4',m:'채권현재액 산정기준일 현재의 원금과 이자(지연손해금 포함)를 구분하여 기재합니다.'},
+ {k:'c3',sec:'채권번호 3',l:'채권자',a:'C크레디트(주)',m:'발생일자에 따라 오래된 것부터 먼저 기재합니다.',x:'2017 → 2018 → 2019 순서'},
+ {k:'c3p',sec:'채권번호 3',l:'채권현재액(원금)',a:'27',m:'채권현재액 산정기준일 현재의 원금과 이자(지연손해금 포함)를 구분하여 기재합니다.'},
+ {k:'c3i',sec:'채권번호 3',l:'채권현재액(이자)',a:'5.4',m:'채권현재액 산정기준일 현재의 원금과 이자(지연손해금 포함)를 구분하여 기재합니다.'},
+ {k:'tot',sec:'합계',l:'채권현재액 총합계',a:'71.4',c:['62','71.4','9.4'],m:'채권자목록에 기재된 채권현재액의 원금 또는 이자를 합산하여 ‘채권현재액 총합계’란의 합계, 원금, 이자로 나누어 먼저 기재합니다.',keep:'채권자목록 채권현재액 총합계',q:'26일부터: 최저변제액은 이 채권 총액을 기준으로 셉니다(최저변제액 문제 6개)'},
+ {k:'sec',sec:'합계',l:'담보부 회생채권액의 합계',a:'0',c:['0','71.4'],m:'부속서류 1의 ‘⑤담보부 회생채권액’의 합계란의 금액을 ‘담보부 회생채권액의 합계’란에 기재합니다.',x:'부채증명서: 담보 없음',q:'11일부터: 채권자목록 피담보채권 총액 ↔ 재산목록 대조'},
+ {k:'uns',sec:'합계',l:'무담보 회생채권액의 합계',a:'62',c:['62','71.4','9.4'],m:'‘채권현재액 총합계’의 ‘원금’에서 ‘담보부 회생채권액의 합계’를 공제한 금액을 ‘무담보 회생채권액의 합계’란에 기재합니다.',x:'총합계가 아니라 원금 합계(15+20+27)에서 담보부 합계를 뺍니다'}
+]},
+{t:'재산목록',src:S0SRC.c,ev:['bk','ins','car','ls','ret','loan','sph'],cells:[
+ {k:'cash',sec:'현금',l:'현금',a:'기재하지 않음',c:['0.05','기재하지 않음'],m:'10만 원 이상인 경우에 기재하여 주십시오.',x:'지갑 속 현금 0.05 = 5만 원',st:'guide'},
+ {k:'dep',sec:'예금',l:'예금 잔고',a:'0.3',m:'소액이라도 반드시 기재하고, 정기예금․적금․주택부금 등 예금의 종류를 불문하고 모두 기재하십시오.',st:'guide'},
+ {k:'ins',sec:'보험',l:'해약반환금',a:'0.4',m:'가입하고 있는 보험은 모두 기재하고, 개인회생절차 신청 시의 해약반환금예상액을 기재한 보험회사의 증명서를 첨부하여 주십시오.'},
+ {k:'carn',sec:'자동차',l:'자동차 — 등록번호',a:'12가 3456',m:'자동차등록원부와 시가 증명자료를 첨부하여 주십시오.',x:'보험증권 번호(12가 3465)가 아니라 등록원부 번호',q:'1일부터: 재산목록 차 번호 = 등록원부(차 번호 문제 4개)'},
+ {k:'carv',sec:'자동차',l:'자동차 — 금액 또는 시가',a:'6',m:'자동차등록원부와 시가 증명자료를 첨부하여 주십시오.'},
+ {k:'lease',sec:'임차보증금',l:'임차보증금 (반환받을 금액)',a:'10',m:'반환받을 수 있는 금액을 적어 주시고, 계약상의 보증금과 반환받을 수 있는 금액이 차이 나는 경우에는 ‘차이 나는 사유’ 난에 그 사유를 적어 주십시오.'},
+ {k:'home',sec:'부동산',l:'부동산 (환가예상액에서 피담보채권을 뺀 금액)',a:'기재하지 않음',c:['30','기재하지 않음'],m:'등기부등본 등과 재산세과세증명서 등 시가 증명자료를 첨부하여 주십시오.',x:'배우자 명의 재산은 명의대로 배우자 소유로 추정되므로 청산가치에 넣지 않습니다(실무준칙 제406호, 민법 제830조 제1항). 넣었으면 청산가치 칸이 보정 대상입니다.',q:'16일부터: 배우자 명의 집(관련 문제 3개)'},
+ {k:'ret',sec:'예상 퇴직금',l:'예상 퇴직금',a:'4',c:['8','4','0'],m:'현재 퇴직할 경우 지급받을 수 있는 퇴직금 예상액(다만 압류할 수 없는 부분은 기재하지 아니하고, 비고란에 표시합니다.)을 기재합니다.',x:'예상퇴직금은 절반만 청산가치에(나머지 절반은 압류금지). 예: 20(2000만 원) → 10(1000만 원) · 민사집행법 제246조 제1항 제5호',q:'20일부터: 재산목록 예상퇴직금(1/2)(관련 문제 6개)'},
+ {k:'loan',sec:'대여금 채권',l:'대여금 채권',a:'2',m:'계약서의 사본 등 대여금의 현재액을 알 수 있는 자료를 첨부하고, 변제받는 것이 어려운 경우에는 그 사유를 기재한 진술서를 첨부하여 주십시오.',x:'빌려준 돈도 재산입니다',q:'5일부터: 이의신청서로 드러난 누락재산(기타 재산, 관련 문제 3개)'},
+ {k:'sum',sec:'합계',l:'합계',a:'22.7',c:['22.7','26.7','52.7'],m:'재산 합계액에서 면제재산 결정신청금액을 공제한 잔액을 청산가치로 기재하여 주십시오.',x:'예금 0.3 + 해약반환금 0.4 + 자동차 6 + 임차보증금 10 + 예상 퇴직금 4 + 대여금 2'},
+ {k:'exm',sec:'면제재산',l:'면제재산 결정신청 금액',fx:'0 (신청하지 않음)'},
+ {k:'liq',sec:'청산가치',l:'청산가치',a:'22.7',c:['22.7','0','26.7'],m:'재산 합계액에서 면제재산 결정신청금액을 공제한 잔액을 청산가치로 기재하여 주십시오.',keep:'재산목록 청산가치',q:'31일부터: 청산가치 보장(청산가치 관련 문제가 가장 많음, 37개)'}
+]},
+{t:'수입 및 지출에 관한 목록',src:S0SRC.d,ev:['pay','fam','med'],cells:[
+ {k:'job',sec:'Ⅰ. 현재의 수입',l:'고용(직장명)',a:'(주)한빛물류',m:'급여소득자와 영업소득자를 구분하여 수입 상황에 기재합니다.',st:'guide'},
+ {k:'inc',sec:'Ⅰ. 현재의 수입',l:'월 평균 수입',a:'4.2',c:['4.0','4.2','4.6'],m:'신청일 현재 매월 받는 금액과 정기상여금․연말성과급 등 매월 받지 않는 금액을 구별하여, 소득세·주민세·건강보험료 등을 공제한 순수입액을 기재하고, 다시 연단위로 환산한 금액과 이를 평균한 월 평균수입을 각각 기재합니다.',x:'(실수령 4.0 × 12 + 연말성과급 2.4) ÷ 12',keep:'월 평균 수입',q:'2일부터: 수입지출목록 월 수입 = 소득금액증명(월 수입 문제 5개)'},
+ {k:'f1',sec:'Ⅲ. 가족관계 — 부양 유무',l:'배우자 박도윤',a:'부양 안 함',c:['부양','부양 안 함'],m:'채무자와 생계를 같이 하는 가족을 기재하고 동거 여부와 채무자의 수입에 의하여 부양되는지 유무를 표시하십시오.',x:'배우자는 월 수입 3.5가 있어 채무자의 수입으로 부양되지 않습니다'},
+ {k:'f2',sec:'Ⅲ. 가족관계 — 부양 유무',l:'자녀 김솔(만 19세)',a:'부양',c:['부양','부양 안 함'],m:'채무자와 생계를 같이 하는 가족을 기재하고 동거 여부와 채무자의 수입에 의하여 부양되는지 유무를 표시하십시오.',x:'만 19·20세 자녀로 1년 소득이 없거나 총급여 500만 원 이하면 피부양자로 산정합니다(서울회생법원 생계비 검토 위원회 의결).',q:'21일부터: 성년 자녀 피부양자(관련 문제 4개, 생계비·가용소득까지 번짐)'},
+ {k:'f3',sec:'Ⅲ. 가족관계 — 부양 유무',l:'자녀 김별(만 9세)',a:'부양',c:['부양','부양 안 함'],m:'채무자와 생계를 같이 하는 가족을 기재하고 동거 여부와 채무자의 수입에 의하여 부양되는지 유무를 표시하십시오.'},
+ {k:'hh',sec:'Ⅱ. 예상 지출',l:'( )인 가구',a:'3',c:['2','3','4'],m:'보건복지부 공표 ( )인 가구 기준 중위소득 ( )원의 약 ( )%인 ( )원을 지출할 것으로 예상됩니다.',x:'채무자 + 부양하는 자녀 둘'},
+ {k:'medi',sec:'Ⅱ. 예상 지출',l:'기준 중위소득',a:'5.4',m:'보건복지부 공표 ( )인 가구 기준 중위소득 ( )원의 약 ( )%인 ( )원을 지출할 것으로 예상됩니다.'},
+ {k:'liv',sec:'Ⅱ. 예상 지출',l:'지출 예상 생계비 (기준 중위소득의 60%)',a:'3.2',m:'채무자가 신고하는 지출예상 생계비가 보건복지부 공표 기준 중위소득의 100분의 60 이하인 경우에는 그 금액대로 인정받을 수 있으므로 해당란에 V표를 하고 그 내역만을 기재합니다.',keep:'월 평균 생계비',q:'4일부터: 생계비 = 기준 중위소득 60%(생계비 관련 문제 30개)'}
+]},
+{t:'진술서',src:S0SRC.e,ev:['pay','ls','why'],cells:[
+ {k:'car1',sec:'Ⅰ. 경력',l:'과거 경력 — 직장명',a:'(주)한빛물류',m:'과거 경력 (최근 경력부터 기재하여 주십시오.)',st:'guide'},
+ {k:'car2',sec:'Ⅰ. 경력',l:'과거 경력 — 기간 (부터 현재까지)',a:'2019. 3. 2.',m:'과거 경력 (최근 경력부터 기재하여 주십시오.)'},
+ {k:'live',sec:'Ⅱ. 현재 주거 상황',l:'거주 상황',a:'㉢ 임차(전․월세) 주택',c:['㉠ 신청인 소유의 주택','㉢ 임차(전․월세) 주택','㉣ 친족 소유 주택에 무상 거주'],m:'㉡ 또는 ㉢항을 선택한 분은 임대차계약서(전월세 계약서) 또는 사용허가서 사본을 첨부하여 주시기 바랍니다.'},
+ {k:'dep2',sec:'Ⅱ. 현재 주거 상황',l:'임대보증금',a:'10',m:'임대보증금 ( 원) 임대료 (월 원), 연체액 ( 원)'},
+ {k:'rent',sec:'Ⅱ. 현재 주거 상황',l:'임대료(월)',a:'0.5',m:'임대보증금 ( 원) 임대료 (월 원), 연체액 ( 원)'},
+ {k:'suit',sec:'Ⅲ. 부채 상황',l:'소송․지급명령․전부명령․압류․가압류 등을 받은 경험',a:'없음',c:['있음','없음'],m:'채권자로부터 소송․지급명령․전부명령․압류․가압류 등을 받은 경험(있음, 없음)'},
+ {k:'why1',sec:'Ⅲ. 부채 상황 — 개인회생절차에 이르게 된 사정',l:'사정 ①',a:'생활비 부족',c:['생활비 부족','주식 투자 실패','음식, 음주, 여행, 도박 또는 취미 활동'],m:'개인회생절차에 이르게 된 사정(여러 항목 중복 선택 가능)',q:'업무에서: 진술서의 다른 사정 줄(도박·주식·가상화폐·중증 장애)이 판정을 가릅니다'},
+ {k:'why2',sec:'Ⅲ. 부채 상황 — 개인회생절차에 이르게 된 사정',l:'사정 ②',a:'병원비 과다 지출',c:['병원비 과다 지출','사기 피해','점포 운영의 실패'],m:'개인회생절차에 이르게 된 사정(여러 항목 중복 선택 가능)'},
+ {k:'prior',sec:'Ⅳ. 과거 면책절차 등의 이용 상황',l:'파산·면책절차 / 화의·회생·개인회생절차',a:'없음',c:['있음','없음'],m:'과거에 면책절차 등을 이용하였다면 해당란에 ☑ 표시 후 기재합니다. 신청일 전 10년 내에 회생사건․화의사건․파산사건 또는 개인회생사건을 신청한 사실이 있는 때에는 관련서류 1통을 제출하여야 합니다.',q:'9일부터: 종전 사건 검색 — 면책 확정일부터 5년 안 재신청이면 [기각]'}
+]},
+{t:'변제계획안 (가용소득만으로 변제하는 경우)',src:'변제계획안 작성요령',ev:['memo','debt'],cells:[
+ {k:'p1',sec:'2. 가. 소득 — (3) 채무자의 가용소득',l:'① 월 평균 수입',a:'4.2',m:'① 월 평균 수입란에는 위 가 (1) 기재 수입을 기재합니다. (‘수입 및 지출에 관한 목록’의 ‘Ⅰ. 현재의 수입목록’으로부터 월 평균 수입을 옮겨서 기재합니다.)',st:'guide'},
+ {k:'p2',sec:'2. 가. 소득 — (3) 채무자의 가용소득',l:'② 월 평균 생계비',a:'3.2',m:'② 월 평균 생계비란에는 위 (2) (다) 기재 생계비를 기재합니다. (‘수입 및 지출에 관한 목록’의 ‘II. 변제계획 수행 시의 예상 지출 목록’으로부터 지출예상 생계비를 옮겨서 기재합니다.)',st:'guide',q:'21일부터: 수입지출목록·변제계획안을 서로 대조'},
+ {k:'p3',sec:'2. 가. 소득 — (3) 채무자의 가용소득',l:'③ 월 평균 가용소득 ( ① − ② )',a:'1.0',c:['1.0','7.4','0.8'],m:'③ 월 평균 가용소득란에는 ①에서 ②를 뺀 금액을 기재합니다.'},
+ {k:'p4',sec:'2. 가. 소득 — (3) 채무자의 가용소득',l:'④ 월 회생위원 보수',fx:'0 (법원사무관이 회생위원)'},
+ {k:'p5',sec:'2. 가. 소득 — (3) 채무자의 가용소득',l:'⑤ 월 실제 가용소득 ( ③ − ④ )',a:'1.0',c:['1.0','0.99','0'],m:'④ 월 회생위원 보수란에는 법원사무관이 회생위원으로 선임되는 경우 0원으로 기재(또는 공란으로 둠)하고, 법원사무관이 아닌 회생위원이 선임되는 경우 월 평균 가용소득의 1%에 해당하는 금액을 기재합니다. ⑤ 월 실제 가용소득란에는 ③에서 ④를 뺀 금액을 기재합니다.',x:'이 사건은 법원사무관이 회생위원이라 ④ = 0'},
+ {k:'p6',sec:'2. 가. 소득 — (3) 채무자의 가용소득',l:'⑥ 변제 횟수',a:'36',c:['12','36','60'],m:'⑥ 변제 횟수에는 개월 수에 의한 변제기간을 기재합니다. 변제기간은 원칙적으로 3년(최장 5년)을 초과하지 아니하는 범위 내에서 정하고, 3년 이내에 원금과 이자를 전부 변제할 수 있는 때에는 그때까지를 변제기간으로 합니다.',x:'원금 합계 62 ÷ 월 1.0 = 62개월 → 3년 안에 다 갚지 못하므로 36개월'},
+ {k:'p7',sec:'2. 가. 소득 — (3) 채무자의 가용소득',l:'⑦ 총 실제 가용소득 ( ⑤ × ⑥ )',a:'36.0',c:['36.0','151.2','12.0'],m:'⑦ 실제 가용소득에는 ⑤와 ⑥을 곱한 금액을 기재합니다.',q:'업무의 변제계획안 \'가용소득 합계\'(관련 문제 19개)'},
+ {k:'pri',sec:'4. 일반의 우선권 있는 개인회생채권에 대한 변제',l:'해당 사항',a:'해당 사항 없음',c:['해당 사항 있음','해당 사항 없음'],m:'국세징수법 또는 국세징수의 예에 의하여 징수할 수 있는 청구권(국세, 지방세, 건강보험료 등)은 일반의 우선권 있는 개인회생채권입니다. 변제방법은 “변제계획 인가일 직후 최초 도래하는 변제기일에 원리금 전액을 우선하여 변제한다.”',x:'부채증명서에 세금·보험료 채권이 없습니다',q:'23일부터: 조세가 있으면 채권자목록 그대로 옮기고 전액 우선 변제(관련 문제 3개)'},
+ {k:'sep',sec:'5. 별제권부 채권 및 이에 준하는 채권의 처리',l:'해당 사항',a:'해당 사항 없음',c:['해당 사항 있음','해당 사항 없음'],m:'변제방법: 별제권 행사 등으로 변제가 예상되는 채권액(③)은 별제권 행사 등에 의한 방법으로 변제하고 이 변제계획상의 가용소득이나 재산처분에 의한 변제대상에서 제외한다. 별제권 행사 등으로도 변제받을 수 없을 채권액(④)은 미확정채권으로 보아 유보한다.',x:'부채증명서: 담보 없음',q:'6·11일부터: 피담보채권·별제권 사건'},
+ {k:'base6',sec:'6. 가. (1) 월 변제예정(유보)액의 산정',l:'각 일반 개인회생채권의 [ ]의 액수를 기준으로 안분',a:'원금',c:['원금','원리금'],m:'원칙적으로 개인회생채권의 원금의 액수를 기준으로 안분하여 변제하므로, 첫 [ ] 안에는 [원금]이라고 기재합니다.'},
+ {k:'h',sec:'6. 가. (1) 월 변제예정(유보)액의 산정',l:'월 변제예정(유보)액 (H)',a:'1.0',c:['1.0','4.2','0.3'],m:'월 실제 가용소득을 각 채권의 원금 비율로 나누고 원 미만은 ‘올림’ 처리하여 합산합니다. 그래서 월 실제 가용소득보다 약간 더 많은 금액이 될 수 있습니다.',x:'월 실제 가용소득 1.0을 A·B·C 원금 15:20:27로 나눈 합'},
+ {k:'term',sec:'6. 가. (2) 변제방법 — (가) 기간 및 횟수',l:'[ ]부터 [ ]까지 [ ]개월간 합계 [ ]회',a:'2027. 2. 25.부터 2030. 1. 25.까지 36개월간 합계 36회',c:['2027. 2. 25.부터 2030. 1. 25.까지 36개월간 합계 36회','2026. 12. 18.부터 2029. 11. 18.까지 36개월간 합계 36회','2027. 2. 25.부터 2032. 1. 25.까지 60개월간 합계 60회'],m:'변제를 시작하는 날짜는 원칙적으로 변제계획안 제출일로부터 60일 후 90일 내의 날로 정하면 됩니다. 언제부터 언제까지 몇 개월간 합계 몇 회를 변제하는지를 기재합니다.',x:'1장 개시신청서의 제1회 납입일(2027. 2. 25.)부터 36회'},
+ {k:'day',sec:'6. 가. (2) 변제방법 — (나) 변제월 및 변제일',l:'② 인가 뒤 변제일',a:'매월마다 25일에 변제',c:['매월마다 25일에 변제','매 3개월마다 25일에 각 변제','매월마다 31일에 변제'],m:'매월 동일한 변제일에 변제하는 것을 원칙으로 합니다. 매월 31일에 변제하기로 하는 경우에는 “30일까지 밖에 없는 달의 경우에는 그 달 말일에 변제한다.”는 단서를 기재합니다.',x:'급여일 매월 25일'},
+ {k:'pre',sec:'6. 가. (2) 변제방법 — (나) 변제월 및 변제일',l:'① 인가 전에 적립된 금원',a:'인가일 직후 최초 도래하는 월의 25일에 적립된 가용소득으로 일시에 조기 변제',c:['인가일 직후 최초 도래하는 월의 25일에 적립된 가용소득으로 일시에 조기 변제','인가 전 적립금은 채무자에게 반환'],m:'①항에는 최초 변제일부터 변제계획인가일 직전 변제일까지 적립된 금원의 변제방법을 기재합니다. 통상의 방법과 다른 방법으로 변제할 경우 기타란에 해당 내용을 기재합니다.',x:'채무자에게 돌려주는 것은 변제계획이 불인가될 때(개시신청서 신청이유 3)',q:'31일부터: 압류적립금 사건(일시 투입)'},
+ {k:'acc8',sec:'8. 변제금원의 회생위원에 대한 임치',l:'개인회생위원의 예금계좌',fx:'공란 (신청 당시에는 알 수 없으므로 추후 보완)'},
+ {k:'pj',sec:'변제예정액표 4. 청산가치와의 비교',l:'(J) 청산가치',a:'22.7',m:'채무자가 현재 가지고 있는 재산의 가치, 즉 재산목록의 합계액을 (J)청산가치란에 기재합니다.',x:'재산목록에서 채운 청산가치'},
+ {k:'pk',sec:'변제예정액표 4. 청산가치와의 비교',l:'(K) 총변제예정(유보)액',a:'36.0',c:['36.0','33.8','22.7'],m:'가용소득에 의한 (I)총변제예정(유보)액을 (K)에 옮겨 적습니다. (I) = (H) 월 변제예정액 × 변제횟수'},
+ {k:'pl',sec:'변제예정액표 4. 청산가치와의 비교',l:'(L) 현재가치',a:'33.8',c:['36.0','33.8','33.4'],m:'(K)가 (J)보다 작거나 큰 차이가 나지 않는 경우에는 반드시 (L)현재가치를 산정하여 기재하여야 하며, 3년(36개월)의 변제계획안의 경우 (H)월변제예정(유보)액에 33.7719을 곱하는 방법으로 산정합니다. [33.7719 = 3(이미 적립된 것으로 보는 3개월) + 30.7719(33개월 라이프니츠 복리연금현가율)]',x:'1.0 × 33.7719 = 33.8 (36.0은 할인 전 총액)',q:'업무의 변제계획안 \'현재가치\'(관련 문제 18개)'},
+ {k:'ok',sec:'변제예정액표 4. 청산가치와의 비교',l:'(L) 현재가치 ≥ (J) 청산가치 ?',a:'예 — 청산가치 보장',c:['예 — 청산가치 보장','아니오 — 인가할 수 없음'],m:'인가결정일을 기준으로 평가한 개인회생채권에 대한 총변제액이 청산가치보다 작지 않아야 변제계획이 인가될 수 있습니다(제614조 제1항 제4호). 작으면 재산을 처분하여 일정한 액수를 변제에 투입하는 변제계획안을 작성합니다.',q:'31일부터: 청산가치 보장 원칙 확인'}
+]}
+];
+let S0=null;
+async function s0Room(next){
+ S0={next,tok:(S0&&S0.tok||0)+1,F:s0Get().F||{}};hud(false);S.screen='s0';
+ const box=scene(url('20a')?'20a':'04a');
+ await bubble(box,'cap','첫 출근 전날 밤. 원룸.');
+ await bubble(box,'cap','책상 위에 서류 묶음이 있다. 「개인회생 신청 서류 — 미리 읽어 둘 것」');
+ const g=s0Get(),c0=Math.min(g.c||0,S0CH.length);
+ const opts=c0>0&&c0<S0CH.length?[(c0+1)+'장부터 이어서 공부한다','처음부터 공부한다','바로 1일로']:['공부한다','바로 1일로'];
+ const k=await choose(box,opts);
+ if(opts[k]==='바로 1일로'){s0End();return}
+ if(opts[k]!=='처음부터 공부한다'&&c0<S0CH.length)s0Chap(c0);else{S0.F={};s0Put({F:{}});s0Chap(0)}
+}
+function s0End(){const n=S0&&S0.next;S0=null;$('#s0f')?.remove();$('#s0blk')?.remove();if(typeof n==='function')n()}
+// 쓰는 서류: 장의 증거서류 + 앞 장에서 채운 값(내 서류철)
+function s0Evs(){const L=S0.C.ev.map(id=>S0EV.find(e=>e.id===id)).filter(Boolean);const F=Object.assign({},S0.F||{});S0CH.slice(0,S0.ci).forEach(C=>C.cells.forEach(c=>{if(c.keep&&F[c.keep]==null)F[c.keep]=c.a}));const ks=Object.keys(F);if(ks.length&&S0.ci>0)L.push({id:'mine',t:'내 서류철',h:'<b>앞 장에서 채운 값</b><br>'+ks.map(k=>`${esc(k)} ${s0I(esc(F[k]))}`).join('<br>')});return L}
+function s0Chap(ci){
+ const C=S0CH[ci];if(!C){s0Done();return}
+ S0.ci=ci;S0.C=C;S0.v={};S0.sel=null;S0.ev=null;S0.tok++;S0.E=s0Evs();
+ const dots=S0CH.map((x,i)=>`<i class="${i<ci?'on':i===ci?'cur':''}"></i>`).join('');
+ let sec='',rows='';C.cells.forEach((c,i)=>{if(c.sec!==sec){sec=c.sec;rows+=`<tr><th colspan="2" class="s0sec">${esc(sec)}</th></tr>`}rows+=c.fx?`<tr><td class="s0l">${esc(c.l)}</td><td class="s0v fx">${esc(c.fx)}</td></tr>`:`<tr><td class="s0l">${esc(c.l)}</td><td class="s0v" data-i="${i}"></td></tr>`});
+ ST.innerHTML=`<div class="s0"><div class="s0top"><b>${ci+1}장 · ${esc(C.t.replace(/ \(.*\)$/,''))}</b><span class="s0dots">${dots}</span><button class="btn s0skip" id="s0skip">바로 1일로</button></div>
+ <div class="s0form"><div class="s0doc"><h4>${esc(C.t)}</h4><table>${rows}</table></div></div>
+ <div class="s0mean" id="s0mean"><span>칸을 누르면 그 칸의 뜻이 나옵니다.</span></div>
+ <div class="s0ev"><div class="s0tabs">${S0.E.map((e,i)=>`<button data-e="${i}">${esc(e.t)}</button>`).join('')}</div><div class="s0evb" id="s0evb"></div></div>
+ <div class="s0band" id="s0band"></div></div>`;
+ $('#s0skip').onclick=async()=>{if(await ask('','공부를 멈추고 바로 1일로 갈까요? 채운 장까지는 저장됩니다.',['1일로','계속 공부'])===0)s0End()};
+ ST.querySelectorAll('.s0tabs button').forEach(b=>b.onclick=()=>{if(S0.busy&&!S0.fing)return;s0Tab(+b.dataset.e);s0Blink()});
+ ST.querySelectorAll('.s0v[data-i]').forEach(td=>td.onclick=()=>{if(S0.busy&&!S0.fing)return;s0Sel(+td.dataset.i)});
+ $('#s0evb').onclick=e=>{const v=e.target.closest('i[data-v]');if(!v||(S0.busy&&!S0.fing))return;s0Put1(v.dataset.v,v)};
+ s0Tab(0);s0Next();
+}
+function s0Tab(i){S0.ev=i;ST.querySelectorAll('.s0tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.e===i));$('#s0evb').innerHTML=S0.E[i].h}
+const s0EvOf=a=>S0.E.findIndex(x=>x.h.includes(`data-v="${a}"`));
+function s0Mean(c,bad,done){const m=$('#s0mean');if(!m)return;m.className='s0mean'+(bad?' bad':'');m.innerHTML=`<small>${esc(S0.C.src)}</small><span>${esc(c.m)}</span>${bad&&c.x?`<em>${esc(c.x)}</em>`:''}${done&&c.q?`<b class="s0q">▶ ${esc(c.q)}</b>`:''}`}
+function s0Sel(i){
+ const c=S0.C.cells[i];if(!c||c.fx||S0.v[c.k])return;S0.sel=i;
+ ST.querySelectorAll('.s0v').forEach(td=>td.classList.toggle('sel',+td.dataset.i===i));s0Mean(c);
+ const td=ST.querySelector(`.s0v[data-i="${i}"]`);
+ if(c.c){td.innerHTML=`<span class="s0ch">${c.c.map(o=>`<button>${esc(o)}</button>`).join('')}</span>`;td.querySelectorAll('.s0ch button').forEach(b=>b.onclick=e=>{e.stopPropagation();if(S0.busy&&!S0.fing)return;s0Put1(b.textContent,b)})}
+ else td.innerHTML='<span class="s0hint">아래 서류에서 값을 누르세요</span>';
+ s0Blink();
+}
+function s0Put1(v,el){
+ const i=S0.sel;if(i==null){toast('먼저 위 양식의 빈칸을 누르세요','',1400);return}
+ const c=S0.C.cells[i],td=ST.querySelector(`.s0v[data-i="${i}"]`);
+ if(v===c.a){S0.v[c.k]=v;td.className='s0v ok';td.textContent=v;S0.sel=null;sfx&&sfx('key');s0Mean(c,0,1);
+  if(c.keep){S0.F[c.keep]=v;s0Put({F:S0.F})}
+  ST.querySelectorAll('.s0blink').forEach(e=>e.classList.remove('s0blink'));s0Next();}
+ else{td.classList.remove('shake');void td.offsetWidth;td.classList.add('shake');buzz(60);s0Mean(c,1);el&&el.classList&&el.classList.add('s0no');setTimeout(()=>el&&el.classList&&el.classList.remove('s0no'),600)}
+}
+// 다음 할 칸: 보여 주기(손가락) → 같이(깜빡임) → 혼자
+const s0Left=()=>S0.C.cells.findIndex(c=>!c.fx&&!S0.v[c.k]);
+function s0Band(t){const b=$('#s0band');if(b){b.textContent=t||'';b.classList.toggle('on',!!t)}}
+function s0Blink(){
+ ST.querySelectorAll('.s0blink').forEach(e=>e.classList.remove('s0blink'));
+ const i=S0.sel!=null?S0.sel:s0Left(),c=S0.C.cells[i];if(!c||!c.st||c.st==='solo')return;
+ if(S0.sel==null){ST.querySelector(`.s0v[data-i="${i}"]`)?.classList.add('s0blink');return}
+ if(c.c){[...ST.querySelectorAll('.s0ch button')].find(b=>b.textContent===c.a)?.classList.add('s0blink');return}
+ const e=s0EvOf(c.a);if(e<0)return;
+ if(S0.ev!==e)ST.querySelector(`.s0tabs button[data-e="${e}"]`)?.classList.add('s0blink');else $('#s0evb').querySelector(`i[data-v="${CSS.escape(c.a)}"]`)?.classList.add('s0blink');
+}
+const s0W=ms=>new Promise(z=>setTimeout(z,S0&&S0.ff?60:ms));
+async function s0Tap(el){
+ const f=$('#s0f');if(!f||!el)return;const a=$('#app').getBoundingClientRect(),r=el.getBoundingClientRect();
+ f.style.left=(r.left-a.left+r.width/2)+'px';f.style.top=(r.top-a.top+r.height/2)+'px';await s0W(650);
+ f.classList.add('tap');await s0W(220);f.classList.remove('tap');el.click();await s0W(420);
+}
+async function s0Show(i){
+ const c=S0.C.cells[i],tok=S0.tok;S0.busy=1;S0.fing=1;s0Band('보세요 · 화면을 누르면 빨리');
+ const f=document.createElement('div');f.id='s0f';f.innerHTML='<b>👆</b>';$('#app').appendChild(f);const bl=document.createElement('div');bl.id='s0blk';bl.onclick=()=>{S0.ff=1};$('#app').appendChild(bl);
+ {const a=$('#app').getBoundingClientRect();f.style.left=a.width/2+'px';f.style.top=a.height*.8+'px'}
+ await s0W(400);await s0Tap(ST.querySelector(`.s0v[data-i="${i}"]`));if(!S0||tok!==S0.tok)return;
+ await s0W(900);const e=s0EvOf(c.a);
+ if(S0.ev!==e)await s0Tap(ST.querySelector(`.s0tabs button[data-e="${e}"]`));if(!S0||tok!==S0.tok)return;
+ await s0Tap($('#s0evb').querySelector(`i[data-v="${CSS.escape(c.a)}"]`));
+ await s0W(1200);f.remove();bl.remove();if(S0){S0.busy=0;S0.fing=0;S0.ff=0}
+}
+async function s0Next(){
+ if(!S0||S0.running)return;const i=s0Left();
+ if(i<0){s0Fin();return}
+ const c=S0.C.cells[i];
+ if(c.st==='show'){S0.running=1;await s0Show(i);if(S0){S0.running=0;s0Next()}return}
+ s0Band(c.st==='guide'?'같이 해 보세요 · 깜빡이는 곳':'혼자 채워 보세요');s0Blink();
+}
+async function s0Fin(){
+ s0Put({c:Math.max(s0Get().c||0,S0.ci+1),F:S0.F});s0Band('');
+ toast(`${S0.ci+1}장 끝!`,'green',1400);
+ const m=$('#s0mean');m.className='s0mean done';m.innerHTML=`<span>${esc(S0.C.t)} — 다 채웠습니다.</span>`;
+ await new Promise(z=>setTimeout(z,1400));
+ const more=S0.ci+1<S0CH.length;
+ const k=await ask('',more?`다음은 ${S0.ci+2}장 ${S0CH[S0.ci+1].t}입니다.`:'여섯 장을 모두 채웠습니다. 내일부터는 남이 채운 서류에서 틀린 칸을 찾습니다.',more?['다음 장','1일로']:['잔다']);
+ if(more&&k===0)s0Chap(S0.ci+1);else s0Done();
+}
+async function s0Done(){if(S0.ci+1>=S0CH.length)s0Put({done:1});const box=scene(url('20a')?'20a':'04a');await bubble(box,'cap','불을 끄고 누웠다. 내일은 첫 출근.');s0End()}
 function autoBoj(){if(REC&&REC.sp&&REC.sp.k==='B2')return;{const st=tutStep();if(st&&st.guide)return}if(REC.marks.has('prior'))return;if(REC.marks.size&&(REC.marks.size>=REC.exp.size||judgeMarks(REC).cov.length===REC.exp.size))setTimeout(()=>submit(REC.marks.has('prior')?2:1),250)}
 function recalc(){REC.marks=new Set();REC.gamSeen=0;let pc=0;for(const id of REC.circ){if(id.startsWith('s:')){REC.marks.add('stmt');continue}if(id.startsWith('t:')){REC.marks.add('term');continue}if(id.startsWith('u:')){REC.marks.add('sps');continue}if(id.startsWith('v:')){REC.marks.add('byj');continue}const[i,j]=id.split(':').map(Number);const row=DOCS[i]&&DOCS[i].r[j];const k=row&&row[2];if(row&&row[3]==='clue')continue;if(row&&row[3]==='ok'){REC.marks.add(k+'~ok');continue}if(k==='prior'){pc++;continue}if(k==='gam'){REC.gamSeen=1;continue}if(k==='gamn')continue;if(k)REC.marks.add(k)}if(pc>=1&&REC.prior&&REC.prior.within)REC.marks.add('prior')}
 
@@ -1622,7 +1944,7 @@ async function submit(o){SUBB++;try{return await submit0(o)}finally{SUBB--}}
 async function submit0(o){
  if(paused||S.dayDone||S.screen!=='work')return;
  if(REC&&o!=='auto'&&Date.now()-(REC.t0||0)<N.tapGuard)return; // 새 사건이 뜬 직후 연달아 누른 터치는 무시
- paused=true;
+ paused=true;gdOff();
  const r=REC;
  if(o==='close'){r.closing=true;o=1}
  if(o==='auto'){r.auto=true;r.marks=new Set(r.exp);o=(r.prior&&r.prior.within)?2:((r.exp.size>0||r.special==='byeol')?1:0)}
@@ -1684,7 +2006,7 @@ if(r.stmt&&!r.auto&&!S.tut){if(r.stmt.read<SP){S.cons--;wc(-N.cSkip,'진술서 �
  }
  nextRec(true);paused=false;
 }
-function nextRec(anim){$('#simln')?.remove();duoOff();if(S&&S.seed){if(S.nrD!==S.day){S.nrD=S.day;S.nrI=0}RS=mb32(hs3(S.seed,S.day,S.nrI++))}try{const v=nextRec0(anim);trustPick();return v}finally{RS=null}}
+function nextRec(anim){$('#simln')?.remove();gdOff();duoOff();if(S&&S.seed){if(S.nrD!==S.day){S.nrD=S.day;S.nrI=0}RS=mb32(hs3(S.seed,S.day,S.nrI++))}try{const v=nextRec0(anim);trustPick();{const st=S&&S.tut&&tutStep();if(st&&st.show){const r0=REC;setTimeout(()=>{if(REC===r0)gdShow(null)},800)}}return v}finally{RS=null}}
 // 166판 대장님: 신뢰사무소(표서리 변호사) 사건 — 45일 전 무작위, 안 맞는 두 서류가 같이 번쩍, 이어 다음 짝이 번쩍. 맞히면 세 신선이 함께 햇볕(숫자·대사 임시)
 function trustPick(){$('#app').classList.remove('trustOn');if(!S||S.tut||!REC||REC.special==='byeol'||REC.auto||S.day<2||S.day>=N.trustEnd||(SIM.on&&SIM.ff))return;if(S.trustD===S.day||(REC.prior&&REC.prior.within)||REC.exp.size||(REC.sp&&REC.sp.k==='B2'))return;if(Math.random()>=N.trustP)return;REC.trust=1;S.trustD=S.day; /* 172판 대장님: 다 맞는 사건(개시 정답)에만, 하루 한 번 */const r0=REC;setTimeout(()=>trustHint(r0),900)}
 async function trustHint(r){const ok=()=>REC===r&&!r.done&&S.screen==='work',w=ms=>new Promise(z=>setTimeout(z,ms/(SIM.on?Math.max(1,SIM.spd):1)));if(!ok())return;
@@ -2282,7 +2604,7 @@ async function runDays(){
   if(isVac){await vacation();if(S.screen==='end')return;S.today=0;S.pre=0;S.q=0;S.quotaAt=null}
   else{
    S.tutPlan=null;if(S.tutQ&&S.tutQ.length){await ask('복습','분기 시작: '+S.tutQ.join('·')+'일 튜토리얼을 차례로 띄웁니다. 시계는 멈춥니다. 필요 없으면 [튜토리얼 생략]을 누르세요.',['확인'])}else if(TUTD[S.day]&&!(S.tutSeen||{})[S.day]){S.tutSeen=Object.assign(S.tutSeen||{},{[S.day]:1}); // 새 단계: 배울지 고름
-    const c=await ask(S.day===1?'처음 하루':'새 규칙!',S.day===1?'따라 하며 배웁니다. 시계는 멈춥니다. 금액은 실제의 100만 분의 1로 줄였습니다.':'',['배우기','건너뛰기']);if(c===0)S.tutPlan=tutSteps(S.day)}
+    const c=await ask(S.day===1?'처음 하루':'새 규칙!',S.day===1?'먼저 보여 드리고, 같이 하고, 혼자 합니다. 시계는 멈춥니다. 금액은 실제의 100만 분의 1로 줄였습니다.':'',['배우기','건너뛰기']);if(c===0)S.tutPlan=tutSteps(S.day)}
    {const wp=workDay();await letters();await wp}if(S.screen==='end')return;wl(-N.wWork,'근무');if(checkFail())return;if(S.day===1)await hint('saw');await overtime();if(checkFail())return;const gr=gsDay(); /* 145판 대장님: 연속 기록은 집 책상 독서등 색으로만 */save();await door(isRed()||isRed2()||!!S.lateHome,null);const ok=await evening();if(!ok)return}
   logDay(isVac?'연차':'');
   if(!isVac&&S.day<END-1&&!S.vac&&!S.dateNext&&!TUTD[S.day+1]&&!SXD.includes(S.day+1)&&vacN()>=(S.vacNextAsk||N.vacAsk)){ // 연차 도토리 vacAsk개마다 물어봄, 써도 불이익 없음
@@ -2330,7 +2652,7 @@ async function worldOpen(after){
  await run();
  try{localStorage.setItem('irpWO','1')}catch(e){}
  if(typeof after==='function'){after();return}
- hook();
+ s0Room(hook); // 234판: 1일 전 방에서 양식 공부
 }
 /* 113판: 첫 업무(훅의 첫 사건) 뒤 익현 전화(구상3). 그림은 진지한상 웹툰 자산(j:익현 시트 상반신·j:바 실내·j:외관) */
 async function ikCall(H,q){
